@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}</style>
+<title>박도윤 · 이하린 여정 지도</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* layout: one wide grid table per persona — label column + 7 stage columns; mood line spans the stage columns */
+:root{
+  --bg:#F5F6F2; --surface:#FFFFFF; --fg:#20241E; --muted:#5E6658; --line:#D9DDD3; --dash:#8A9183;
+  --good:#1D7A52; --good-bg:#DCF0E4; --bad:#A6402A; --bad-bg:#F8E1D9;
+  --top:#2F4FA8; --top-bg:#E2E8F8;
+  --display:"IBM Plex Sans KR","Noto Sans KR",system-ui,sans-serif;
+  --body:"Noto Sans KR",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141714; --surface:#1D211D; --fg:#E6E9E2; --muted:#A3AB9C; --line:#333931; --dash:#7E867A;
+  --good:#7ED4A7; --good-bg:#1C3A2A; --bad:#F2A28B; --bad-bg:#45291F;
+  --top:#9DB4F2; --top-bg:#232D47; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141714; --surface:#1D211D; --fg:#E6E9E2; --muted:#A3AB9C; --line:#333931; --dash:#7E867A;
+  --good:#7ED4A7; --good-bg:#1C3A2A; --bad:#F2A28B; --bad-bg:#45291F;
+  --top:#9DB4F2; --top-bg:#232D47; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:14px;line-height:1.5;word-break:keep-all}
+.wrap{max-width:1360px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:22px}
+h1{font-family:var(--display);font-size:clamp(22px,3vw,30px);font-weight:700;margin:0;text-wrap:balance}
+.lede{color:var(--muted);margin:4px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12.5px;color:var(--muted);align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:22px;height:14px;border-radius:4px;border:1.5px solid var(--fg);display:inline-block}
+.sw.d{border-style:dashed;border-color:var(--dash)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.grid{display:grid;grid-template-columns:112px repeat(7,168px);min-width:1288px}
+.ph{grid-column:1/-1;display:flex;gap:12px;align-items:baseline;padding:14px 16px 10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ph b{font-family:var(--display);font-size:18px}
+.ph .mbti{font-size:12px;padding:1px 8px;border-radius:999px;background:var(--top-bg);color:var(--top)}
+.ph small{color:var(--muted);font-size:13px}
+.rl{grid-column:1;padding:12px 10px 12px 16px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.02em;border-right:1px solid var(--line)}
+.rl em{display:block;font-style:normal;font-weight:400;font-size:11px}
+.cell{padding:8px 6px;min-width:0}
+.row-end{border-bottom:1px solid var(--line)}
+.box{border:1.5px solid var(--fg);border-radius:8px;padding:8px 9px;height:100%;box-sizing:border-box;position:relative;background:var(--surface)}
+.box.d{border-style:dashed;border-color:var(--dash)}
+.box .n{font-size:11px;color:var(--muted)}
+.box .act{font-weight:700;font-size:13px;margin:2px 0 6px}
+.box .at{font-size:12px;color:var(--muted)}
+.box .at::before{content:"만나는 곳 · ";color:var(--muted);font-weight:500}
+.box .tag{font-size:11px;color:var(--muted);margin-top:4px}
+.tb{position:absolute;top:-9px;right:8px;background:var(--top);color:var(--surface);font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;font-family:var(--display)}
+.br{display:flex;flex-direction:column;gap:6px;height:100%}
+.br .box{padding:6px 8px;height:auto}
+.br .act{margin:0;font-size:12.5px}
+.box.pick{border-color:var(--bad);background:var(--bad-bg);border-width:2px}
+.box.pick .act{color:var(--bad)}
+.box.pick-g{border-color:var(--good);background:var(--good-bg);border-width:2px}
+.box.pick-g .act{color:var(--good)}
+.mood{grid-column:2/9;padding:4px 0}
+.mood svg{display:block}
+.pain{border-radius:8px;padding:8px 9px;background:var(--bad-bg);color:var(--bad);font-size:12px;height:100%;box-sizing:border-box;position:relative}
+.pain.d{background:transparent;border:1.5px dashed var(--dash);color:var(--muted)}
+.pain b{display:block;font-size:12.5px;margin-bottom:4px}
+.pain dl{margin:0;display:grid;grid-template-columns:30px 1fr;gap:1px 6px;font-variant-numeric:tabular-nums}
+.pain dt{opacity:.8}.pain dd{margin:0}
+.none{color:var(--muted);font-size:12px;padding:8px 9px}
+.gap{height:18px;grid-column:1/-1;background:var(--bg);border-block:1px solid var(--line)}
+.foot{font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.foot a{color:var(--top)}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header>
+<h1>박도윤 · 이하린 여정 지도</h1>
+<p class="lede">ACC 웰니스 기획전에 오는 두 사람의 단계, 기분, 불편한 점을 한 표에 모았어. 왼쪽에서 오른쪽으로 시간 순서야.</p>
+</header>
+
+<div class="legend">
+<span><i class="sw"></i>근거 있음</span>
+<span><i class="sw d"></i>확인 못 함 · (상상) · (제안)</span>
+<span><i class="dot" style="background:var(--good)"></i>좋음 (위)</span>
+<span><i class="dot" style="background:var(--bad)"></i>나쁨 (아래)</span>
+<span><i class="tb" style="position:static">TOP 1</i>페인포인트 TOP 3 순위</span>
+</div>
+
+<div class="scroll" role="region" aria-label="여정 지도 표" tabindex="0">
+<div class="grid">
+
+<!-- 박도윤 -->
+<div class="ph"><b>박도윤</b><span class="mbti">ISFP</span><small>31살 · 서울 사는 직장인 · <del>KTX로 혼자 당일치기, 걷고 쉬러 옴</del><br>(변경 12/14) KTX로 친구와 함께 당일치기, 걷고 쉬러 옴</small></div>
+
+<div class="rl">단계 상자<em>하는 일 · 만나는 곳</em></div>
+<div class="cell"><div class="box"><div class="n">1</div><div class="act">서울에서 리뷰 보고 정하기</div><div class="at">리뷰</div></div></div>
+<div class="cell"><div class="box"><div class="n">2</div><div class="act">KTX로 광주송정역 도착</div><div class="at">KTX · 광주송정역</div></div></div>
+<div class="cell"><div class="box d"><div class="n">3</div><div class="act">ACC에서 짐 맡길 곳 찾기</div><div class="at">ACC 물품보관함</div><div class="tag">확인 못 함</div></div></div>
+<div class="cell"><div class="box"><span class="tb">TOP 1</span><div class="n">4</div><div class="act">기획전 체험</div><div class="at">기획전</div></div></div>
+<div class="cell"><div class="box"><div class="n">5</div><div class="act">해 질 녘 하늘마당</div><div class="at">하늘마당 잔디</div></div></div>
+<div class="cell"><div class="box"><div class="n">6</div><div class="act">서울로 돌아간 뒤</div><div class="at">찍은 영상</div></div></div>
+<div class="cell"><div class="br">
+<div class="box pick-g"><div class="n">다녀온 뒤 ① · 선택</div><div class="act">다시 온다</div><div class="tag">다시 오고 싶어짐 (#235)</div></div>
+<div class="box d"><div class="n">다녀온 뒤 ②</div><div class="act">권한다</div><div class="tag">확인 못 함</div></div>
+<div class="box d"><div class="n">다녀온 뒤 ③</div><div class="act">다시 안 온다</div><div class="tag">확인 못 함</div></div>
+</div></div>
+
+<div class="rl">기분 선<em>좋음 위 · 나쁨 아래</em></div>
+<div class="mood">
+<svg width="1176" height="150" viewBox="0 0 1176 150" role="img" aria-label="박도윤 기분: 1 좋음, 2 좋음, 3 나쁨(확인 못 함), 4 가장 나쁨, 5 가장 좋음, 6 좋음, 다녀온 뒤 다시 온다">
+<line x1="0" y1="75" x2="1176" y2="75" stroke="var(--line)" stroke-dasharray="4 4"/>
+<g fill="none" stroke="var(--fg)" stroke-width="2" stroke-linejoin="round">
+<polyline points="84,45 252,45"/>
+<line x1="252" y1="45" x2="420" y2="105" stroke="var(--dash)" stroke-dasharray="6 5"/>
+<line x1="420" y1="105" x2="588" y2="130" stroke="var(--dash)" stroke-dasharray="6 5"/>
+<polyline points="588,130 756,20 924,45"/>
+<line x1="924" y1="45" x2="1060" y2="28" stroke="var(--good)" stroke-width="2.5"/>
+<line x1="924" y1="45" x2="1060" y2="75" stroke="var(--dash)" stroke-dasharray="6 5"/>
+<line x1="924" y1="45" x2="1060" y2="122" stroke="var(--dash)" stroke-dasharray="6 5"/>
+</g>
+<g stroke-width="2">
+<circle cx="84" cy="45" r="8" fill="var(--good-bg)" stroke="var(--good)"/>
+<circle cx="252" cy="45" r="8" fill="var(--good-bg)" stroke="var(--good)"/>
+<circle cx="420" cy="105" r="8" fill="var(--surface)" stroke="var(--bad)" stroke-dasharray="3 3"/>
+<circle cx="588" cy="130" r="9" fill="var(--bad-bg)" stroke="var(--bad)"/>
+<circle cx="756" cy="20" r="9" fill="var(--good-bg)" stroke="var(--good)"/>
+<circle cx="924" cy="45" r="8" fill="var(--good-bg)" stroke="var(--good)"/>
+<circle cx="1060" cy="28" r="7" fill="var(--good-bg)" stroke="var(--good)"/>
+<circle cx="1060" cy="75" r="5" fill="var(--surface)" stroke="var(--dash)" stroke-dasharray="2 2"/>
+<circle cx="1060" cy="122" r="5" fill="var(--surface)" stroke="var(--dash)" stroke-dasharray="2 2"/>
+</g>
+<g font-size="11" fill="var(--muted)" font-family="Noto Sans KR, sans-serif">
+<text x="1072" y="32" fill="var(--good)" font-weight="700">다시 온다</text><text x="1072" y="79">권한다 ?</text><text x="1072" y="126">안 온다 ?</text>
+</g>
+</svg>
+</div>
+
+<div class="rl row-end">불편한 점<em>빈도 · 강도 · 리뷰 번호</em></div>
+<div class="cell row-end"><div class="none">없음 (좋음)</div></div>
+<div class="cell row-end"><div class="none">없음 (좋음)</div></div>
+<div class="cell row-end"><div class="pain d"><b>물품보관함 위치를 몰라 짐을 들고 다님</b><dl><dt>빈도</dt><dd>0건</dd><dt>강도</dt><dd>나쁨</dd><dt>리뷰</dt><dd>없음 · 확인 필요</dd></dl></div></div>
+<div class="cell row-end"><div class="pain"><span class="tb">TOP 1</span><b><del>내용이 어려워 혼자서는 이해하기 힘듦</del><br>(변경 12/14) 내용이 어려워 친구에게 물어도 이해하기 힘듦</b><dl><dt>빈도</dt><dd>2건</dd><dt>강도</dt><dd>가장 나쁨 · 평균 3.5점</dd><dt>리뷰</dt><dd>#234 #232</dd></dl></div></div>
+<div class="cell row-end"><div class="none">없음 (가장 좋음)</div></div>
+<div class="cell row-end"><div class="none">없음 (좋음)</div></div>
+<div class="cell row-end"><div class="none">—</div></div>
+
+<div class="gap"></div>
+
+<!-- 이하린 -->
+<div class="ph"><b>이하린</b><span class="mbti">ESTJ</span><small>26살 · 대전 사는 직장인 · <del>고속버스로 혼자 당일치기, 맛집·카페 보러 옴</del><br>(변경 12/14) 고속버스로 연인과 함께 당일치기, 맛집·카페 보러 옴</small></div>
+
+<div class="rl">단계 상자<em>하는 일 · 만나는 곳</em></div>
+<div class="cell"><div class="box"><div class="n">1</div><div class="act">브이로그 보고 시간표 짜기</div><div class="at">여행 브이로그</div></div></div>
+<div class="cell"><div class="box"><span class="tb">TOP 3</span><div class="n">2</div><div class="act">충장로에서 동명동으로 가는 길</div><div class="at">충장로 → 동명동 길</div></div></div>
+<div class="cell"><div class="box d"><div class="n">3</div><div class="act"><del>다리 위에서 기획전 발견</del><br>(변경 12/14) 기획전 홈페이지에서 코스 고르기</div><div class="at"><del>충장로·동명동을 잇는 다리</del><br>(변경 12/14) 기획전 홈페이지</div><div class="tag"><del>(제안) 리뷰 근거 없음</del><br>(변경 12/14) 피칭덱 11쪽 · 리뷰 근거 없음</div></div></div>
+<div class="cell"><div class="box"><span class="tb">TOP 2</span><div class="n">4</div><div class="act">입장하기</div><div class="at">표 · 티켓 줄</div></div></div>
+<div class="cell"><div class="box"><div class="n">5</div><div class="act">굿즈 사기</div><div class="at">굿즈샵</div></div></div>
+<div class="cell"><div class="box"><div class="n">6</div><div class="act">하늘마당 노을 보고 귀가</div><div class="at">하늘마당 잔디 · 버스</div></div></div>
+<div class="cell"><div class="br">
+<div class="box d"><div class="n">다녀온 뒤 ①</div><div class="act">다시 온다</div><div class="tag">확인 못 함</div></div>
+<div class="box d"><div class="n">다녀온 뒤 ②</div><div class="act">권한다</div><div class="tag">확인 못 함</div></div>
+<div class="box d pick"><div class="n">다녀온 뒤 ③ · 선택</div><div class="act">다시 안 온다</div><div class="tag">[설정] 근거 리뷰 없음</div></div>
+</div></div>
+
+<div class="rl">기분 선<em>좋음 위 · 나쁨 아래</em></div>
+<div class="mood">
+<svg width="1176" height="150" viewBox="0 0 1176 150" role="img" aria-label="이하린 기분: 1 좋음, 2 나쁨, 3 좋음(제안), 4 가장 나쁨, 5 나쁨, 6 좋음, 다녀온 뒤 다시 안 온다(설정)">
+<line x1="0" y1="75" x2="1176" y2="75" stroke="var(--line)" stroke-dasharray="4 4"/>
+<g fill="none" stroke="var(--fg)" stroke-width="2" stroke-linejoin="round">
+<line x1="84" y1="45" x2="252" y2="105"/>
+<line x1="252" y1="105" x2="420" y2="45" stroke="var(--dash)" stroke-dasharray="6 5"/>
+<line x1="420" y1="45" x2="588" y2="130" stroke="var(--dash)" stroke-dasharray="6 5"/>
+<polyline points="588,130 756,105 924,45"/>
+<line x1="924" y1="45" x2="1060" y2="28" stroke="var(--dash)" stroke-dasharray="6 5"/>
+<line x1="924" y1="45" x2="1060" y2="75" stroke="var(--dash)" stroke-dasharray="6 5"/>
+<line x1="924" y1="45" x2="1060" y2="122" stroke="var(--bad)" stroke-width="2.5" stroke-dasharray="6 5"/>
+</g>
+<g stroke-width="2">
+<circle cx="84" cy="45" r="8" fill="var(--good-bg)" stroke="var(--good)"/>
+<circle cx="252" cy="105" r="8" fill="var(--bad-bg)" stroke="var(--bad)"/>
+<circle cx="420" cy="45" r="8" fill="var(--surface)" stroke="var(--good)" stroke-dasharray="3 3"/>
+<circle cx="588" cy="130" r="9" fill="var(--bad-bg)" stroke="var(--bad)"/>
+<circle cx="756" cy="105" r="8" fill="var(--bad-bg)" stroke="var(--bad)"/>
+<circle cx="924" cy="45" r="8" fill="var(--good-bg)" stroke="var(--good)"/>
+<circle cx="1060" cy="28" r="5" fill="var(--surface)" stroke="var(--dash)" stroke-dasharray="2 2"/>
+<circle cx="1060" cy="75" r="5" fill="var(--surface)" stroke="var(--dash)" stroke-dasharray="2 2"/>
+<circle cx="1060" cy="122" r="7" fill="var(--bad-bg)" stroke="var(--bad)" stroke-dasharray="2 2"/>
+</g>
+<g font-size="11" fill="var(--muted)" font-family="Noto Sans KR, sans-serif">
+<text x="1072" y="32">다시 온다 ?</text><text x="1072" y="79">권한다 ?</text><text x="1072" y="126" fill="var(--bad)" font-weight="700">안 온다</text>
+</g>
+</svg>
+</div>
+
+<div class="rl">불편한 점<em>빈도 · 강도 · 리뷰 번호</em></div>
+<div class="cell"><div class="none">없음 (좋음)</div></div>
+<div class="cell"><div class="pain"><span class="tb">TOP 3</span><b>장소 사이 길 안내가 없어 헤맴</b><dl><dt>빈도</dt><dd>1건</dd><dt>강도</dt><dd>나쁨 · 평균 5.0점</dd><dt>리뷰</dt><dd>#201 (요약본 · 건물 안 동선)</dd></dl></div></div>
+<div class="cell"><div class="none">없음 (좋음)</div></div>
+<div class="cell"><div class="pain"><span class="tb">TOP 2</span><b>표 찾느라 헤매고 티켓 줄이 김</b><dl><dt>빈도</dt><dd>2건</dd><dt>강도</dt><dd>가장 나쁨 · 평균 4.5점</dd><dt>리뷰</dt><dd>#236 #270</dd></dl></div></div>
+<div class="cell"><div class="pain"><b>6시에 딱 닫아서 굿즈를 못 삼</b><dl><dt>빈도</dt><dd>1건</dd><dt>강도</dt><dd>나쁨 · 5점</dd><dt>리뷰</dt><dd>#250</dd></dl></div></div>
+<div class="cell"><div class="none">없음 (좋음)</div></div>
+<div class="cell"><div class="none">—</div></div>
+
+</div>
+</div>
+
+<div class="foot">
+<span>빈도 = 근거 리뷰 건수 · 강도 = 그 단계의 기분과 근거 리뷰의 평균 별점 · #번호 = 팀 리뷰 <a href="https://github.com/starlike2you/AXC_team5/blob/main/%EC%A1%B0%EC%A0%95%EB%AF%BC/26.11.17/all-reviews.csv">all-reviews.csv</a></span>
+<span>내용은 팀 저장소 <a href="https://github.com/starlike2you/AXC_team5/blob/main/journey/journey.md">journey.md</a> · <a href="https://github.com/starlike2you/AXC_team5/blob/main/journey/pain-total.md">pain-total.md</a> · <a href="https://github.com/starlike2you/AXC_team5/blob/main/journey/pain-top3.md">pain-top3.md</a>에 있는 것만 넣었어. 다녀온 뒤 세 갈래 중 표에 없는 칸은 "확인 못 함"으로 비워 뒀어. 이하린의 "다시 안 온다"는 김민솔이 정한 [설정]이고 근거 리뷰는 없어서 점선으로 그렸어.</span>
+</div>
+</div>
+
+</body>
+</html>

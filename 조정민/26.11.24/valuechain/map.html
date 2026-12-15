@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리 팀 밸류체인 지도</title>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --ink:#1d2430; --sub:#5b6575; --line:#d5dae2;
+  --navy:#1f3a5f; --teal:#1f8a8a; --money:#a8741a;
+  --bottle:#b03a3a; --cost:#a8741a; --opp:#2e7d4f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:14px;line-height:1.5;word-break:keep-all}
+main{max-width:1280px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:22px;color:var(--navy);margin:0 0 4px}
+h2{font-size:17px;color:var(--navy);margin:32px 0 10px}
+.src{color:var(--sub);font-size:13px;margin:0 0 16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:26px;height:0;border-top:3px solid}
+.sw.dash{border-top-style:dashed}
+.chipdemo{display:inline-block;padding:1px 8px;border:1.5px solid var(--sub);border-radius:6px;font-size:12px}
+.chipdemo.dash{border-style:dashed}
+
+/* 지도 */
+.map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:16px}
+.col{display:grid;grid-template-rows:auto 1fr auto;position:relative;padding:0 10px}
+.lane{position:relative;padding:22px 0 10px;min-height:96px}
+.lane::before{content:"";position:absolute;left:-10px;right:-10px;top:10px;border-top:3px solid}
+.lane.money::before{border-color:var(--money)}
+.lane.data::before{border-color:var(--teal)}
+.lane.money.dash::before,.lane.data.dash::before{border-top-style:dashed}
+.lane .lab{position:absolute;top:0;left:0;font-size:11px;font-weight:700;background:var(--bg);padding:0 4px 0 0}
+.lane.money .lab{color:var(--money)} .lane.data .lab{color:var(--teal)}
+.chip{display:block;margin:6px 0 0;padding:4px 8px;border:1.5px solid;border-radius:6px;background:var(--card);font-size:12px}
+.lane.money .chip{border-color:var(--money)}
+.lane.data .chip{border-color:var(--teal)}
+.chip.dash{border-style:dashed;color:var(--sub)}
+.box{background:var(--card);border:2px solid var(--navy);border-radius:10px;padding:10px 12px;margin:8px 0;position:relative}
+.col:not(:last-child) .box::after{content:"→";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--navy);font-weight:700;font-size:16px}
+.num{font-size:12px;color:var(--teal);font-weight:700}
+.name{font-size:16px;font-weight:700;color:var(--navy);margin:0 0 6px}
+.f{margin:4px 0 0;font-size:12.5px}
+.f b{display:inline-block;min-width:40px;color:var(--sub);font-weight:600}
+.part{display:inline;padding:0 3px;border-bottom:1.5px solid var(--navy)}
+.part.dash{border-bottom-style:dashed;color:var(--sub)}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.tag{font-size:11.5px;font-weight:700;color:#fff;border-radius:4px;padding:1px 7px;border:2px solid}
+.tag.bottleneck{background:var(--bottle);border-color:var(--bottle)}
+.tag.cost{background:var(--cost);border-color:var(--cost)}
+.tag.opp{background:var(--opp);border-color:var(--opp)}
+.tag.dash{background:var(--card);border-style:dashed}
+.tag.dash.bottleneck{color:var(--bottle)} .tag.dash.cost{color:var(--cost)} .tag.dash.opp{color:var(--opp)}
+.box.bottleneck{border-color:var(--bottle)}
+.col:nth-child(5n) .box::after{display:none}
+.box,.chip,.src,.legend{overflow-wrap:anywhere}
+
+/* 표 */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card h3{margin:0 0 6px;font-size:14px}
+.card.bottleneck h3{color:var(--bottle)} .card.cost h3{color:var(--cost)} .card.opp h3{color:var(--opp)}
+.card ul{margin:0;padding-left:18px}
+.card li{margin:3px 0}
+.tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:12.5px}
+th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef1f5;color:var(--navy)}
+.s-file{color:var(--ink)} .s-tbd,.s-imag,.s-guess{color:var(--sub)}
+.st{font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-left:3px;white-space:nowrap}
+.note{color:var(--sub);font-size:13px}
+.stat{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.stat div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.stat strong{display:block;font-size:22px;color:var(--navy)}
+
+@media (max-width:900px){
+  .map{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .col .box::after{display:none}
+  .cards{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .map{grid-template-columns:1fr}
+  .col{padding:0}
+  .lane::before{left:0;right:0}
+  .col:not(:last-child) .box::after{content:"↓";right:auto;left:50%;top:auto;bottom:-245px;display:none}
+  .col{border-bottom:1px dashed var(--line);padding-bottom:10px;margin-bottom:6px}
+}
+@media print{
+  body{background:#fff} .lane .lab{background:#fff}
+}
+</style>
+</head>
+<body>
+<main>
+<h1>우리 팀 밸류체인 지도 — 단계 · 돈 · 데이터</h1>
+<p class="src" id="src"></p>
+
+<div class="legend">
+  <span><i class="sw" style="border-color:var(--money)"></i>돈 줄</span>
+  <span><i class="sw" style="border-color:var(--teal)"></i>데이터 줄</span>
+  <span><i class="chipdemo">실선</i> 파일에 있음</span>
+  <span><i class="chipdemo dash">점선</i> 미정 · (상상) · (추측)</span>
+  <span><i class="tag bottleneck">병목</i></span>
+  <span><i class="tag cost">비용</i></span>
+  <span><i class="tag opp">기회</i></span>
+  <span><i class="tag dash opp">점선 표시</i> = 근거가 (추측) 방안</span>
+</div>
+
+<div class="map" id="map"></div>
+
+<h2>색 표시의 근거 (chain.md에 적힌 것만)</h2>
+<div class="cards" id="why"></div>
+
+<h2>미정과 (상상) — chain.md의 합본 공통 기준</h2>
+<div class="stat" id="stat"></div>
+
+<h2>그린 표 — 이 표를 고치면 지도가 다시 그려진다</h2>
+<div class="tbl-wrap"><table id="tbl"></table></div>
+<p class="note">고칠 때는 이 파일 아래 <code>&lt;script&gt;</code>의 <code>CHAIN</code> 표를 고친 뒤 새로고침한다. 지도 · 근거 카드 · 표가 모두 이 표 하나에서 그려진다.</p>
+</main>
+
+<script>
+/* ============================================================
+   CHAIN 표 — 팀 저장소 valuechain/chain.md (d15e3a3, 2026-11-24 12:09) 의
+   '단계별 표' 공통 칸 + [이름]/[chain-2] 칸을 옮긴 것.
+   s(상태): file = 파일에 있음 / tbd = 미정 / imag = (상상) / guess = (추측)
+   tags: bottleneck = 병목 / cost = 비용 / opp = 기회  (근거는 WHY 표)
+   고칠 때는 이 표만 고친다.
+   ============================================================ */
+const SOURCE = "팀 저장소 valuechain/chain.md (커밋 d15e3a3, 2026-11-24 김지민 업로드 · 4명 my-chain.md + chain-2.md 합본)";
+
+const CHAIN = [
+  { n:"1", name:"조사 — 자료 · 장소 · 고객",
+    who:[{t:"김민솔 · 김주연 · 김지민 · 조정민", s:"file"}],
+    what:[{t:"자료 61건과 리뷰를 모으고, 지역 자산 13개에 점수를 매기고, 리뷰로 고객을 나눈다", s:"file"}],
+    money:[{t:"돈: 미정", s:"tbd"}],
+    data:[{t:"archive/metadata.csv", s:"file"},{t:"조정민/26.11.17/all-reviews.csv", s:"file"},{t:"inventory/inventory-v4.csv", s:"file"},{t:"inventory/scores.csv", s:"file"}],
+    tags:[] },
+  { n:"2", name:"캐릭터 · 이야기",
+    who:[{t:"김지민 (세계관 원안)", s:"file"}],
+    what:[{t:"빛 조각 RGB 3개 · 흰색 → 노란색", s:"file"},{t:"줄거리 · 미션", s:"imag"},{t:"이름 · 모양", s:"tbd"}],
+    money:[{t:"돈: 미정", s:"tbd"},{t:"우리 팀 → 캐릭터 디자이너: 디자인비 (추측)", s:"guess"}],
+    data:[{t:"담을 표 없음 (world-bible.md는 글 문서)", s:"tbd"}],
+    tags:[{k:"cost", s:"guess"}] },
+  { n:"3", name:"코스 · 협업 가게",
+    who:[{t:"협업 가게 이름 미정", s:"tbd"}],
+    what:[{t:"ACC 걸어서 10분 · 먹고 · 보고 · 걷고", s:"file"},{t:"스팟 = 협업 가게와 장소", s:"imag"}],
+    money:[{t:"우리 ↔ 협업 가게: 미정", s:"tbd"},{t:"② 도장 찍는 가게 → 우리 팀: 참여비 · 협업비 (추측)", s:"guess"}],
+    data:[{t:"inventory/inventory-v4.csv (후보 장소)", s:"file"},{t:"협업 가게 목록 표 미정", s:"tbd"}],
+    tags:[{k:"bottleneck", s:"file"},{k:"opp", s:"guess"}] },
+  { n:"4", name:"상품 기획",
+    who:[{t:"김민솔 (전구 말랑이 구상)", s:"file"},{t:"나머지 상품 담당", s:"tbd"}],
+    what:[{t:"하늘마당 피크닉 키트 · 빛 조각 전구 말랑이 (가칭)", s:"file"}],
+    money:[{t:"예상 가격만: 피크닉 키트 15,000원 · 말랑이 3,000~5,000원 (원가 확인 필요)", s:"tbd"}],
+    data:[{t:"design/data-tables.csv (name · popularity_rank · price · line)", s:"file"}],
+    tags:[] },
+  { n:"5", name:"상품 제작",
+    who:[{t:"미정 (제작 업체도 미정)", s:"tbd"}],
+    what:[{t:"피크닉 키트 · 말랑이를 실제로 만든다", s:"tbd"}],
+    money:[{t:"우리 → 제작처: 미정", s:"tbd"}],
+    data:[{t:"미정 (P2 상품 · 제작표 제안 — 상상)", s:"tbd"}],
+    tags:[{k:"bottleneck", s:"file"},{k:"cost", s:"file"}] },
+  { n:"6", name:"알리기",
+    who:[{t:"조정민 (홈페이지 시안 요청문) · 김민솔 (칸 구성)", s:"file"},{t:"공개 · 홍보 담당", s:"tbd"}],
+    what:[{t:"8비트 픽셀 홈페이지 시안 · 상품 소개 문구", s:"file"},{t:"공개 채널", s:"tbd"}],
+    money:[{t:"돈: 미정", s:"tbd"},{t:"우리 팀 → SNS 광고비 (추측)", s:"guess"}],
+    data:[{t:"design/data-tables.csv의 line (소개 문구)", s:"file"}],
+    tags:[{k:"cost", s:"guess"}] },
+  { n:"7", name:"체험",
+    who:[{t:"한잔디 · 강뚜벅 (가상 고객)", s:"file"}],
+    what:[{t:"걸으며 활동해야 빛 조각(도장)이 빛난다", s:"imag"}],
+    money:[{t:"방문객 → 우리 참가비: 미정", s:"tbd"},{t:"② 방문객 → 도장 찍는 가게: 할인 메뉴값 (추측)", s:"guess"}],
+    data:[{t:"도장 · 참여 기록 표 없음", s:"tbd"}],
+    tags:[{k:"opp", s:"guess"}] },
+  { n:"8", name:"구매",
+    who:[{t:"한잔디 · 강뚜벅", s:"file"},{t:"판매처", s:"tbd"}],
+    what:[{t:"상품 2개(피크닉 키트 · 말랑이)를 산다", s:"file"},{t:"판매처", s:"tbd"}],
+    money:[{t:"누가 누구에게 내는지 미정 (예상 가격만)", s:"tbd"},{t:"① 방문객 → 우리 팀: 굿즈값 (추측)", s:"guess"}],
+    data:[{t:"design/data-tables.csv의 price", s:"file"},{t:"주문 · 판매 기록 표 미정", s:"tbd"}],
+    tags:[{k:"bottleneck", s:"file"},{k:"opp", s:"guess"}] },
+  { n:"8-1", name:"상품 수령 [김주연]",
+    who:[{t:"포장 · 배송 · 현장 수령 담당, 배송 업체 미정", s:"tbd"}],
+    what:[{t:"결제 뒤 배송 또는 현장 수령", s:"imag"}],
+    money:[{t:"포장비 · 배송비를 누가 내는지 미정", s:"tbd"}],
+    data:[{t:"P4에 수령 방식 · 상태 기록", s:"imag"}],
+    tags:[] },
+  { n:"9", name:"사용 뒤",
+    who:[{t:"한잔디 · 강뚜벅", s:"file"},{t:"선물 주는 쪽", s:"tbd"}],
+    what:[{t:"빛 조각을 다 모으면 캐릭터 키링 · 인형 선물", s:"imag"},{t:"후기 · 다시 찾기", s:"tbd"}],
+    money:[{t:"선물 비용: 미정", s:"tbd"},{t:"우리 팀 → 제작 업체: 완주 선물 제작비 (추측)", s:"guess"},{t:"③ 완주 수 성과 보고 → 다음 지자체 지원금 (추측)", s:"guess"}],
+    data:[{t:"후기 표 없음 (all-reviews.csv는 기획 전 조사용)", s:"tbd"}],
+    tags:[{k:"cost", s:"guess"},{k:"opp", s:"guess"}] }
+];
+
+/* WHY 표 — 색 표시마다 chain.md 어디에 적혀 있나 */
+const WHY = {
+  bottleneck:{ label:"병목 — 막히면 다음 단계로 못 가는 곳", items:[
+    "3 · 5 · 8단계: '4명 모두 미정이라고 한 곳 — C 누가 · D 누가 · G 누가 — 협업 가게, 제작 업체, 판매처' (chain-2 방법 집계)",
+    "8단계: '판매처가 정해지면 구매 · 제작 · 선물 비용이 함께 풀린다' (확인이 필요한 점 · 공통)"
+  ]},
+  cost:{ label:"비용 — 팀이 돈을 쓰는 곳", items:[
+    "5단계: 공통 돈 칸 '우리 → 제작처: 미정' — 금액만 미정이고 나가는 방향은 적혀 있다",
+    "2 · 6 · 9단계 (점선): chain-2 '💰 돈' 추측 — 디자인비 · SNS 광고비 · 완주 선물 제작비"
+  ]},
+  opp:{ label:"기회 — 돈이 들어올 수 있는 곳", items:[
+    "8단계 (점선): 돈 버는 방안 ① 상품 판매 — 세 방안 중 금액(예상 가격)이 파일에 있는 유일한 곳",
+    "3 · 7단계 (점선): 방안 ② 도장 가게 협업 — 가게 → 우리 협업비, 방문객 → 가게 메뉴값",
+    "9단계 (점선): 방안 ③ 지자체 지원금 — 완주 수 성과를 다음 지원으로"
+  ]}
+};
+
+const STAT = [
+  ["26곳","미정이 있는 칸 (36칸 중)"],
+  ["4곳","(상상)이 있는 칸 — 2 · 3 · 7 · 9단계 '무엇'"],
+  ["9 / 9","돈이 미정인 단계"],
+  ["0개","미정 없이 다 정해진 단계"]
+];
+
+const TAGNAME = {bottleneck:"병목", cost:"비용", opp:"기회"};
+const STNAME = {file:"파일에 있음", tbd:"미정", imag:"(상상)", guess:"(추측)"};
+const esc = s => s.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const solid = arr => arr.every(x => x.s === "file");
+
+function draw(){
+  document.getElementById("src").textContent = "근거: " + SOURCE;
+
+  document.getElementById("map").innerHTML = CHAIN.map(st => {
+    const parts = arr => arr.map(x => `<span class="part ${x.s==="file"?"":"dash"}">${esc(x.t)}${x.s==="file"?"":` <span class="st">${STNAME[x.s]}</span>`}</span>`).join(" ");
+    const chips = arr => arr.map(x => `<span class="chip ${x.s==="file"?"":"dash"}">${esc(x.t)}</span>`).join("");
+    const tags = st.tags.map(t => `<span class="tag ${t.k} ${t.s==="file"?"":"dash"}">${TAGNAME[t.k]}</span>`).join("");
+    const bottle = st.tags.some(t => t.k==="bottleneck") ? "bottleneck" : "";
+    return `<div class="col">
+      <div class="lane money ${solid(st.money)?"":"dash"}"><span class="lab">돈 줄</span>${chips(st.money)}</div>
+      <div class="box ${bottle}">
+        <div class="num">${st.n}단계</div>
+        <div class="name">${esc(st.name)}</div>
+        <p class="f"><b>누가</b>${parts(st.who)}</p>
+        <p class="f"><b>무엇을</b>${parts(st.what)}</p>
+        ${tags ? `<div class="tags">${tags}</div>` : ""}
+      </div>
+      <div class="lane data ${solid(st.data)?"":"dash"}"><span class="lab">데이터 줄</span>${chips(st.data)}</div>
+    </div>`;
+  }).join("");
+
+  document.getElementById("why").innerHTML = Object.entries(WHY).map(([k,v]) =>
+    `<div class="card ${k}"><h3>${esc(v.label)}</h3><ul>${v.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`).join("");
+
+  document.getElementById("stat").innerHTML = STAT.map(([a,b]) => `<div><strong>${a}</strong>${esc(b)}</div>`).join("");
+
+  const cell = arr => arr.map(x => `<span class="s-${x.s}">${esc(x.t)}<span class="st">${STNAME[x.s]}</span></span>`).join("<br>");
+  document.getElementById("tbl").innerHTML =
+    `<tr><th>단계</th><th>누가</th><th>무엇을</th><th>돈 — 누가 누구에게</th><th>데이터 — 어느 표</th><th>색 표시</th></tr>` +
+    CHAIN.map(st => `<tr><td><b>${st.n}. ${esc(st.name)}</b></td><td>${cell(st.who)}</td><td>${cell(st.what)}</td><td>${cell(st.money)}</td><td>${cell(st.data)}</td><td>${st.tags.map(t=>TAGNAME[t.k]+(t.s==="file"?"":" (추측)")).join(" · ")||"—"}</td></tr>`).join("");
+}
+draw();
+</script>
+</body>
+</html>

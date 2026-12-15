@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>다시 켜지는 하루 · 관리자</title>
+<style>
+  :root { --navy:#1f2d4d; --teal:#1f8a8a; --teal-soft:#e3f2f1; --navy-soft:#e7ebf3; --bg:#f5f7fa; --panel:#ffffff; --line:#dde3ea; --muted:#6b7686; --fg:#1d2430; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 20px 56px; display:flex; flex-direction:column; gap:20px; }
+  header { display:flex; flex-direction:column; gap:6px; }
+  .tag { font-size: 13px; color: var(--teal); font-weight: 600; letter-spacing: .02em; }
+  h1 { margin:0; font-size: 26px; color: var(--navy); }
+  .lead { margin:0; color: var(--muted); font-size: 15px; line-height:1.6; }
+  .lead a { color: var(--teal); }
+  .cards { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:14px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px 20px; display:flex; flex-direction:column; gap:6px; border-top:4px solid var(--navy); }
+  .card.teal { border-top-color: var(--teal); }
+  .card .label { font-size:15px; font-weight:600; color: var(--navy); }
+  .card .help { font-size:12px; color: var(--muted); }
+  .card .value { font-size:32px; font-weight:700; font-variant-numeric: tabular-nums; color: var(--fg); margin-top:4px; }
+  .card .value.none { color: var(--muted); font-size: 22px; font-weight:600; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px 20px; display:flex; flex-direction:column; gap:12px; }
+  .phead { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+  h2 { margin:0; font-size:17px; color: var(--navy); }
+  .scroll { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-variant-numeric: tabular-nums; font-size:15px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); white-space:nowrap; vertical-align:middle; }
+  th { font-size:12px; color: var(--muted); font-weight:600; }
+  td.num, th.num { text-align:right; }
+  td.none { color: var(--muted); }
+  tr.total td { font-weight:700; background: var(--bg); }
+  .empty { margin:0; color: var(--muted); font-size:14px; }
+  .meta { margin:0; font-size:12px; color: var(--muted); line-height:1.6; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12px; background: var(--bg); border:1px solid var(--line); border-radius:4px; padding:1px 5px; }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .seg button { font: inherit; font-size:13px; padding:6px 14px; border:0; background:#fff; color: var(--muted); cursor:pointer; }
+  .seg button + button { border-left:1px solid var(--line); }
+  .seg button[aria-pressed="true"] { background: var(--navy); color:#fff; font-weight:600; }
+  .chan { display:flex; align-items:center; gap:8px; font-weight:600; color: var(--navy); }
+  .dot { width:10px; height:10px; border-radius:50%; background: var(--muted); flex:none; }
+  .funnel { display:flex; flex-direction:column; gap:3px; min-width:150px; }
+  .funnel i { display:block; height:7px; border-radius:4px; background: var(--navy-soft); }
+  .funnel i b { display:block; height:100%; border-radius:4px; }
+  .funnel i:nth-child(1) b { background: var(--navy); }
+  .funnel i:nth-child(2) b { background: #4f6fa8; }
+  .funnel i:nth-child(3) b { background: var(--teal); }
+  .rate { display:inline-block; min-width:52px; text-align:right; }
+  .legend { display:flex; flex-wrap:wrap; gap:14px; font-size:12px; color: var(--muted); }
+  .legend span { display:inline-flex; align-items:center; gap:6px; }
+  .legend i { width:14px; height:7px; border-radius:4px; display:inline-block; }
+  form.in { display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end; }
+  form.in label { display:flex; flex-direction:column; gap:4px; font-size:13px; color: var(--muted); }
+  form.in input, form.in select { font: inherit; font-size:15px; padding:8px 10px; border:1px solid var(--line); border-radius:8px; color: var(--fg); min-width:130px; background:#fff; }
+  .btn { font: inherit; font-size:15px; font-weight:600; padding:9px 18px; border:0; border-radius:8px; background: var(--navy); color:#fff; cursor:pointer; }
+  .btn:disabled { opacity:.5; cursor:default; }
+  .btn.sm { font-size:13px; padding:6px 12px; background: var(--teal); }
+  #in-msg { margin:0; font-size:13px; color: var(--teal); min-height:1em; }
+  #in-msg.err { color:#b23b3b; }
+  .link { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12px; color: var(--fg); white-space:normal; word-break:break-all; min-width:280px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="tag">관리자 페이지</span>
+    <h1>다시 켜지는 하루 · MVP 지표</h1>
+    <p class="lead"><a href="https://relight-day.vercel.app" target="_blank" rel="noopener">relight-day.vercel.app</a>의 방문·행동은 이 페이지를 열 때 자동으로 셉니다(최대 1시간 늦게 반영). 노출은 채널 담당 팀원이 아래 칸에 인사이트 숫자를 넣으면 들어갑니다. 넣지 않은 날은 "못 봄"으로 보입니다.</p>
+  </header>
+
+  <div class="cards">
+    <div class="card"><span class="label">노출</span><span class="help">블로그·인스타에서 보인 횟수 (채널 합계)</span><span class="value none" id="v-exposure">—</span></div>
+    <div class="card teal"><span class="label">방문</span><span class="help">사이트를 연 횟수</span><span class="value none" id="v-visits">—</span></div>
+    <div class="card"><span class="label">행동</span><span class="help">지도 버튼을 누른 사람 수 (같은 기기는 하루 1번)</span><span class="value none" id="v-actions">—</span></div>
+  </div>
+  <p class="meta">가장 최근 날짜: <b id="v-day">—</b> · 마지막 집계: <span id="v-updated">—</span></p>
+
+  <section class="panel">
+    <div class="phead">
+      <h2>채널별 퍼널</h2>
+      <div class="seg" id="range" role="group" aria-label="기간">
+        <button type="button" data-r="1">오늘</button><button type="button" data-r="7">최근 7일</button><button type="button" data-r="all" aria-pressed="true">전체</button>
+      </div>
+    </div>
+    <p class="meta">노출 → 방문 → 행동 순서로 얼마나 이어졌는지 채널마다 봅니다. 채널은 링크의 <code>utm_source</code>로 나누고, UTM이 없으면 들어온 사이트 주소로 나눕니다.</p>
+    <div class="legend"><span><i style="background:var(--navy)"></i>노출</span><span><i style="background:#4f6fa8"></i>방문</span><span><i style="background:var(--teal)"></i>행동</span></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>채널</th><th class="num">노출</th><th class="num">방문</th><th class="num">노출→방문</th><th class="num">행동</th><th class="num">방문→행동</th><th>퍼널</th></tr></thead>
+        <tbody id="funnel"><tr><td colspan="7" class="none">불러오는 중…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>UTM 상세</h2>
+    <p class="meta">같은 채널 안에서 어느 자리(매체), 어느 캠페인, 어느 게시물(콘텐츠) 링크로 들어왔는지 봅니다. 위에서 고른 기간이 그대로 적용됩니다. "-"는 그 값이 없는 링크입니다.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>소스</th><th>매체</th><th>캠페인</th><th>콘텐츠</th><th class="num">방문</th><th class="num">행동</th><th class="num">방문→행동</th></tr></thead>
+        <tbody id="utm"><tr><td colspan="7" class="none">불러오는 중…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>노출 수 넣기</h2>
+    <p class="meta">채널 인사이트에서 그날 노출(조회) 수를 보고 넣어 주세요. 같은 날짜·채널을 다시 넣으면 새 숫자로 바뀝니다.</p>
+    <form class="in" id="in">
+      <label>날짜<input type="date" id="in-day" required></label>
+      <label>채널<select id="in-ch"><option value="instagram">인스타그램</option><option value="blog">블로그</option></select></label>
+      <label>노출 수<input type="number" id="in-value" min="0" step="1" inputmode="numeric" required></label>
+      <label>팀 코드<input type="password" id="in-code" autocomplete="off" required></label>
+      <button type="submit" class="btn" id="in-btn">저장</button>
+    </form>
+    <p id="in-msg"></p>
+  </section>
+
+  <section class="panel">
+    <h2>채널별 공유 링크</h2>
+    <p class="meta">홍보할 때 아래 링크를 그대로 붙여 주세요. 링크별 방문과 지도 버튼 클릭은 UTM 상세에서 확인할 수 있습니다. 포스터 방문을 집계하려면 아래 포스터 QR 링크로 QR을 만들어 주세요.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>채널</th><th>쓰는 곳</th><th>링크</th><th></th></tr></thead>
+        <tbody id="links"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>날짜별 기록</h2>
+    <p class="meta">12월 9일 낮 12시 20분 전에는 행동을 '모든 누름'으로 셌습니다. 그 숫자는 "옛 기준"으로 따로 적고, 퍼널과 전환율에는 넣지 않습니다.</p>
+    <p class="empty" id="empty">불러오는 중…</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>날짜</th><th class="num">노출</th><th class="num">방문</th><th class="num">행동</th><th class="num">방문→행동</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n) => Number(n).toLocaleString('ko-KR');
+  const pct = (a, b) => (b > 0 ? Math.round((a / b) * 1000) / 10 + '%' : '—');
+  const short = (iso) => iso.slice(2).replace(/-/g, '.');
+  const kstToday = () => new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  // 채널 묶기: utm_source 값이나 들어온 사이트 주소를 같은 채널로 모은다
+  const CH = {
+    instagram: { name: '인스타그램', color: '#1f2d4d' },
+    blog: { name: '블로그', color: '#1f8a8a' },
+    poster: { name: '포스터', color: '#9a6725' },
+    direct: { name: '직접 입력·기타', color: '#9aa4b2' },
+  };
+  const ALIAS = { instagram: 'instagram', 'instagram.com': 'instagram', 'l.instagram.com': 'instagram', ig: 'instagram',
+    blog: 'blog', naver_blog: 'blog', 'blog.naver.com': 'blog', 'm.blog.naver.com': 'blog' };
+  const chanOf = (src) => ALIAS[src] || src || 'direct';
+  const chName = (k) => (CH[k] ? CH[k].name : k);
+  const chColor = (k) => (CH[k] ? CH[k].color : '#6b7686');
+
+  // 공유 링크 목록
+  const BASE = 'https://relight-day.vercel.app/';
+  const CAMPAIGN = 'relight_mvp';
+  const LINKS = [
+    { name: '김민솔', source: 'instagram', medium: 'story', content: 'member1' },
+    { name: '조정민', source: 'instagram', medium: 'story', content: 'member2' },
+    { name: '인스타그램 프로필', source: 'instagram', medium: 'profile', content: '' },
+    { name: '포스터 QR', source: 'poster', medium: 'qr', content: '' },
+  ];
+  const linkOf = ({ source, medium, content }) => {
+    const params = new URLSearchParams({ utm_source: source, utm_medium: medium, utm_campaign: CAMPAIGN });
+    if (content) params.set('utm_content', content);
+    return `${BASE}?${params}`;
+  };
+  $('links').innerHTML = LINKS.map((link, i) => {
+    const isTeamStory = link.medium === 'story';
+    const channel = isTeamStory ? link.name : chName(link.source);
+    const where = isTeamStory ? '스토리' : link.name;
+    return `<tr><td><span class="chan"><i class="dot" style="background:${chColor(link.source)}"></i>${esc(channel)}</span></td><td>${esc(where)}</td><td class="link" id="lk${i}">${esc(linkOf(link))}</td><td><button type="button" class="btn sm" data-copy="${i}">복사</button></td></tr>`;
+  }).join('');
+  $('links').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-copy]'); if (!b) return;
+    const text = $('lk' + b.dataset.copy).textContent;
+    const done = () => { b.textContent = '복사됨'; setTimeout(() => { b.textContent = '복사'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => { prompt('링크를 복사해 주세요', text); });
+    else prompt('링크를 복사해 주세요', text);
+  });
+
+  let LIVE = null;
+  let RANGE = 'all';
+  const inRange = (day) => {
+    if (RANGE === 'all') return true;
+    const t = new Date(kstToday() + 'T00:00:00Z').getTime();
+    const d = new Date(day + 'T00:00:00Z').getTime();
+    return t - d < Number(RANGE) * 86400000 && d <= t;
+  };
+
+  const bar = (v, max) => `<i><b style="width:${max > 0 ? Math.max(v > 0 ? 3 : 0, Math.round((v / max) * 100)) : 0}%"></b></i>`;
+
+  function renderFunnel() {
+    const agg = {};
+    const get = (k) => (agg[k] = agg[k] || { exposure: 0, hasExp: false, visits: 0, actions: 0 });
+    const utm = {};
+    Object.entries(LIVE.days).forEach(([day, d]) => {
+      if (!inRange(day)) return;
+      Object.entries(d.bySrc || {}).forEach(([src, v]) => { const a = get(chanOf(src)); a.visits += v.visits; a.actions += v.actions; });
+      Object.entries(d.exposure || {}).forEach(([ch, v]) => { const a = get(chanOf(ch)); a.exposure += v; a.hasExp = true; });
+      Object.entries(d.byUtm || {}).forEach(([k, v]) => { const u = (utm[k] = utm[k] || { visits: 0, actions: 0 }); u.visits += v.visits; u.actions += v.actions; });
+    });
+    const keys = Object.keys(agg).sort((a, b) => (agg[b].exposure + agg[b].visits) - (agg[a].exposure + agg[a].visits));
+    if (!keys.length) {
+      $('funnel').innerHTML = '<tr><td colspan="7" class="none">이 기간에는 기록이 없습니다.</td></tr>';
+    } else {
+      const max = Math.max(1, ...keys.map((k) => Math.max(agg[k].exposure, agg[k].visits, agg[k].actions)));
+      const tot = { exposure: 0, hasExp: false, visits: 0, actions: 0 };
+      const row = (label, a, cls = '') => `<tr class="${cls}"><td>${label}</td>
+        <td class="num ${a.hasExp ? '' : 'none'}">${a.hasExp ? fmt(a.exposure) : '못 봄'}</td>
+        <td class="num">${fmt(a.visits)}</td>
+        <td class="num"><span class="rate">${a.hasExp ? pct(a.visits, a.exposure) : '—'}</span></td>
+        <td class="num">${fmt(a.actions)}</td>
+        <td class="num"><span class="rate">${pct(a.actions, a.visits)}</span></td>
+        <td>${cls ? '' : `<div class="funnel">${bar(a.exposure, max)}${bar(a.visits, max)}${bar(a.actions, max)}</div>`}</td></tr>`;
+      $('funnel').innerHTML = keys.map((k) => {
+        const a = agg[k];
+        tot.exposure += a.exposure; tot.hasExp = tot.hasExp || a.hasExp; tot.visits += a.visits; tot.actions += a.actions;
+        return row(`<span class="chan"><i class="dot" style="background:${chColor(k)}"></i>${esc(chName(k))}</span>`, a);
+      }).join('') + row('합계', tot, 'total');
+    }
+    const uk = Object.keys(utm).sort((a, b) => utm[b].visits - utm[a].visits);
+    $('utm').innerHTML = uk.length ? uk.map((k) => {
+      const [src, m, c, t] = k.split('~');
+      const link = c === CAMPAIGN
+        ? LINKS.find(({ source, medium, content }) => source === src && medium === m && content === (t || ''))
+        : undefined;
+      const v = utm[k];
+      return `<tr><td><span class="chan"><i class="dot" style="background:${chColor(chanOf(src))}"></i>${esc(src)}</span></td><td>${esc(m || '-')}</td><td>${esc(c || '-')}</td><td>${esc(link?.name || t || '-')}</td><td class="num">${fmt(v.visits)}</td><td class="num">${fmt(v.actions)}</td><td class="num">${pct(v.actions, v.visits)}</td></tr>`;
+    }).join('') : '<tr><td colspan="7" class="none">이 기간에는 기록이 없습니다.</td></tr>';
+  }
+
+  $('range').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-r]'); if (!b) return;
+    RANGE = b.dataset.r;
+    [...$('range').children].forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    if (LIVE) renderFunnel();
+  });
+
+  const expSum = (d) => { const v = Object.values(d.exposure || {}); return v.length ? v.reduce((a, b) => a + b, 0) : null; };
+  const setVal = (id, v) => { const el = $(id); el.textContent = v === null ? '못 봄' : fmt(v); el.classList.toggle('none', v === null); };
+
+  function render() {
+    $('v-updated').textContent = LIVE.counted;
+    renderFunnel();
+    const days = Object.keys(LIVE.days).sort();
+    const tbody = $('rows'); tbody.innerHTML = '';
+    if (!days.length) {
+      $('empty').hidden = false;
+      $('empty').textContent = '아직 기록이 없습니다. 사이트에 방문이 생기면 여기에 날짜별로 쌓입니다.';
+      ['v-exposure', 'v-visits', 'v-actions', 'v-day'].forEach((id) => { $(id).textContent = '아직 없음'; });
+      return;
+    }
+    $('empty').hidden = true;
+    const last = days[days.length - 1], L = LIVE.days[last];
+    setVal('v-exposure', expSum(L)); setVal('v-visits', L.visits); setVal('v-actions', L.actions);
+    $('v-day').textContent = short(last);
+    days.slice().reverse().forEach((day) => {
+      const d = LIVE.days[day], e = expSum(d);
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${short(day)}</td><td class="num ${e === null ? 'none' : ''}">${e === null ? '못 봄' : fmt(e)}</td><td class="num">${fmt(d.visits)}</td><td class="num">${fmt(d.actions)}${d.oldActions ? `<br><small class="meta">옛 기준 ${fmt(d.oldActions)}</small>` : ''}</td><td class="num">${pct(d.actions, d.visits)}</td>`;
+      tbody.appendChild(tr);
+    });
+  }
+
+  const load = (url) => fetch(url, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((d) => {
+    if (!d) {
+      $('empty').textContent = '집계를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.';
+      $('funnel').innerHTML = $('utm').innerHTML = '<tr><td colspan="7" class="none">집계를 불러오지 못했습니다.</td></tr>';
+      return;
+    }
+    LIVE = d; render();
+  });
+
+  // 노출 입력
+  $('in-day').value = kstToday();
+  try { $('in-code').value = localStorage.getItem('rd-code') || ''; } catch (e) {}
+  $('in').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const msg = $('in-msg'), btn = $('in-btn');
+    const day = $('in-day').value, channel = $('in-ch').value, value = $('in-value').value, code = $('in-code').value;
+    btn.disabled = true; msg.className = ''; msg.textContent = '저장하는 중…';
+    fetch('api/exposure', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ day, channel, value: Number(value), code }) })
+      .then((r) => {
+        if (r.status === 401) throw new Error('팀 코드가 맞지 않습니다.');
+        if (!r.ok) throw new Error('저장하지 못했습니다. 숫자와 날짜를 확인해 주세요.');
+        try { localStorage.setItem('rd-code', code); } catch (e) {}
+        msg.textContent = `${short(day)} ${chName(channel)} 노출 ${fmt(value)} 저장했습니다.`;
+        $('in-value').value = '';
+        return load('api/stats?fresh=' + Date.now());
+      })
+      .catch((e) => { msg.className = 'err'; msg.textContent = e.message; })
+      .finally(() => { btn.disabled = false; });
+  });
+
+  load('api/stats');
+})();
+</script>
+</body>
+</html>

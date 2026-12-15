@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>다시 켜지는 하루 · MVP 마케팅 중간 보고 (12.07–12.09)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  @font-face{font-family:DungGeunMo;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/DungGeunMo.woff) format("woff");font-display:swap}
+  :root{--night:#0e1024;--cream:#f4f1ea;--ink:#14142b;--muted:#5d6275;--line:#dcd8cc;--yellow:#ffe27a;--insta:#3b4f9a;--direct:#a3a7b5;--paper:#fffdf8}
+  *{box-sizing:border-box}
+  @page{size:A4;margin:0}
+  body{margin:0;background:#e9e6de;font-family:Pretendard,"Malgun Gothic",system-ui,sans-serif;color:var(--ink);word-break:keep-all}
+  .page{width:794px;height:1123px;margin:24px auto;background:var(--paper);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+  @media print{body{background:none}.page{margin:0;box-shadow:none}}
+  .px{font-family:DungGeunMo,Pretendard,sans-serif;font-weight:400;letter-spacing:.02em}
+
+  /* 머리 */
+  .hero{background:var(--night);color:var(--cream);padding:20px 40px;display:flex;gap:18px;align-items:center}
+  .hero img{width:64px;height:64px;image-rendering:pixelated;flex:none}
+  .hero .kick{font-size:12px;color:var(--yellow);letter-spacing:.06em}
+  .hero h1{margin:3px 0 3px;font-size:30px;line-height:1.15}
+  .hero p{margin:0;font-size:14px;color:#d9d6ea}
+  .hero .meta{margin-left:auto;font-size:12px;color:#b9b6cc;line-height:1.7;flex:none;text-align:right}
+  .hero .meta b{color:var(--cream);font-weight:700}
+
+  /* 요약 */
+  .sum{background:var(--yellow);border-bottom:4px solid var(--ink);padding:14px 40px;display:flex;gap:16px;align-items:flex-start}
+  .sum .tag{background:var(--ink);color:var(--yellow);padding:5px 10px;font-size:13px;flex:none;margin-top:2px}
+  .sum p{margin:0 0 6px;font-size:17px;font-weight:800;line-height:1.35}
+  .sum ul{margin:0;padding:0;list-style:none;display:flex;gap:18px;font-size:13px;font-weight:600}
+  .sum li::before{content:"■ ";font-size:9px;vertical-align:2px}
+
+  .body{padding:34px 40px 30px;display:flex;flex-direction:column;gap:42px;flex:1}
+  .label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;margin:0 0 8px}
+  .label .n{display:inline-grid;place-items:center;width:20px;height:20px;background:var(--ink);color:var(--yellow);font-size:11px}
+
+  /* 개요 */
+  .about{display:grid;grid-template-columns:1fr 1.25fr 1.5fr;border:2px solid var(--ink);background:#fff}
+  .about div{padding:14px 16px}
+  .about div+div{border-left:2px solid var(--ink)}
+  .about b{display:block;font-size:11px;color:var(--muted);margin-bottom:3px}
+  .about span{font-size:13.5px;font-weight:700;line-height:1.45}
+  .chip{display:inline-block;font-size:12px;padding:0 5px;border:2px solid var(--ink);margin-right:1px}
+  .chip.r{background:#ffd9d3}.chip.g{background:#d6f0d8}.chip.b{background:#d7e3ff}
+  .course{white-space:nowrap}
+
+  /* 지표 */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .kpi{border:2px solid var(--ink);background:#fff;padding:16px 16px;box-shadow:0 4px 0 var(--ink)}
+  .kpi .l{font-size:12px;font-weight:700;color:var(--muted)}
+  .kpi .v{font-size:46px;font-weight:900;line-height:1.1;margin:3px 0 2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .kpi .v small{font-size:16px;font-weight:800;margin-left:2px}
+  .kpi .s{font-size:11.5px;color:var(--muted)}
+  .kpi.hold{background:var(--night);color:var(--cream)}
+  .kpi.hold .l,.kpi.hold .s{color:#b9b6cc}
+  .kpi.hold .v{font-size:28px;padding:8px 0 5px;color:var(--yellow)}
+
+  .charts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .box{border:2px solid var(--ink);background:#fff;padding:16px 18px}
+  .box h3{margin:0 0 8px;font-size:13.5px}
+  .split{display:flex;height:28px;gap:2px;margin-bottom:14px}
+  .split i{display:block;height:100%}
+  .split i:first-child{border-radius:4px 0 0 4px}.split i:last-child{border-radius:0 4px 4px 0}
+  .ig{background:var(--insta)}.dr{background:var(--direct)}
+  .chs{display:flex;flex-direction:column;gap:10px}
+  .ch{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+  .ch .dot{width:10px;height:10px;border-radius:50%;flex:none}
+  .ch .n{margin-left:auto;font-size:16px;font-weight:900;font-variant-numeric:tabular-nums}
+  .ch .n small{font-size:11px;color:var(--muted);font-weight:600;margin-left:4px}
+  .ch.zero,.ch.zero .n{color:var(--muted)}
+  .best{display:flex;align-items:baseline;gap:10px;margin:-2px 0 8px}
+  .best .bd{font-size:26px;font-weight:900}
+  .best .bd small{font-size:13px;color:var(--muted);margin-left:3px}
+  .best .bs{font-size:12px;color:var(--muted);margin-left:auto}
+
+  /* 만든 것 · 배운 것 */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .card{border:2px solid var(--ink);background:#fff;padding:16px 18px}
+  .card ul{margin:0;padding-left:16px;font-size:13px;line-height:1.7}
+  .card li b{font-weight:800}
+  .card li+li{margin-top:2px}
+
+  /* 다음 */
+  .next{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .step{border:2px solid var(--ink);background:var(--cream);padding:11px 13px;display:flex;gap:10px;align-items:flex-start}
+  .step .no{flex:none;width:24px;height:24px;display:grid;place-items:center;background:var(--ink);color:var(--yellow);font-size:13px}
+  .step p{margin:0;font-size:13.5px;font-weight:800;line-height:1.4}
+  .step p small{display:block;font-size:11.5px;font-weight:500;color:var(--muted);margin-top:2px}
+
+  footer{padding:9px 40px 12px;font-size:9.5px;color:var(--muted);line-height:1.55;border-top:1px solid var(--line)}
+  footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <img src="img/rion-0-off.png" alt="불이 꺼진 리온">
+    <div>
+      <div class="kick px">AXC 5팀 · MVP 마케팅 중간 보고</div>
+      <h1 class="px">다시 켜지는 하루</h1>
+      <p>캐릭터 리온과 광주 ACC 주변을 먹고 · 걷고 · 보는 하루 코스 기획전</p>
+    </div>
+    <div class="meta">측정 기간 <b>2026.12.07 – 12.09</b><br>집계 기준 <b>12.09 14:20</b><br>서비스 <b>relight-day.vercel.app</b></div>
+  </header>
+
+  <div class="sum">
+    <span class="tag px">요약</span>
+    <div>
+      <p>인스타그램이 유입의 절반 이상을 이끌고 있습니다. 가설 판정은 데이터를 더 모은 뒤 진행합니다.</p>
+      <ul><li>3일 방문 41회</li><li>인스타 유입 56%</li><li>지도 클릭 측정 기준 정비 완료 (12.09)</li></ul>
+    </div>
+  </div>
+
+  <main class="body">
+
+    <section>
+      <p class="label"><span class="n px">1</span>프로젝트 개요</p>
+      <div class="about">
+        <div><b>대상</b><span>광주에 2인 이상 방문한 여행객</span></div>
+        <div><b>제공 (MVP)</b><span>ACC 중심 걷기 코스 홈페이지<br><span class="course"><span class="chip r">R 먹고</span>→<span class="chip g">G 걷고</span>→<span class="chip b">B 보고</span></span></span></div>
+        <div><b>핵심가설 · 성공 기준</b><span>코스 지도를 눌러 볼 수 있게 하면 한 곳에 관심을 가진다 → 방문자 10명 중 5명 이상 지도 클릭</span></div>
+      </div>
+    </section>
+
+    <section>
+      <p class="label"><span class="n px">2</span>핵심 지표</p>
+      <div class="kpis">
+        <div class="kpi"><div class="l">방문</div><div class="v">41<small>회</small></div><div class="s">사이트를 연 횟수</div></div>
+        <div class="kpi"><div class="l">인스타 유입</div><div class="v">56<small>%</small></div><div class="s">41회 중 23회</div></div>
+        <div class="kpi"><div class="l">최다 방문일</div><div class="v">21<small>회</small></div><div class="s">12.08(화) · 전체의 51%</div></div>
+        <div class="kpi hold"><div class="l">가설 검증</div><div class="v px">판단 보류</div><div class="s">새 기준 측정 12.09~</div></div>
+      </div>
+    </section>
+
+    <section class="charts">
+      <div class="box">
+        <h3>채널별 유입 (3일 합계)</h3>
+        <div class="split" title="인스타 23 · 직접 18"><i class="ig" style="width:56%"></i><i class="dr" style="width:44%"></i></div>
+        <div class="chs">
+          <div class="ch"><i class="dot ig"></i>인스타그램<span class="n">23<small>56%</small></span></div>
+          <div class="ch"><i class="dot dr"></i>직접 입력 · 기타<span class="n">18<small>44%</small></span></div>
+          <div class="ch zero"><i class="dot" style="border:2px solid var(--muted)"></i>블로그<span class="n">0</span></div>
+        </div>
+      </div>
+      <div class="box">
+        <h3>최다 방문일 유입 구성</h3>
+        <div class="best"><span class="bd">12.08<small>화</small></span><span class="bs">하루 21회 · 3일 방문의 51%</span></div>
+        <div class="split" title="12.08 · 인스타 14 · 직접 7"><i class="ig" style="width:66.7%"></i><i class="dr" style="width:33.3%"></i></div>
+        <div class="chs">
+          <div class="ch"><i class="dot ig"></i>인스타그램<span class="n">14</span></div>
+          <div class="ch"><i class="dot dr"></i>직접 입력 · 기타<span class="n">7</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="two">
+      <div>
+        <p class="label"><span class="n px">3</span>측정 방법</p>
+        <div class="card"><ul>
+          <li>서비스 페이지 방문 · 지도 클릭을 <b>관리자 대시보드</b>로 자동 집계</li>
+          <li>퍼널: <b>노출 → 방문 → 행동(지도 클릭)</b>을 채널별로 확인</li>
+          <li>채널은 링크의 <b>UTM</b>으로 구분, 없으면 유입 주소로 구분</li>
+          <li>이름 · IP 등 <b>개인정보는 저장하지 않음</b></li>
+        </ul></div>
+      </div>
+      <div>
+        <p class="label"><span class="n px">4</span>발견한 점</p>
+        <div class="card"><ul>
+          <li>현재 유입은 <b>인스타그램 의존도</b>가 높고 블로그는 미운영</li>
+          <li>공유 링크에 UTM이 없어 <b>게시물별 성과는 아직 구분 불가</b></li>
+          <li>노출 수 미입력으로 <b>노출→방문 전환율은 미산출</b></li>
+          <li>행동 지표를 '모든 클릭'에서 <b>'지도 누른 사람'으로 개선</b> (12.09)</li>
+        </ul></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <b>데이터 출처</b> — 팀 관리자 대시보드 relight-day-admin.vercel.app (조정민 제작, 집계 2026-12-09 14:20) · <b>기획 출처</b> — 팀 저장소 AXC_team5/mvp/mvp.md<br>
+    방문 = 사이트를 연 횟수(사람 수 아님). 인스타그램 = l.instagram.com을 거친 유입. 지도 클릭은 12.09 12:20부터 새 기준(사람 수)으로 측정해 현재 1명이며, 이전 '모든 클릭' 341회는 판단에서 제외. 노출 수는 아직 입력되지 않음.
+  </footer>
+</div>
+</body>
+</html>

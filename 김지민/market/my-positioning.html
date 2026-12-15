@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>포지셔닝 맵 — 다시 켜지는 하루</title>
+<style>
+  :root {
+    --bg: #f7f6f2; --card: #ffffff; --ink: #1f2328; --muted: #6b7078; --line: #d9d7d0;
+    --grid: #ecebe6; --other: #5b6b80; --ours: #f2b705; --ours-ink: #7a5800; --unknown: #fbfaf7;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; line-height: 1.6; }
+  main { max-width: 920px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; }
+  .sub { color: var(--muted); margin: 0 0 24px; font-size: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .axes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  .axes div { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 14px; }
+  .axes b { display: block; font-size: 15px; margin-bottom: 2px; }
+  svg { width: 100%; height: auto; display: block; }
+  svg text { font-family: inherit; }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--muted); margin-top: 12px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .legend svg { width: 14px; height: 14px; flex: none; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--card); }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f0efe9; white-space: nowrap; }
+  tr.ours td { background: #fff7d6; }
+  .j { color: #b4441b; font-weight: 600; white-space: nowrap; }
+  ul { padding-left: 20px; }
+  .note { font-size: 14px; }
+  a { color: #2f5f9e; word-break: break-all; }
+  @media (max-width: 640px) { .axes { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>포지셔닝 맵 — 「다시 켜지는 하루 — 빛의 숲에서 빛 조각 모으기」</h1>
+  <p class="sub">작성: 김지민 · 2026-12-01 · 바탕 자료: <code>김지민/market/my-competitors.md</code>, <code>김지민/market/rawsearch.md</code></p>
+
+  <div class="axes">
+    <div><b>가로축 — 다니는 방식 (자유도)</b>왼쪽: 사람 가이드를 처음부터 끝까지 따라감 → 오른쪽: 가이드 없이 내 마음대로 다님</div>
+    <div><b>세로축 — 걸리는 시간</b>원점(아래): 하루 이상 → 위로 갈수록 짧음 (1시간 이하가 맨 위)</div>
+  </div>
+
+  <div class="card">
+    <svg viewBox="0 0 780 600" role="img" aria-label="포지셔닝 맵: 가로 자유도, 세로 걸리는 시간">
+      <!-- 시간 구간 -->
+      <g font-size="12" fill="#6b7078">
+        <rect x="100" y="40" width="620" height="80" fill="#fffbea"/>
+        <line x1="100" y1="120" x2="720" y2="120" stroke="#ecebe6"/>
+        <line x1="100" y1="190" x2="720" y2="190" stroke="#ecebe6"/>
+        <line x1="100" y1="265" x2="720" y2="265" stroke="#ecebe6"/>
+        <line x1="100" y1="340" x2="720" y2="340" stroke="#ecebe6"/>
+        <text x="92" y="84" text-anchor="end">1시간 이하</text>
+        <text x="92" y="159" text-anchor="end">1~1.5시간</text>
+        <text x="92" y="232" text-anchor="end">2시간</text>
+        <text x="92" y="307" text-anchor="end">3시간</text>
+        <text x="92" y="400" text-anchor="end">하루 이상</text>
+      </g>
+      <!-- 축 -->
+      <line x1="100" y1="440" x2="730" y2="440" stroke="#1f2328" stroke-width="1.5"/>
+      <line x1="100" y1="440" x2="100" y2="30" stroke="#1f2328" stroke-width="1.5"/>
+      <polygon points="730,435 740,440 730,445" fill="#1f2328"/>
+      <polygon points="95,30 100,20 105,30" fill="#1f2328"/>
+      <text x="100" y="462" font-size="12" fill="#6b7078">사람 가이드 따라감</text>
+      <text x="720" y="462" font-size="12" fill="#6b7078" text-anchor="end">내 마음대로</text>
+      <text x="410" y="482" font-size="13" text-anchor="middle" font-weight="600">다니는 방식 (자유도) →</text>
+      <text x="22" y="240" font-size="13" font-weight="600" transform="rotate(-90 22 240)" text-anchor="middle">걸리는 시간 (짧을수록 위) →</text>
+
+      <!-- 시간 근거 없음 줄 -->
+      <rect x="100" y="500" width="620" height="56" rx="8" fill="#fbfaf7" stroke="#d9d7d0" stroke-dasharray="4 4"/>
+      <text x="110" y="518" font-size="11" fill="#6b7078">시간 근거 없음 — 가로 위치만</text>
+
+      <!-- 직접 경쟁: 원 / 간접: 네모 / 대체재: 세모 -->
+      <g fill="#5b6b80" font-size="12.5">
+        <!-- ACC 투어 -->
+        <circle cx="152" cy="80" r="8"/>
+        <text x="164" y="76">ACC 투어</text><text x="164" y="91" font-size="11" fill="#6b7078">약 50분</text>
+        <!-- 도보 관광 해설 -->
+        <circle cx="183" cy="155" r="8"/>
+        <text x="195" y="151">도보 관광 해설</text><text x="195" y="166" font-size="11" fill="#6b7078">1~1.5시간</text>
+        <!-- 마이리얼트립 -->
+        <circle cx="214" cy="228" r="8"/>
+        <text x="226" y="224">마이리얼트립 「충장로 오래된 미래」</text><text x="226" y="239" font-size="11" fill="#6b7078">약 2시간</text>
+        <!-- 한복 미션투어 -->
+        <circle cx="460" cy="302" r="8"/>
+        <text x="472" y="298">충장축제 한복 미션투어</text><text x="472" y="313" font-size="11" fill="#6b7078">회차당 최대 3시간</text>
+        <!-- 템플스테이 -->
+        <rect x="236" y="388" width="15" height="15"/>
+        <text x="259" y="394">템플스테이 (증심사 등)</text><text x="259" y="409" font-size="11" fill="#6b7078">1박 2일 (블로그 기준)</text>
+        <!-- 시간 근거 없음 줄 -->
+        <rect x="207" y="526" width="15" height="15"/>
+        <text x="230" y="538">광주 웰니스 관광 콘텐츠</text>
+        <circle cx="580" cy="533" r="8"/>
+        <text x="592" y="529">동구칠성</text><text x="592" y="543">스탬프투어</text>
+      </g>
+
+      <!-- 대체재: 직접 계획 짜기 — 시간이 고객 마음대로라 세로 막대 -->
+      <g fill="#5b6b80">
+        <rect x="684" y="80" width="12" height="320" rx="6" fill="#5b6b80" fill-opacity="0.18" stroke="#5b6b80" stroke-dasharray="4 3"/>
+        <polygon points="690,71 699,88 681,88"/>
+        <polygon points="690,392 699,409 681,409"/>
+        <text x="676" y="140" font-size="12.5" text-anchor="end">직접 계획 짜기</text>
+        <text x="676" y="155" font-size="11" fill="#6b7078" text-anchor="end">시간은 고객 마음대로</text>
+      </g>
+
+      <!-- 우리 -->
+      <g>
+        <circle cx="510" cy="80" r="15" fill="#f2b705" stroke="#7a5800" stroke-width="2"/>
+        <text x="532" y="76" font-size="14" font-weight="700" fill="#7a5800">우리 — 다시 켜지는 하루</text>
+        <text x="532" y="93" font-size="11" fill="#7a5800">코스 1시간 이하 · 리온 안내</text>
+      </g>
+    </svg>
+    <div class="legend">
+      <span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#f2b705" stroke="#7a5800" stroke-width="1.5"/></svg>우리 서비스</span>
+      <span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#5b6b80"/></svg>직접 경쟁</span>
+      <span><svg width="14" height="14"><rect x="1" y="1" width="12" height="12" fill="#5b6b80"/></svg>간접 경쟁</span>
+      <span><svg width="14" height="14"><polygon points="7,1 13,13 1,13" fill="#5b6b80"/></svg>대체재</span>
+    </div>
+    <p class="note" style="margin:12px 0 0;color:#6b7078">맵에 못 찍은 것: <b>자연과 맞닿은 웰니스 기획전 (그 밖)</b> — 위치 모름, 조사 필요 (표의 칸이 전부 "조사 필요")</p>
+  </div>
+
+  <h2>점마다 위치를 정한 이유</h2>
+  <p class="note">숫자 근거가 있으면 숫자를 적고, 없으면 <span class="j">(판단)</span>이라고 표시했다. 가로축은 모두 판단이 섞여 있고, 세로축은 페이지에 적힌 시간을 썼다.</p>
+  <table>
+    <thead><tr><th>이름</th><th>구분</th><th>가로 (자유도)</th><th>세로 (시간)</th></tr></thead>
+    <tbody>
+      <tr class="ours"><td><b>우리</b></td><td>-</td><td>사람 가이드 없이 리온이 안내함, 먹는 시간은 자율 → 오른쪽. 다만 R → G → B 순서가 정해져 있어서 스탬프투어(코스 7개 중 고름)보다는 왼쪽 <span class="j">(판단)</span></td><td>코스만 1시간 이하 (김지민 결정, 2026-12-01). 먹는 시간은 빠진 값이라 다른 점과 똑같이 비교되지는 않음</td></tr>
+      <tr><td>ACC 투어</td><td>직접</td><td>해설사가 정해진 동선으로 처음부터 끝까지 안내, 정시 출발 → 맨 왼쪽 <span class="j">(판단)</span></td><td>약 50분 (ACC 누리집)</td></tr>
+      <tr><td>도보 관광 해설</td><td>직접</td><td>문화관광해설사와 함께 걷고, 최소 일주일 전 예약 → 왼쪽 <span class="j">(판단)</span></td><td>1~1.5시간 (경향신문 2025-06-02)</td></tr>
+      <tr><td>마이리얼트립 「충장로 오래된 미래」</td><td>직접</td><td>도슨트를 따라가고, 13:00에 만나서 출발 → 왼쪽 <span class="j">(판단)</span></td><td>약 2시간 (상품 페이지)</td></tr>
+      <tr><td>충장축제 한복 미션투어</td><td>직접</td><td>가이드는 없고 거점 11곳 이상 중 5곳 이상을 골라 인증. 대신 회차 시간이 정해져 있음 → 가운데보다 오른쪽 <span class="j">(판단)</span></td><td>회차당 최대 3시간 (청년통합플랫폼 공지)</td></tr>
+      <tr><td>템플스테이 (증심사 등)</td><td>간접</td><td>절에서 정한 일정대로 지냄 → 왼쪽 <span class="j">(판단)</span></td><td>1박 2일 → 하루 이상 (블로그 기준, 공식 확인 필요)</td></tr>
+      <tr><td>광주 웰니스 관광 콘텐츠</td><td>간접</td><td>"체험의 시작과 종료까지 하나의 프로그램으로 구성"(보도자료) → 왼쪽 <span class="j">(판단)</span></td><td>시간 근거 없음 → 아래 줄</td></tr>
+      <tr><td>동구칠성 스탬프투어</td><td>직접</td><td>가이드 없이 코스 7개 중 골라서 자유롭게 다님 → 오른쪽 <span class="j">(판단)</span></td><td>코스별 시간 근거 없음 → 아래 줄</td></tr>
+      <tr><td>직접 계획 짜기</td><td>대체재</td><td>장소·순서·시간을 다 스스로 정함 → 맨 오른쪽 <span class="j">(판단)</span></td><td>정해진 시간 없음 → 점 대신 1시간 이하~하루 이상 전체에 세로 막대로 표시 (고객이 정함)</td></tr>
+      <tr><td>자연과 맞닿은 웰니스 기획전 (그 밖)</td><td>간접</td><td colspan="2">위치 모름 — 조사 필요 (맵 밖)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>맵에서 보이는 것</h2>
+  <ul class="note">
+    <li>맨 위 칸(1시간 이하)에는 <b>우리랑 ACC 투어</b>만 있어. ACC 투어는 해설사를 따라가고, 우리는 내 속도로 다녀.</li>
+    <li>오른쪽 위(짧고 자유로움)에 있는 건 우리뿐이야. 다만 스탬프투어 시간을 알면 여기로 올 수 있어.</li>
+    <li>우리 시간은 먹는 시간을 뺀 코스 시간이야. 다른 점은 전체 시간이라 위치를 볼 때 이 차이를 같이 봐야 해.</li>
+    <li>"짧을수록 고객이 좋아한다"는 아직 근거가 없는 <span class="j">(판단)</span>이야.</li>
+  </ul>
+
+  <h2>조사 필요</h2>
+  <ul class="note">
+    <li>동구칠성 스탬프투어 코스별 걸리는 시간</li>
+    <li>광주 웰니스 관광 콘텐츠 프로그램별 시간</li>
+    <li>템플스테이 공식 일정 (당일형 프로그램이 있는지)</li>
+    <li>자연과 맞닿은 웰니스 기획전 (그 밖) — 실제 대상 찾기</li>
+  </ul>
+
+  <h2>출처</h2>
+  <table>
+    <thead><tr><th>사이트</th><th>주소</th><th>확인한 날짜</th></tr></thead>
+    <tbody>
+      <tr><td>국립아시아문화전당 — ACC투어</td><td><a href="https://www.acc.go.kr/main/contents.do?PID=060107">https://www.acc.go.kr/main/contents.do?PID=060107</a></td><td>2026-12-01</td></tr>
+      <tr><td>문화관광해설사 통합예약 — 도보 관광 해설</td><td><a href="https://www.kctg.or.kr/tour/touristSiteView.do?tourist_cd=TOURIST_ID00011648">https://www.kctg.or.kr/tour/touristSiteView.do?tourist_cd=TOURIST_ID00011648</a></td><td>2026-12-01</td></tr>
+      <tr><td>경향신문 — 해설사가 직접 만든 '광주 도보여행'</td><td><a href="https://www.khan.co.kr/article/202506021502011">https://www.khan.co.kr/article/202506021502011</a></td><td>2026-12-01</td></tr>
+      <tr><td>마이리얼트립 — 충장로 오래된 미래</td><td><a href="https://experiences.myrealtrip.com/products/3884993">https://experiences.myrealtrip.com/products/3884993</a></td><td>2026-12-01</td></tr>
+      <tr><td>전남광주청년통합플랫폼 — 충장축제 감성 한복투어 공지</td><td><a href="https://youth.jeonnam-gwangju.go.kr/www/52?postId=2358">https://youth.jeonnam-gwangju.go.kr/www/52?postId=2358</a></td><td>2026-12-01</td></tr>
+      <tr><td>광주아트패스 블로그 — 예술골목 스탬프투어</td><td><a href="https://blog.naver.com/gjartpass/224354534819">https://blog.naver.com/gjartpass/224354534819</a></td><td>2026-12-01</td></tr>
+      <tr><td>증심사 템플스테이 (검색 미리보기만)</td><td><a href="https://jeungsimsa.templestay.com">https://jeungsimsa.templestay.com</a></td><td>2026-12-01</td></tr>
+      <tr><td>광주관광공사 — 웰니스 관광콘텐츠 보도자료</td><td><a href="https://www.gjto.or.kr/board.es?mid=a10204000000&amp;bid=0005&amp;act=view&amp;list_no=10241">https://www.gjto.or.kr/board.es?mid=a10204000000&amp;bid=0005&amp;act=view&amp;list_no=10241</a></td><td>2026-12-01</td></tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>포지셔닝 맵 — 김주연</title>
+<style>
+:root{
+  --bg:#f6f3ec; --card:#ffffff; --ink:#222; --sub:#5b5b5b; --line:#d9d4c7; --grid:#ece7dc;
+  --direct:#2f6fb3; --indirect:#3a9d6a; --subst:#8a8a8a; --ours:#e0592a; --hl:#fff4d6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16181b; --card:#202328; --ink:#ececec; --sub:#a9adb3; --line:#3a3e45; --grid:#2b2f35;
+    --direct:#6ea8e6; --indirect:#5cc28d; --subst:#9aa0a6; --ours:#ff7a45; --hl:#3a3320;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16181b; --card:#202328; --ink:#ececec; --sub:#a9adb3; --line:#3a3e45; --grid:#2b2f35;
+  --direct:#6ea8e6; --indirect:#5cc28d; --subst:#9aa0a6; --ours:#ff7a45; --hl:#3a3320;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:28px;margin:0 0 6px;letter-spacing:-.5px}
+h2{font-size:20px;margin:34px 0 10px}
+.sub{color:var(--sub);font-size:14.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:16px 0}
+.meta .card b{display:block;font-size:13px;color:var(--sub);margin-bottom:2px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin:10px 0 6px}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block}
+.mapbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+svg{width:100%;height:auto;display:block}
+.tip{position:fixed;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13.5px;max-width:300px;box-shadow:0 4px 14px rgba(0,0,0,.15);display:none;z-index:5}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+th{background:var(--grid);font-size:13px}
+tr.ours td{background:var(--hl)}
+tr:hover td{background:var(--hl)}
+.num{font-weight:800;display:inline-flex;width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center;color:#fff;font-size:12px}
+.tag{display:inline-block;border-radius:6px;padding:0 6px;font-size:12px;font-weight:700;border:1px solid var(--line)}
+.judge{color:var(--ours);font-weight:700}
+.tblwrap{overflow-x:auto}
+.ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.ins .card h3{margin:0 0 6px;font-size:16px}
+footer{margin-top:30px;font-size:13px;color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>포지셔닝 맵 — 고객이 고를 때 따지는 두 가지</h1>
+  <div class="sub">「다시 켜지는 하루」 · 김주연 · 2026-12-01 · 이름은 팀 경쟁 · 대체재 합본 <code>market/competitors.md</code> 3번 표의 26개 + 우리 서비스</div>
+
+  <div class="meta">
+    <div class="card"><b>가로축 — 하루 순서를 정해 주나</b>0 = 갈 곳 · 순서를 내가 다 짜야 함 → 10 = 보고 · 먹고 · 쉬는 순서까지 정해 줌<br><span class="sub">왜: 페인포인트 TOP 3 “장소 사이 길 안내가 없어 헤맴” · JTBD “헤매지 않고” · 지도 앱 약점 “하루 순서는 짜 주지 않음”</span></div>
+    <div class="card"><b>세로축 — 오늘 바로 쓸 수 있나</b>0 = 기간 · 예약 · 인원 조건이 있어 오늘은 못 씀 → 10 = 언제든 바로 씀<br><span class="sub">왜: 고객은 광주에 짧게 온 2인 이상 여행객 (spec/spec.md) · 경쟁 약점에 “기간 한정 · 예약 · 2명 안 차면 취소”가 많음</span></div>
+    <div class="card"><b>읽는 법</b>점 숫자 = 아래 표 번호 · 점에 마우스를 올리면 이름 · 이유가 보임 · 이유에 숫자 근거가 없으면 <span class="judge">(판단)</span></div>
+  </div>
+
+  <div class="legend">
+    <span class="lg"><span class="dot" style="background:var(--direct)"></span>직접 경쟁에 넣은 사람이 있음</span>
+    <span class="lg"><span class="dot" style="background:var(--indirect)"></span>간접 경쟁 (직접은 없음)</span>
+    <span class="lg"><span class="dot" style="background:var(--subst)"></span>대체재만</span>
+    <span class="lg"><span class="dot" style="background:var(--ours)"></span><b>우리 서비스</b></span>
+  </div>
+
+  <div class="mapbox"><svg id="map" viewBox="0 0 1000 720" role="img" aria-label="포지셔닝 맵"></svg></div>
+  <div class="tip" id="tip"></div>
+
+  <h2>점마다 위치를 정한 이유</h2>
+  <div class="tblwrap"><table id="tbl">
+    <thead><tr><th>#</th><th>이름</th><th>칸 (넣은 사람)</th><th>가로 · 순서</th><th>세로 · 바로</th><th>위치를 정한 이유</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+
+  <h2>맵을 보고 알게 된 것 (판단)</h2>
+  <div class="ins">
+    <div class="card"><h3>오른쪽 위가 비어 있다</h3>순서를 정해 주면서(가로 7 이상) 오늘 바로 쓸 수 있는(세로 7 이상) 것은 <b>우리 서비스뿐</b>이다. 가장 가까운 것은 블로그 · SNS 코스 글(6, 10)과 대한민국 구석구석(6, 9)인데 둘 다 순서를 “제안”만 한다.</div>
+    <div class="card"><h3>오른쪽 아래에 직접 경쟁이 몰려 있다</h3>스탬프 투어 · 해설사 투어 · 한복 미션투어 · 마이리얼트립 · 야행은 코스는 정해 주지만 <b>기간 · 예약 · 인원 조건</b>이 있다. 짧게 온 여행객이 “오늘” 쓰기 어렵다.</div>
+    <div class="card"><h3>왼쪽 위는 무료 대체재</h3>지도 앱 · 직접 계획 · 인증샷 · 숙소 쉬기 · 쇼핑은 언제든 쓰지만 순서는 내가 짠다. 고객이 가장 쉽게 고르는 쪽이라, 우리는 <b>“순서를 정해 줘서 헤매지 않는다”</b>를 분명히 보여 줘야 한다.</div>
+    <div class="card"><h3>우리 위치의 약점</h3>세로 8은 홈페이지 기준이다. 현장 체험은 <b>6시 마감</b>이고 기획 기간 · 협업 가게는 미정이라(spec/spec.md ⑥), 기간을 정하면 스탬프 투어처럼 아래로 내려갈 수 있다.</div>
+  </div>
+
+  <h2>팀원끼리 서로 다른 축으로 그려 보기</h2>
+  <p class="sub">같은 이름을 다른 축으로 놓으면 다른 빈자리가 보인다. 아래 축은 각자 경쟁 파일의 ‘나눈 기준’에서 뽑은 <b>제안</b>이다 (판단). 각자 자기 축으로 my-positioning을 그려 비교하면 좋다.</p>
+  <div class="tblwrap"><table>
+    <thead><tr><th>팀원</th><th>가로축 제안</th><th>세로축 제안</th><th>그 축을 고른 이유 (각자 파일)</th><th>보일 것 같은 것 (판단)</th></tr></thead>
+    <tbody>
+      <tr class="ours"><td>김주연 (이 맵)</td><td>하루 순서를 정해 주나</td><td>오늘 바로 쓸 수 있나</td><td>직접 경쟁 = 같은 방법(코스를 정해 줌) · 페인포인트 TOP 3 길 헤맴</td><td>오른쪽 위가 비어 있음</td></tr>
+      <tr><td>김민솔</td><td>ACC에서 얼마나 가까운가 (걸어서 10분 안)</td><td>같은 날에 하나 (상시 ↔ 특정 날)</td><td>직접 경쟁 = ACC 10분 안 같은 날 기획전</td><td>같은 날 · 같은 동네에서 겹치는 행사가 드러남</td></tr>
+      <tr><td>김지민</td><td>쉼 · 웰니스가 얼마나 들어 있나</td><td>2인 이상이 함께 하기 좋은가</td><td>고객이 해내려는 일 = 2인 이상이 하루를 쉬면서 알차게 보내기</td><td>쉼은 많지만 2인 기준은 드묾 (마이리얼트립만 최소 2명)</td></tr>
+      <tr><td>조정민</td><td>캐릭터가 있나</td><td>기념을 손에 남기나 (사진 ↔ 상품)</td><td>직접 경쟁 = 지역 캐릭터로 여행 · 상품을 파는 것</td><td>캐릭터가 걷는 코스를 안내하는 자리가 비어 있음</td></tr>
+    </tbody>
+  </table></div>
+
+  <footer>
+    근거: 팀 <code>market/competitors.md</code> (커밋 9509da0) 3번 합친 표 · 각자 원자료 (<code>김주연/market/raw-search.md</code> · <code>김지민/market/rawsearch.md</code> · <code>조정민/26.12.01/market/raw-search.md</code>) · <code>spec/spec.md</code> · <code>journey/pain-top3.md</code>. 점수(0~10)는 고객이 실제로 매긴 값이 아니라, 위 자료를 보고 김주연이 정한 상대 위치다. 숫자 근거가 없는 위치는 <span class="judge">(판단)</span>으로 표시했다. 표에 없는 이름은 넣지 않았다.
+  </footer>
+</div>
+
+<script>
+// cat: d=직접 있음, i=간접(직접 없음), s=대체재만, o=우리
+const P=[
+ {n:1,name:"지자체 · 공공 스탬프 투어",cat:"d",who:"직접 김주연 · 김지민 / 간접 조정민",x:8,y:4,why:"순서: 정해진 코스를 돌며 도장 (동구칠성 7개 코스 중 선택) · 바로: 기간 한정 — 교통공사 가을 투어 한 달(2026-10), 도시철도 2주, 오월 보름. 동구칠성은 6개월이지만 거점 ‘여행자의 집 ZIP’ 월요일 휴무"},
+ {n:2,name:"두루누비",cat:"d",who:"직접 김주연",x:3,y:9,why:"순서: GPS 따라가기는 있지만 ACC 주변 공식 코스를 못 찾음 → 우리 고객에게는 낮음 (판단) · 바로: 앱이라 언제든 (판단)"},
+ {n:3,name:"대한민국 구석구석",cat:"d",who:"직접 김주연",x:6,y:9,why:"순서: 동명동 → 푸른길 → ACC 당일 코스를 ‘제안’ (2019년 정보) · 바로: 웹이라 언제든 (판단)"},
+ {n:4,name:"ACC 투어 · 체험",cat:"d",who:"직접 김지민 / 간접 조정민 / 김민솔 협업",x:5,y:6,why:"순서: ACC 안만 정해진 순서 (약 50분) — 먹고 · 쉬기는 없음 (판단) · 바로: 하루 4회 · 현장 신청 가능, 온라인 예약은 2일 전 17:00까지, 다국어 투어는 외국인 단체만"},
+ {n:5,name:"해설사와 걷는 투어",cat:"d",who:"직접 김지민 / 간접 조정민",x:7,y:2,why:"순서: 해설사와 정해진 코스 · 바로: 최소 일주일 전 예약, 오월 기억여행은 5월 토요일 5회 · 회당 40명 사전 예약"},
+ {n:6,name:"충장축제 한복 미션투어",cat:"d",who:"직접 김지민",x:7,y:1,why:"순서: 거점 11곳 이상 미션 코스 · 바로: 2026년 축제 기간 7일만"},
+ {n:7,name:"마이리얼트립 「충장로 오래된 미래」",cat:"d",who:"직접 김지민",x:8,y:3,why:"순서: 도슨트가 정한 코스 · 바로: 예약 상품, 2명 안 차면 취소 · 지금도 운영하는지 조사 필요 (판단 포함)"},
+ {n:8,name:"ACC 근처 같은 날 다른 기획전",cat:"d",who:"직접 김민솔",x:4,y:3,why:"자료 없음 (조사 필요) — 기획전은 보통 기간이 있고 순서는 행사마다 다름 (판단)"},
+ {n:9,name:"지역 캐릭터 여행 (대전 꿈돌이 등)",cat:"d",who:"직접 조정민",x:1,y:1,why:"순서: 걷는 코스 · 스탬프 없음 · 바로: 광주에 온 여행객은 대전에 가야 해서 오늘은 못 씀 (판단)"},
+ {n:10,name:"블로그 · SNS 코스 글",cat:"d",who:"직접 김민솔 / 간접 김주연 / 대체 김지민 · 조정민",x:6,y:10,why:"순서: 남이 짠 순서를 보여 줌 (“걸어서 3~13분”, #32) — 글마다 흩어짐 · 바로: 무료 · 언제든"},
+ {n:11,name:"지도 앱 (네이버 · 카카오)",cat:"i",who:"간접 김주연 / 대체 김민솔 · 김지민 · 조정민",x:2,y:10,why:"순서: 장소 추천(랭킹 · 발견 탭)은 하지만 하루 순서는 짜 주지 않음 · 바로: 무료 · 누구나 이미 씀"},
+ {n:12,name:"국가유산 야행 스탬프 미션",cat:"i",who:"간접 조정민",x:7,y:0.5,why:"순서: 세 구역 미션 · 도장 · 바로: 4/24~25 이틀뿐 · 밤 행사"},
+ {n:13,name:"ACC 문화상품점 ‘들락’",cat:"i",who:"간접 조정민",x:0.5,y:7,why:"순서: 코스가 아님 · 바로: ACC 안에 있어 들르기 쉬움, 운영 시간은 있음 (판단)"},
+ {n:14,name:"크리스마스 빛축제",cat:"i",who:"간접 조정민",x:5,y:4,why:"순서: 양림동~ACC~동명동 같은 길을 걸음 — 먹고 쉬기는 따로 (판단) · 바로: 12/1~31 한 달, 밤"},
+ {n:15,name:"템플스테이",cat:"i",who:"간접 김지민",x:3,y:1.5,why:"자료 부족 (조사 필요) — 절 안 일정은 있지만 ACC 하루 코스는 아님, 1박 2일 · 예약 (판단)"},
+ {n:16,name:"광주 웰니스 관광 콘텐츠",cat:"i",who:"간접 김지민",x:2,y:2,why:"순서: 기업별 프로그램 (판단) · 바로: 2026년 사업은 외국인 대상 — 국내 2인 예약 가능 여부 조사 필요"},
+ {n:17,name:"자연 웰니스 기획전 (그 밖)",cat:"i",who:"간접 김지민",x:3,y:3,why:"자료 없음 (조사 필요) — 기획전은 보통 기간이 있음 (판단)"},
+ {n:18,name:"펭귄마을 · 관광지 · 놀거리",cat:"i",who:"간접 김민솔",x:1,y:9,why:"순서: 장소 하나 — 하루 순서는 내가 짬 (판단) · 바로: 상시 관광지 (판단)"},
+ {n:19,name:"카페 투어 (동명동)",cat:"i",who:"간접 김민솔 / 대체 김주연",x:1.5,y:7.5,why:"순서: 카페가 흩어져 있음 (#45) — 내가 고름 · 바로: 주말에도 11시쯤 엶 (#45), 낮엔 썰렁 (#50)"},
+ {n:20,name:"쇼핑 (백화점 · 충장로)",cat:"i",who:"간접 김민솔 / 대체 김주연",x:0.5,y:8.5,why:"순서: 코스 없음 · 바로: 상시 영업 (판단). 관광 소비 48.1% · 외지인 내비 상위에 백화점"},
+ {n:21,name:"다른 지역 · 도시 여행",cat:"s",who:"대체 김주연 · 김민솔",x:1,y:2.5,why:"순서: 그 지역에서 내가 짬 (판단) · 바로: 이미 광주에 온 날에는 다른 도시로 가기 어려움 (판단)"},
+ {n:22,name:"직접 계획 짜기 · 그냥 다니기",cat:"s",who:"대체 4명 모두",x:0,y:10,why:"순서: 내가 · 일행과 다 정함 · 바로: 무료 · 언제든 (#6 #24 #235 사람들이 이미 이렇게 다님)"},
+ {n:23,name:"하늘마당에서 그냥 쉬기",cat:"s",who:"대체 조정민",x:0.5,y:6,why:"순서: 없음 · 바로: 개방 기간이 정해져 있음 (#35 #40), 금연 · 금주 · 취사 금지"},
+ {n:24,name:"숙소에서 쉬기",cat:"s",who:"대체 김민솔",x:0,y:8.5,why:"순서: 없음 · 바로: 숙소가 있으면 언제든 — 당일치기는 해당 없음 (판단)"},
+ {n:25,name:"ACC만 보고 돌아가기",cat:"s",who:"대체 김민솔",x:1.5,y:8,why:"순서: ACC 하나 · 바로: ACC 운영 시간 안에서 (6시 마감, #250) (판단)"},
+ {n:26,name:"인증샷 SNS에 올리기",cat:"s",who:"대체 조정민",x:0.3,y:9.5,why:"순서: 없음 · 바로: 무료 · 언제든 (판단)"},
+ {n:"★",name:"우리 서비스 — 「다시 켜지는 하루」 홈페이지",cat:"o",who:"우리",x:9,y:8,why:"순서: 빛 조각 3개 코스 B 보고 → R 먹고 → G 걷고로 순서를 정해 주고, 장소마다 지도 버튼 (spec F1 · F2) · 바로: 홈페이지는 언제든, 단 현장 체험은 6시 마감이고 기획 기간 · 협업 가게는 미정 (판단)"}
+];
+const col={d:"var(--direct)",i:"var(--indirect)",s:"var(--subst)",o:"var(--ours)"};
+const catName={d:"직접",i:"간접",s:"대체재",o:"우리"};
+const svg=document.getElementById('map'), NS="http://www.w3.org/2000/svg";
+const L=90,R=960,T=56,B=650, W=R-L, H=B-T;
+const sx=v=>L+W*(v+0.5)/11, sy=v=>B-H*(v+0.5)/11;
+function el(t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;svg.appendChild(e);return e;}
+// quadrant shading
+el('rect',{x:sx(5),y:T,width:R-sx(5),height:sy(5)-T,fill:"var(--hl)",opacity:.7});
+for(let i=0;i<=10;i++){el('line',{x1:sx(i),y1:T,x2:sx(i),y2:B,stroke:"var(--grid)"});el('line',{x1:L,y1:sy(i),x2:R,y2:sy(i),stroke:"var(--grid)"});
+ el('text',{x:sx(i),y:B+18,'text-anchor':'middle','font-size':12,fill:"var(--sub)"},i);el('text',{x:L-10,y:sy(i)+4,'text-anchor':'end','font-size':12,fill:"var(--sub)"},i);}
+el('line',{x1:sx(5),y1:T,x2:sx(5),y2:B,stroke:"var(--line)",'stroke-width':2,'stroke-dasharray':"6 5"});
+el('line',{x1:L,y1:sy(5),x2:R,y2:sy(5),stroke:"var(--line)",'stroke-width':2,'stroke-dasharray':"6 5"});
+el('rect',{x:L,y:T,width:W,height:H,fill:"none",stroke:"var(--line)",'stroke-width':1.5});
+el('text',{x:(L+R)/2,y:B+44,'text-anchor':'middle','font-size':15,'font-weight':700,fill:"var(--ink)"},"하루 순서를 정해 주나  →  (0 내가 다 짬 · 10 순서까지 정해 줌)");
+const yl=el('text',{x:22,y:(T+B)/2,'text-anchor':'middle','font-size':15,'font-weight':700,fill:"var(--ink)",transform:`rotate(-90 22 ${(T+B)/2})`},"오늘 바로 쓸 수 있나  →  (0 기간·예약 조건 · 10 언제든)");
+el('text',{x:R,y:T-12,'text-anchor':'end','font-size':13,'font-weight':700,fill:"var(--sub)"},"↗ 순서를 정해 주고 · 오늘 바로");
+el('text',{x:L,y:T-12,'font-size':13,'font-weight':700,fill:"var(--sub)"},"↖ 내가 짜고 · 오늘 바로 (무료 대체재)");
+el('text',{x:R,y:B-8,'text-anchor':'end','font-size':13,fill:"var(--sub)"},"↘ 순서를 정해 주지만 · 기간 · 예약 조건");
+el('text',{x:L+8,y:B-8,'font-size':13,fill:"var(--sub)"},"↙ 내가 짜고 · 오늘은 어려움");
+// jitter identical/near points
+const used=[];
+const tip=document.getElementById('tip');
+P.forEach(p=>{
+  let cx=sx(p.x), cy=sy(p.y);
+  used.forEach(u=>{ if(Math.hypot(u[0]-cx,u[1]-cy)<26){ cx+=16; cy-=8; } });
+  used.push([cx,cy]);
+  const r=p.cat==='o'?20:14;
+  const g=document.createElementNS(NS,'g'); g.style.cursor='pointer'; svg.appendChild(g);
+  const c=document.createElementNS(NS,p.cat==='o'?'polygon':'circle');
+  if(p.cat==='o'){const pts=[];for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,rr=i%2?r*.45:r;pts.push((cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1));}c.setAttribute('points',pts.join(' '));}
+  else{c.setAttribute('cx',cx);c.setAttribute('cy',cy);c.setAttribute('r',r);}
+  c.setAttribute('fill',col[p.cat]); c.setAttribute('stroke','var(--card)'); c.setAttribute('stroke-width',2); g.appendChild(c);
+  if(p.cat!=='o'){const t=document.createElementNS(NS,'text');t.setAttribute('x',cx);t.setAttribute('y',cy+4);t.setAttribute('text-anchor','middle');t.setAttribute('font-size',12);t.setAttribute('font-weight',800);t.setAttribute('fill','#fff');t.textContent=p.n;g.appendChild(t);}
+  else{const t=document.createElementNS(NS,'text');t.setAttribute('x',cx+26);t.setAttribute('y',cy+5);t.setAttribute('font-size',15);t.setAttribute('font-weight',800);t.setAttribute('fill','var(--ours)');t.textContent='우리 서비스';g.appendChild(t);}
+  g.addEventListener('mousemove',e=>{tip.style.display='block';tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px';tip.innerHTML=`<b>${p.n}. ${p.name}</b><br>가로 ${p.x} · 세로 ${p.y} · ${catName[p.cat]}<br>${p.why}`;});
+  g.addEventListener('mouseleave',()=>tip.style.display='none');
+});
+// table
+const tb=document.querySelector('#tbl tbody');
+const esc=s=>s.replace(/\(판단[^)]*\)/g,m=>`<span class="judge">${m}</span>`);
+P.slice().sort((a,b)=>(a.cat==='o')?-1:(b.cat==='o')?1:a.n-b.n).forEach(p=>{
+  const tr=document.createElement('tr'); if(p.cat==='o')tr.className='ours';
+  tr.innerHTML=`<td><span class="num" style="background:${col[p.cat]}">${p.n}</span></td><td><b>${p.name}</b></td><td><span class="tag">${catName[p.cat]}</span> ${p.who}</td><td>${p.x}</td><td>${p.y}</td><td>${esc(p.why)}</td>`;
+  tb.appendChild(tr);
+});
+</script>
+</body>
+</html>

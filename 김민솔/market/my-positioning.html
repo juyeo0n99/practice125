@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>포지셔닝 맵 — 「다시 켜지는 하루」 (김민솔)</title>
+<style>
+  body { font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #1f1f1f; background: #fff; margin: 0; padding: 32px 24px 48px; }
+  main { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 22px; font-weight: 700; margin: 0 0 6px; }
+  h2 { font-size: 17px; font-weight: 700; margin: 36px 0 10px; }
+  .sub { font-size: 13px; color: #6b6b6b; margin: 0 0 20px; line-height: 1.6; }
+  svg { width: 100%; height: auto; display: block; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.5; }
+  th, td { border-bottom: 1px solid #e4e3dd; padding: 7px 6px; text-align: left; vertical-align: top; }
+  th { background: #f4f3ef; font-weight: 600; }
+  td.n { text-align: center; white-space: nowrap; }
+  .us td { background: #fdf1ea; }
+  ul { font-size: 13px; line-height: 1.7; padding-left: 20px; }
+  .foot { font-size: 12px; color: #8a8a8a; margin-top: 28px; }
+</style>
+</head>
+<body>
+<main>
+<h1>포지셔닝 맵 — 「다시 켜지는 하루」</h1>
+<p class="sub">바탕: 김민솔/market/my-competitors.md · 점의 위치는 대부분 (판단)이다. 숫자로 잰 것이 아니다 · 우리 점은 목표 위치 · 2026-12-01</p>
+
+<svg id="map" viewBox="0 0 680 520" role="img" aria-label="포지셔닝 맵. X축 준비·헤매는 시간 길다에서 짧다, Y축 보고·먹고·쉬기 하나만에서 셋 다. 우리 목표는 오른쪽 맨 위."></svg>
+
+<h2>축을 정한 이유 — 고객이 고를 때 따지는 것</h2>
+<table>
+  <tr><th>축</th><th>고객이 따지는 것</th><th>근거</th></tr>
+  <tr><td>X: 준비 · 헤매는 시간 (길다 ← → 짧다)</td><td>코스 짜고 길 찾느라 시간 버리기 싫다</td><td>페인포인트 TOP 3 "장소 사이 길 헤맴"(1건) · 카카오맵 길찾기 불만 8건 (spec F2) · JTBD "헤매지 않고" (bm/value.md)</td></tr>
+  <tr><td>Y: 보고 · 먹고 · 쉬기 (하나만 ← → 셋 다)</td><td>한 번 나와서 여러 가지를 채우고 싶다</td><td>JTBD "한곳에서 보고, 먹고, 걸으며" (bm/value.md) · 리뷰 265건 중 보기 61 · 먹기 35 · 쉬기 54건 (brand/segments.md)</td></tr>
+</table>
+
+<h2>점마다 위치를 정한 이유</h2>
+<p class="sub">X = 0(길다) ~ 10(짧다) · Y = 보고 · 먹고 · 쉬기 중 채우는 개수(1~3) · 숫자 근거가 없으면 (판단) · "누가 냈나"의 Claude = Claude와 토론할 때 Claude가 낸 항목</p>
+<table>
+  <tr><th>구분</th><th>이름</th><th>누가 냈나</th><th>X</th><th>X 이유</th><th>Y</th><th>Y 이유</th></tr>
+  <tr class="us"><td>우리</td><td><b>다시 켜지는 하루</b></td><td>—</td><td class="n">10</td><td>정해진 코스 하나 · 장소마다 지도 버튼 (spec F1 · F2). 목표 위치</td><td class="n">3</td><td>B 보고 · R 먹고 · G 걷고 3단계 (spec F1)</td></tr>
+  <tr><td>직접</td><td>ACC에서 열리는 다른 기획전</td><td>민솔 (Claude가 "같은 날 · 걸어서 10분 안"으로 좁힘)</td><td class="n">7.5</td><td>체험 프로그램이 순서를 정해 줌 (판단)</td><td class="n">1</td><td>보고 · 체험 위주 (판단)</td></tr>
+  <tr><td>직접</td><td>광주 안 다른 기획전</td><td>민솔</td><td class="n">3</td><td>ACC에서 멀면 따로 이동 · 길 찾기 (판단)</td><td class="n">1</td><td>보고만 (판단)</td></tr>
+  <tr><td>직접</td><td>ACC 전시</td><td>Claude</td><td class="n">5.5</td><td>동선 헷갈림 #201 · 내용 어려움 2건 · 표 · 줄 2건</td><td class="n">1</td><td>보고만 (판단)</td></tr>
+  <tr><td>직접</td><td>광주 하루 코스 서비스 · 콘텐츠</td><td>Claude</td><td class="n">8</td><td>코스는 짜 주지만 길 · 설명은 따로 찾아야 함 (판단)</td><td class="n">2</td><td>글마다 활동이 달라 셋 다는 어려움 (판단)</td></tr>
+  <tr><td>간접</td><td>북카페</td><td>민솔</td><td class="n">7</td><td>한 곳에 앉아 있으면 됨 (판단)</td><td class="n">2</td><td>먹고(음료) · 쉬기 (판단)</td></tr>
+  <tr><td>간접</td><td>보드게임카페</td><td>민솔</td><td class="n">4.5</td><td>한 곳이지만 찾아가야 함 (판단)</td><td class="n">1</td><td>먹고(음료) 정도 (판단)</td></tr>
+  <tr><td>간접</td><td>충장로</td><td>Claude</td><td class="n">5</td><td>한 상권 안에서 걸으며 구경 (판단)</td><td class="n">2</td><td>보고(거리 구경) · 먹고 (판단)</td></tr>
+  <tr><td>간접</td><td>혼자 하는 카페 투어</td><td>Claude</td><td class="n">4</td><td>가게가 흩어져 있음 #45 (1건)</td><td class="n">2</td><td>먹고 · 쉬기 (판단)</td></tr>
+  <tr><td>대체제</td><td>집에서 쉬기</td><td>민솔</td><td class="n">9.5</td><td>길 찾을 일 · 계획할 일 없음 (판단)</td><td class="n">1</td><td>쉬기만 (판단)</td></tr>
+  <tr><td>대체제</td><td>숙소에서 쉬기</td><td>Claude</td><td class="n">8.5</td><td>이동 · 계획 거의 없음 (판단)</td><td class="n">1</td><td>쉬기만 (판단)</td></tr>
+  <tr><td>대체제</td><td>다른 도시 여행</td><td>Claude</td><td class="n">1</td><td>도시부터 일정까지 새로 짜야 함 (판단)</td><td class="n">2</td><td>어디 가느냐에 따라 달라 가운데 (판단)</td></tr>
+  <tr><td>대체제</td><td>ACC만 보고 돌아가기</td><td>Claude</td><td class="n">6.5</td><td>다음 행선지 고민 없음 (판단)</td><td class="n">1</td><td>보고만 (판단)</td></tr>
+  <tr><td>대체제</td><td>지도 앱으로 혼자 코스 짜기</td><td>Claude</td><td class="n">3</td><td>직접 짜야 함 · 카카오맵 길찾기 불만 8건 (spec F2)</td><td class="n">2</td><td>넣기 나름이지만 다 짜기 번거로움 (판단)</td></tr>
+</table>
+
+<ul>
+  <li>뺀 것: "검색 · SNS 여행 콘텐츠"는 경쟁자가 아니라 홍보 채널이라 넣지 않았다</li>
+  <li>"집에서 쉬기"는 토론에서 "타겟이 여행객이라 대체제가 아니다"라는 반론이 나왔지만, 김민솔 의견이라 그대로 넣었다</li>
+  <li>우리 점은 아직 만들기 전이라 검증된 위치가 아니라 목표 위치다</li>
+</ul>
+<p class="foot">김민솔 · market/my-positioning.html · 2026-12-01</p>
+</main>
+<script>
+const NS='http://www.w3.org/2000/svg',s=document.getElementById('map');
+const X0=70,X1=650,Y0=460,Y1=30;
+const px=x=>X0+x*(X1-X0)/10, py=v=>Y0-(v-0.5)*(Y0-Y1)/3;
+const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);s.appendChild(e);return e;};
+const txt=(x,y,str,a,rot)=>{const e=el('text',Object.assign({x,y,'text-anchor':'middle','font-size':12,fill:'#1f1f1f'},a||{}));if(rot)e.setAttribute('transform',`rotate(-90 ${x} ${y})`);e.textContent=str;return e;};
+el('rect',{x:X0,y:Y1,width:X1-X0,height:Y0-Y1,rx:4,fill:'#f4f3ef',stroke:'#e4e3dd'});
+el('line',{x1:(X0+X1)/2,x2:(X0+X1)/2,y1:Y1,y2:Y0,stroke:'#c3c2b7','stroke-dasharray':'4 4'});
+el('line',{x1:X0,x2:X1,y1:(Y0+Y1)/2,y2:(Y0+Y1)/2,stroke:'#c3c2b7','stroke-dasharray':'4 4'});
+txt((X0+X1)/2,Y0+30,'준비 · 헤매는 시간 — 길다 ←  → 짧다',{'font-size':13,'font-weight':700});
+txt(X0-22,(Y0+Y1)/2,'보고 · 먹고 · 쉬기 — 하나만 ←  → 한 번에 셋 다',{'font-size':13,'font-weight':700},true);
+const P=[
+[['ACC에서 열리는','다른 기획전'],7.5,1,'A'],
+[['광주 안','다른 기획전'],3,1,'A'],
+[['ACC 전시'],5.5,1,'A'],
+[['광주 하루 코스','서비스 · 콘텐츠'],8,2,'A'],
+[['북카페'],7,2,'B'],
+[['보드게임카페'],4.5,1,'B'],
+[['충장로'],5,2,'B'],
+[['혼자 하는','카페 투어'],4,2,'A'],
+[['집에서 쉬기'],9.5,1,'A'],
+[['숙소에서 쉬기'],8.5,1,'B'],
+[['다른 도시 여행'],1,2,'A'],
+[['ACC만 보고','돌아가기'],6.5,1,'B'],
+[['지도 앱으로','혼자 코스 짜기'],3,2,'B']];
+P.forEach(([lab,x,v,pos])=>{const cx=px(x),cy=py(v);
+  el('circle',{cx,cy,r:7,fill:'#2a78d6',stroke:'#fff','stroke-width':2});
+  lab.forEach((l,i)=>txt(cx,pos==='A'?cy-14-(lab.length-1-i)*14:cy+24+i*14,l));});
+const ox=px(9.6),oy=py(3.1);
+el('circle',{cx:ox,cy:oy,r:11,fill:'none',stroke:'#eb6834','stroke-width':3,'stroke-dasharray':'4 3'});
+txt(ox-18,oy+4,'다시 켜지는 하루 (목표)',{'text-anchor':'end',fill:'#c94f1c','font-weight':700});
+</script>
+</body>
+</html>

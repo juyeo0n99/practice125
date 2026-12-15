@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김주연 MVP</title>
+<style>
+  :root { --ink: #1d2433; --bg: #fbf8f1; --accent: #f2b705; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body {
+    font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    font-size: 16px; line-height: 1.6;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 32px; line-height: 1.3; margin: 8px 0 8px; }
+  h2 { font-size: 20px; line-height: 1.4; margin: 40px 0 12px; padding-top: 12px; border-top: 2px solid var(--ink); }
+  h3 { font-size: 16px; margin: 24px 0 8px; }
+  p, ul { margin: 0 0 12px; }
+  ul { padding-left: 20px; }
+  li { margin: 0 0 4px; }
+  a { color: var(--ink); }
+  code { font-family: ui-monospace, Menlo, monospace; font-size: 16px; overflow-wrap: anywhere; }
+  .meta { margin: 0 0 16px; }
+  .meta li { list-style: none; margin-left: -20px; }
+
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+  .toc a { display: inline-block; border: 2px solid var(--ink); border-radius: 999px; padding: 2px 12px; text-decoration: none; font-weight: 700; }
+
+  .versions { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 0 0 12px; }
+  .ver { border: 2px solid var(--ink); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; }
+  .ver .tag { font-size: 20px; font-weight: 700; margin: 0 0 4px; }
+  .ver p { flex: 1; }
+  .ver a.open { display: block; text-align: center; font-weight: 700; text-decoration: none; background: var(--accent); border: 2px solid var(--ink); border-radius: 10px; padding: 10px 8px; }
+
+  .hypo { border: 2px solid var(--ink); border-radius: 12px; padding: 16px; background: var(--accent); margin: 0 0 12px; }
+  .hypo p { margin: 0 0 6px; }
+  .hypo p:last-child { margin: 0; }
+
+  .tbl { overflow-x: auto; margin: 0 0 12px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: 2px solid var(--ink); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--accent); }
+  td.id { font-weight: 700; white-space: nowrap; }
+  .label { display: inline-block; border: 2px solid var(--ink); border-radius: 6px; padding: 0 8px; font-weight: 700; }
+  .label.in { background: var(--accent); }
+
+  .check { list-style: none; padding: 0; }
+  .check li { border: 2px solid var(--ink); border-radius: 8px; padding: 8px 12px; margin: 0 0 6px; }
+  .check li::before { content: ""; display: inline-block; width: 14px; height: 14px; border: 2px solid var(--ink); border-radius: 3px; margin-right: 10px; vertical-align: -2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>다시 켜지는 하루 · 김주연 MVP</h1>
+  <ul class="meta">
+    <li>작성: 김주연 · 2026-12-02</li>
+    <li>기획전 형태: <b>온라인 기획전</b> (홈페이지). 범위는 “온라인 먼저 → 오프라인” (<code>spec/spec.md</code> ④)</li>
+    <li>기능은 <code>spec/spec.md</code> (팀 합본, F1 ~ F11)에 있는 것만 나눴다. 스펙 문서에 없는 기능은 더하지 않았다</li>
+    <li>표기: <b>(판단)</b> = 숫자 근거 없이 정한 것 · <b>(가정)</b> = 확인 전 값 · <b>모름</b> = 자료 없음</li>
+  </ul>
+  <ul class="toc">
+    <li><a href="#versions">MVP 화면</a></li>
+    <li><a href="#hypo">핵심 가설</a></li>
+    <li><a href="#features">기능 나누기</a></li>
+    <li><a href="#data">v0 데이터</a></li>
+    <li><a href="#done">완료 기준</a></li>
+    <li><a href="#team">팀과 맞출 것</a></li>
+    <li><a href="#src">출처</a></li>
+  </ul>
+
+  <h2 id="versions">MVP 화면 3가지</h2>
+  <p>세 화면 모두 F1 하루 코스 · F8 빛 조각 모으기 · F9 상품 소개만 담았다. 버튼을 눌러 시작 → B 보고 → R 먹고 → G 걷고 → 리온 켜짐 → 굿즈까지 간다.</p>
+  <div class="versions">
+    <div class="ver">
+      <p class="tag">v0 · 기본</p>
+      <p>색 3가지 · 글자 크기 3단계만 쓴 첫 화면. 굿즈 7종, 피크닉 키트 · 말랑이만 예상 가격.</p>
+      <a class="open" href="v0/index.html">v0 열기</a>
+    </div>
+    <div class="ver">
+      <p class="tag">v1 · 8비트 픽셀</p>
+      <p>그라데이션 밤하늘과 아케이드 게임 느낌. 리온 문구는 <code>brand/brand-skill.md</code> 말투 규칙에 맞췄다.</p>
+      <a class="open" href="v1/index.html">v1 열기</a>
+    </div>
+    <div class="ver">
+      <p class="tag">v2 · 캐릭터 시트</p>
+      <p>리온 캐릭터 시트 그림과 굿즈 기획용 이미지를 넣었다. <code>world-bible.md</code> · <code>persona.md</code> 참고.</p>
+      <a class="open" href="v2/index.html">v2 열기</a>
+    </div>
+  </div>
+  <p>GitHub 웹에서는 HTML이 코드로 보인다. 화면으로 보려면 파일을 내려받아 더블클릭해서 연다.</p>
+
+  <h2 id="hypo">1. 핵심 가설</h2>
+  <p>내 생각 (출발점): 기획전 홈페이지에 들어온 사람은 호감 · 호기심을 가지게 되어 캐릭터 굿즈를 산다. 핵심 기능은 캐릭터를 활용한 다양한 종류의 굿즈다.</p>
+  <div class="hypo">
+    <p><b>[누구]</b> 「다시 켜지는 하루」 온라인 기획전 홈페이지에 들어온, 광주에 짧게 놀러 온 외부 여행객은</p>
+    <p><b>[무엇을 해 주면]</b> 캐릭터 리온이 빛 조각을 모아 다시 켜지는 이야기와, 리온을 활용한 여러 종류의 굿즈를 보여 주면</p>
+    <p><b>[이렇게 행동한다]</b> 리온에게 호감 · 호기심이 생겨 캐릭터 굿즈를 산다.</p>
+  </div>
+  <ul>
+    <li>핵심 기능: <b>리온을 활용한 다양한 종류의 굿즈</b> (F9 상품 소개). 리온 이야기(F8)는 호감 · 호기심을 만드는 장치</li>
+    <li>숫자 목표 (가정): 홈페이지 방문자 중 <b>1%가 굿즈를 산다</b> — 내 수익성 계산표 <code>김주연/market/my-unit.xlsx</code> 구매 전환율과 같은 값. 근거 없음 (판단)</li>
+  </ul>
+
+  <h3>무엇으로 확인하나요</h3>
+  <p>팀 스펙은 결제 · 장바구니 · 배송을 만들지 않는다 (F9, 4명 공통). 판매처도 미정이다 (M13). 그래서 v0에서는 ‘산다’를 바로 셀 수 없고, 단계를 나눠 확인한다.</p>
+  <div class="tbl"><table>
+    <tr><th>단계</th><th>확인할 숫자</th><th>기준 (판단)</th><th>언제 셀 수 있나</th></tr>
+    <tr><td class="id">① 호기심</td><td>방문자 중 리온이 노랗게 켜지는 마지막 단계까지 본 비율</td><td>30% 이상</td><td>v0 공개 뒤</td></tr>
+    <tr><td class="id">② 호감 → 관심</td><td>방문자 중 굿즈 소개 칸까지 내려와 상품 카드를 본 비율</td><td>10% 이상</td><td>v0 공개 뒤</td></tr>
+    <tr><td class="id">③ 산다</td><td>방문자 중 실제로 굿즈를 산 비율</td><td>1% 이상</td><td>판매처(M13)가 정해진 뒤</td></tr>
+  </table></div>
+  <ul>
+    <li>① · ②는 새 기능이 아니라, 사이트를 만드는 도구가 기본으로 세 주는 방문 통계로 센다. 도구는 아직 미정 (M14)</li>
+    <li>기준 30% · 10%는 근거 없이 정한 값이다 (판단). 팀에서 바꿀 수 있다</li>
+  </ul>
+
+  <h3>틀리면 무엇을 바꾸나요</h3>
+  <div class="tbl"><table>
+    <tr><th>이렇게 나오면</th><th>바꿀 것</th></tr>
+    <tr><td>① 리온 이야기를 끝까지 안 본다</td><td>리온 이야기(세계관 문구 · 단계 순서 · 그림)를 바꾼다. 캐릭터 쇼츠(F10)를 앞당겨 리온을 먼저 알린다</td></tr>
+    <tr><td>①은 높은데 ② 굿즈 카드를 안 본다</td><td>굿즈 종류 · 구성을 바꾼다. 상품 후보 18종(<code>조정민/26.11.24/파랑전구_굿즈</code>)에서 다른 상품으로 바꿔 넣는다</td></tr>
+    <tr><td>②는 높은데 ③ 안 산다</td><td>가격 · 판매처를 바꾼다. 객단가를 내리거나 작은 굿즈(스티커 · 마스킹테이프)를 앞에 둔다</td></tr>
+    <tr><td>① · ② · ③ 모두 낮다</td><td>가설을 바꾼다. 굿즈 구매 대신 “코스를 따라 걷는다”를 핵심 가설로 둔다 (김민솔 <code>mvp/my-mvp.md</code> 안)</td></tr>
+  </table></div>
+
+  <h2 id="features">2. 기능 나누기 — 이 가설을 확인하는 데 필요한가요</h2>
+  <h3><span class="label in">넣는다</span> v0</h3>
+  <div class="tbl"><table>
+    <tr><th>#</th><th>기능</th><th>이유</th></tr>
+    <tr><td class="id">F9</td><td><b>상품 소개</b> — 굿즈를 사이트에서 안내, 결제 없음</td><td>가설의 핵심 기능 자체다. 굿즈를 보여 주지 않으면 ‘굿즈를 산다’를 확인할 수 없다</td></tr>
+    <tr><td class="id">F8</td><td><b>빛 조각 모으기 (온라인)</b> — 단계를 볼 때마다 전구가 채워지고, 다 모이면 노랗게 켜짐</td><td>사이트 안에서 리온 이야기를 보여 주는 유일한 기능이다. 호감 · 호기심(①)을 만들고 셀 수 있게 한다</td></tr>
+    <tr><td class="id">F1</td><td><b>하루 코스</b> — B 보고 → R 먹고 → G 걷고</td><td>빛 조각이 채워지는 ‘단계’가 코스 단계다. F8이 돌아가려면 B · R · G 세 단계 화면이 있어야 한다</td></tr>
+  </table></div>
+
+  <h3><span class="label">다음에</span> 가설이 맞으면, 또는 오프라인으로 넘어갈 때</h3>
+  <div class="tbl"><table>
+    <tr><th>#</th><th>기능</th><th>이유</th></tr>
+    <tr><td class="id">F10</td><td>캐릭터 쇼츠</td><td>사이트 밖에서 사람을 데려오는 홍보 수단이다. 가설은 ‘홈페이지에 들어온 사람’이 대상이라 확인에 꼭 필요하지는 않다. ①이 낮으면 가장 먼저 앞당긴다</td></tr>
+    <tr><td class="id">F2</td><td>장소 사이 길 안내 (지도 버튼)</td><td>실제로 걸어가는 사람을 위한 기능이다. 굿즈 구매 확인과 관계없다</td></tr>
+    <tr><td class="id">F3</td><td>쉬운 설명</td><td>장소 · 전시를 이해하게 돕는 기능이다. 굿즈 구매 확인과 관계없다</td></tr>
+    <tr><td class="id">F5</td><td>일행 코스 (2인 이상 기준 하나)</td><td>사용자 인원이 아직 미정이다 (M1). 굿즈 가설은 인원과 관계없이 확인할 수 있다</td></tr>
+    <tr><td class="id">F6</td><td>협업 가게 소개</td><td>가게 수수료는 다른 수익 가설이다. 협의한 가게가 0곳이다 (M3)</td></tr>
+    <tr><td class="id">F11</td><td>마감 시간 (6시)</td><td>현장 방문 안내라 오프라인 단계에서 쓴다</td></tr>
+  </table></div>
+
+  <h3><span class="label">만들지 않는다</span> 이번 MVP</h3>
+  <div class="tbl"><table>
+    <tr><th>#</th><th>기능</th><th>이유</th></tr>
+    <tr><td class="id">F4</td><td>바로 참여 · 대기 안내 (QR 안내)</td><td>현장 참여 안내라 오프라인 행사 몫이다. QR 방식 · 위치도 미정이다 (M7)</td></tr>
+    <tr><td class="id">F7</td><td>협업 문의하기 (가게 · 기관용)</td><td>여행객이 아니라 가게가 쓰는 기능이라 가설과 관계없다. 만들지도 정하지 않았고 (M4), 근거 0건이다</td></tr>
+  </table></div>
+
+  <h2 id="data">3. v0에 쓰는 데이터와 있는 곳</h2>
+  <div class="tbl"><table>
+    <tr><th>데이터</th><th>있는 곳 (팀 레포)</th><th>상태</th></tr>
+    <tr><td>굿즈 6종 이름 · 구성 · 한 줄 소개</td><td><code>design/products.md</code> · <code>design/data-tables.csv</code></td><td>있음</td></tr>
+    <tr><td>굿즈 가격</td><td><code>design/products.md</code></td><td><b>모름</b> — 6종 모두 ‘가격 미정’</td></tr>
+    <tr><td>굿즈 예상 가격 (D4: 2개에 필요)</td><td><code>김주연/design/my-sample-products.csv</code> (피크닉 키트 15,000원, 2026-11-20) · <code>김주연/market/my-unit.xlsx</code> 객단가 15,000원</td><td>1개뿐 (가정). 2개째는 팀이 정해야 함</td></tr>
+    <tr><td>굿즈 사진</td><td><code>design/products.md</code> ‘기획용 이미지’ · 상품 후보 원본 <code>조정민/26.11.24/파랑전구_굿즈</code></td><td>기획용 이미지만 있음</td></tr>
+    <tr><td>리온 그림 5장 (꺼짐 → B → R → G → 노랗게 켜짐)</td><td><code>brand/character/rion-0-off.png</code> ~ <code>rion-4-on-yellow.png</code></td><td>있음</td></tr>
+    <tr><td>리온 · 빛 조각 이야기 (흰색 → 노란색, RGB 3개)</td><td><code>brand/world-bible.md</code> · <code>readme.md</code></td><td>있음</td></tr>
+    <tr><td>코스 B · R · G 단계와 장소</td><td><code>spec/spec.md</code> F1 · F3 (M10 확정)</td><td>있음</td></tr>
+    <tr><td>5·18 장소 규칙</td><td><code>spec/spec.md</code> ④</td><td>있음</td></tr>
+    <tr><td>방문 수 · 마지막 단계까지 본 수 · 상품 카드를 본 수</td><td>사이트를 만드는 도구의 방문 통계</td><td><b>없음</b> — v0을 공개한 뒤 생김. 도구 미정 (M14)</td></tr>
+  </table></div>
+
+  <h2 id="done">4. v0의 완료 기준 — 모두 ‘예’면 완료</h2>
+  <ul class="check">
+    <li>홈페이지에 B 보고 → R 먹고 → G 걷고 세 단계가 있다 (F1 · D1)</li>
+    <li>단계를 하나 볼 때마다 리온 전구에 빛 조각이 하나씩 채워지고, 세 단계를 다 보면 리온이 노랗게 켜진다 (F8)</li>
+    <li>굿즈 6종이 이름 · 그림 · 한 줄 소개와 함께 보인다 (F9)</li>
+    <li>굿즈 2개에 ‘예상 가격’이 붙어 있고, 나머지는 ‘가격 미정’으로 쓰여 있다 (D4 · ④ 제약)</li>
+    <li>화면에 결제 · 장바구니 · 배송 버튼이 없다 (F9)</li>
+    <li>옛 전남도청 · 전일빌딩245 칸에는 리온 · 굿즈 · 말풍선 · 게임 연출 없이 사실만 있다 (④)</li>
+    <li>방문 수 · 마지막 단계까지 본 수 · 상품 카드를 본 수를 도구의 방문 통계에서 확인할 수 있다</li>
+    <li>2026-12-22까지 공개 링크로 열 수 있다 (④)</li>
+  </ul>
+
+  <h2 id="team">5. 팀과 맞춰 볼 것</h2>
+  <div class="tbl"><table>
+    <tr><th>무엇</th><th>왜</th></tr>
+    <tr><td>굿즈 가설을 핵심으로 둘지, 코스 가설(김민솔)을 핵심으로 둘지</td><td>김민솔은 굿즈를 ‘다음 가설’로 미뤘다. 핵심 가설이 다르면 v0에 넣는 기능도 달라진다</td></tr>
+    <tr><td>굿즈를 원한다는 근거</td><td><code>bm/value.md</code>에서 4명 중 3명이 굿즈를 ‘고객 쪽 연결 안 됨’으로 봤고, 굿즈를 원한다는 리뷰가 없다. 그래서 v0으로 확인할 가치가 크다 (판단)</td></tr>
+    <tr><td>판매처 (M13)</td><td>정해지지 않으면 ③ ‘산다’를 끝까지 확인할 수 없다</td></tr>
+    <tr><td>예상 가격 2개째 (D4)</td><td>지금은 피크닉 키트 1개만 예상 가격이 있다</td></tr>
+  </table></div>
+
+  <h2 id="src">출처</h2>
+  <div class="tbl"><table>
+    <tr><th>파일</th><th>주소</th><th>확인한 날짜</th></tr>
+    <tr><td>내 MVP 정의서 (이 페이지 원본)</td><td><a href="my-mvp.md">my-mvp.md</a></td><td>2026-12-02</td></tr>
+    <tr><td>팀 스펙 합본</td><td><a href="https://github.com/starlike2you/AXC_team5/blob/main/spec/spec.md">spec/spec.md</a></td><td>2026-12-02</td></tr>
+    <tr><td>기획전 상품 구성</td><td><a href="https://github.com/starlike2you/AXC_team5/blob/main/design/products.md">design/products.md</a></td><td>2026-12-02</td></tr>
+    <tr><td>상품 데이터 표</td><td><a href="https://github.com/starlike2you/AXC_team5/blob/main/design/data-tables.csv">design/data-tables.csv</a></td><td>2026-12-02</td></tr>
+    <tr><td>리온 그림</td><td><a href="https://github.com/starlike2you/AXC_team5/tree/main/brand/character">brand/character</a></td><td>2026-12-02</td></tr>
+    <tr><td>세계관</td><td><a href="https://github.com/starlike2you/AXC_team5/blob/main/brand/world-bible.md">brand/world-bible.md</a></td><td>2026-12-02</td></tr>
+    <tr><td>팀 가치 제안</td><td><a href="https://github.com/starlike2you/AXC_team5/blob/main/bm/value.md">bm/value.md</a></td><td>2026-12-02</td></tr>
+    <tr><td>김민솔 핵심 가설</td><td><a href="https://github.com/starlike2you/AXC_team5/blob/main/%EA%B9%80%EB%AF%BC%EC%86%94/mvp/my-mvp.md">김민솔/mvp/my-mvp.md</a></td><td>2026-12-02</td></tr>
+    <tr><td>김주연 예상 가격 · 수익성</td><td><code>김주연/design/my-sample-products.csv</code> · <code>김주연/market/my-unit.xlsx</code></td><td>2026-12-02</td></tr>
+  </table></div>
+
+</div>
+</body>
+</html>

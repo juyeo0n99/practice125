@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>마케팅 리포트 · 다시 켜지는 하루</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #18212b;
+      --muted: #4b5868;
+      --faint: #8a93a0;
+      --paper: #f7f7f2;
+      --card: #ffffff;
+      --rule: #dbddd7;
+      --navy: #181e30;
+      --blue: #1d4c9e;
+      --blue-soft: #8ea6d6;
+      --red: #9f303b;
+      --rose: #c06a73;
+      --green: #236144;
+      --gold: #8a6a12;
+      --track: #eef0ec;
+      font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      word-break: keep-all;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    .wrap { width: min(100% - 32px, 980px); margin-inline: auto; }
+    header { background: var(--navy); color: #fff; padding-block: 32px 28px; }
+    header .eyebrow { margin: 0 0 6px; color: #e3cd9b; font-size: .85rem; font-weight: 700; }
+    h1 { margin: 0; font-size: clamp(1.7rem, 5vw, 2.4rem); letter-spacing: -.05em; }
+    header .meta { margin: 10px 0 0; color: #cfd4e2; font-size: .9rem; }
+    .test { margin: 18px 0 0; padding: 10px 14px; border-radius: 10px; background: #f6da87; color: #3a2e00; font-weight: 800; font-size: .9rem; line-height: 1.5; }
+    main { padding-block: 8px 56px; }
+    h2 { margin: 40px 0 4px; font-size: 1.3rem; letter-spacing: -.04em; }
+    h2 + .sub { margin: 0 0 14px; color: var(--muted); font-size: .88rem; line-height: 1.6; }
+    .card { background: var(--card); border: 1px solid var(--rule); border-radius: 16px; padding: 20px; }
+    .card.table { padding: 0; overflow-x: auto; }
+
+    /* 결론 */
+    .conclusion { margin-top: 24px; padding: 20px 22px; background: var(--card); border: 2px solid var(--navy); border-radius: 16px; }
+    .conclusion .tag { margin: 0 0 6px; color: var(--gold); font-size: .8rem; font-weight: 800; }
+    .conclusion #conclusion { margin: 0; font-size: clamp(1.05rem, 2.6vw, 1.3rem); font-weight: 800; line-height: 1.55; letter-spacing: -.02em; }
+
+    /* 다음에 할 것 */
+    .todo { margin: 0; padding-left: 22px; display: grid; gap: 14px; }
+    .todo li { line-height: 1.6; font-size: .94rem; }
+    .todo li b { display: block; font-size: 1rem; }
+    .todo li span { color: var(--muted); font-size: .86rem; }
+
+    /* 큰 숫자 */
+    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+    .kpi { background: var(--card); border: 1px solid var(--rule); border-radius: 16px; padding: 18px; }
+    .kpi .k { margin: 0; color: var(--muted); font-size: .84rem; font-weight: 700; }
+    .kpi .v { margin: 6px 0 4px; font-size: clamp(1.8rem, 4.4vw, 2.5rem); font-weight: 850; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+    .kpi .d { margin: 0; color: var(--faint); font-size: .78rem; line-height: 1.5; }
+    .kpi.hl { border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
+    .kpi.hl .v { color: var(--green); }
+
+    .insights { margin: 16px 0 0; padding: 16px 20px; background: var(--card); border: 1px solid var(--rule); border-radius: 16px; }
+    .insights h3 { margin: 0 0 8px; font-size: .95rem; }
+    .insights ul { margin: 0; padding-left: 18px; line-height: 1.8; font-size: .92rem; }
+    .insights b { color: var(--blue); }
+
+    /* 깔때기 */
+    .funnel { display: grid; gap: 0; }
+    .fl { display: grid; grid-template-columns: 110px 1fr 120px; align-items: center; gap: 14px; }
+    .fl .name { font-weight: 800; font-size: .95rem; }
+    .fl .name small { display: block; color: var(--faint); font-weight: 500; font-size: .74rem; }
+    .fl .shape { display: flex; justify-content: center; }
+    .fl .shape div { height: 46px; border-radius: 6px; min-width: 8px; }
+    .fl .num { text-align: right; font-size: 1.25rem; font-weight: 850; font-variant-numeric: tabular-nums; }
+    .fl .num small { display: block; color: var(--faint); font-weight: 600; font-size: .74rem; }
+    .drop { display: grid; grid-template-columns: 110px 1fr 120px; gap: 14px; }
+    .drop span { grid-column: 2; text-align: center; color: var(--muted); font-size: .8rem; padding-block: 6px; }
+    .drop span b { color: var(--ink); }
+    .drop.worst span { color: var(--red); }
+    .drop.worst span b { color: var(--red); }
+
+    /* 가로 막대 */
+    .bars { display: grid; gap: 10px; }
+    .bar { display: grid; grid-template-columns: 150px 1fr 64px; align-items: center; gap: 12px; }
+    .bar .lab { font-size: .88rem; font-weight: 700; line-height: 1.3; }
+    .bar .lab small { display: block; color: var(--faint); font-weight: 500; font-size: .72rem; }
+    .bar .track { position: relative; height: 24px; background: var(--track); border-radius: 5px; }
+    .bar .fill { height: 100%; border-radius: 5px; }
+    .bar .avg { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 2px dashed var(--ink); }
+    .bar .val { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .legend { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 14px; color: var(--muted); font-size: .8rem; }
+    .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+    .legend i.dash { width: 0; height: 14px; border-left: 2px dashed var(--ink); border-radius: 0; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .two h3 { margin: 0 0 14px; font-size: 1rem; }
+
+    /* 선 차트 */
+    svg.line { width: 100%; height: auto; display: block; overflow: visible; }
+    svg text { font-family: inherit; }
+
+    /* 표 */
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td { padding: 11px 12px; text-align: right; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+    th:first-child, td:first-child { text-align: left; }
+    thead th { font-size: .78rem; color: var(--muted); background: #f2f4f7; font-weight: 800; }
+    td { font-size: .92rem; font-weight: 700; }
+    td:first-child { font-weight: 600; }
+    td small { display: block; color: var(--faint); font-weight: 500; font-size: .72rem; }
+    td.rate { color: var(--gold); }
+    td.na { color: #a3a9b3; font-weight: 500; }
+    .sep { border-left: 1px solid var(--rule); }
+    tfoot td { background: #f2f4f7; border-bottom: 0; font-weight: 850; }
+
+    .source { margin-top: 40px; color: var(--muted); font-size: .84rem; line-height: 1.7; }
+    .source h2 { font-size: 1.05rem; margin-top: 0; }
+    .source table td, .source table th { font-size: .82rem; font-weight: 500; white-space: normal; text-align: left; }
+    .source table td:first-child { font-weight: 700; }
+
+    @media (max-width: 760px) {
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .two { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .card { padding: 14px; }
+      .fl, .drop { grid-template-columns: 70px 1fr 74px; gap: 8px; }
+      .fl .num { font-size: 1.05rem; }
+      .bar { grid-template-columns: 96px 1fr 48px; gap: 8px; }
+      th, td { padding: 9px 8px; }
+    }
+    @media print {
+      body { background: #fff; }
+      header { background: #fff; color: var(--ink); border-bottom: 2px solid var(--ink); }
+      header .eyebrow, header .meta { color: var(--muted); }
+      .card, .kpi, .insights { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="eyebrow">다시 켜지는 하루 v0 · 마케팅 리포트</p>
+      <h1>홍보 채널별 퍼널 결과</h1>
+      <p class="meta" id="period"></p>
+      <p class="test">⚠ 테스트용 가짜 숫자야. 실제 집계가 아니고, 화면 구성을 보려고 넣은 값이야. 진짜 숫자는 아래 코드의 DATA만 바꾸면 돼.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="conclusion" aria-label="결론">
+      <p class="tag">결론</p>
+      <p id="conclusion"></p>
+    </section>
+
+    <section aria-label="핵심 숫자">
+      <div class="kpis" id="kpis"></div>
+      <div class="insights">
+        <h3>한 줄 요약</h3>
+        <ul id="insights"></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>전체 퍼널</h2>
+      <p class="sub">노출 → 방문 → 코스 살펴봄 → 지도 클릭. 단계 사이 숫자는 다음 단계로 넘어간 비율이고, 빨간 줄이 가장 많이 빠지는 구간이야. 노출이 너무 커서 막대 길이는 줄여 그렸어(제곱근 비율), 정확한 값은 오른쪽 숫자로 봐.</p>
+      <div class="card"><div class="funnel" id="funnel"></div></div>
+    </section>
+
+    <section>
+      <h2>UTM 링크별 비교</h2>
+      <p class="sub">왼쪽은 링크별로 몇 명이 왔는지, 오른쪽은 온 사람 중 몇 %가 지도까지 눌렀는지. 점선은 전체 평균이야.</p>
+      <div class="two">
+        <div class="card">
+          <h3>방문 수</h3>
+          <div class="bars" id="barVisit"></div>
+        </div>
+        <div class="card">
+          <h3>방문 → 지도 클릭 전환율</h3>
+          <div class="bars" id="barConv"></div>
+          <div class="legend"><span><i class="dash"></i>전체 평균</span><span><i style="background:var(--green)"></i>평균 이상</span><span><i style="background:var(--faint)"></i>평균 미만</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>날짜별 추이</h2>
+      <p class="sub">하루 방문 수와 지도 클릭 수. 홍보글 올린 날 숫자가 오르는지 볼 때 써.</p>
+      <div class="card">
+        <svg class="line" id="line" role="img" aria-label="날짜별 방문과 지도 클릭 선 그래프"></svg>
+        <div class="legend"><span><i style="background:var(--blue)"></i>방문</span><span><i style="background:var(--green)"></i>지도 클릭</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>표 · UTM 링크별 퍼널</h2>
+      <p class="sub">기간 전체 합계. 방문 많은 순.</p>
+      <div class="card table">
+        <table>
+          <thead><tr>
+            <th scope="col">링크</th><th scope="col">노출</th>
+            <th scope="col" class="sep">방문</th><th scope="col">살펴봄</th><th scope="col">지도 클릭</th>
+            <th scope="col" class="sep">노출→방문</th><th scope="col">방문→지도</th>
+          </tr></thead>
+          <tbody id="tLinks"></tbody>
+          <tfoot id="fLinks"></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>표 · 날짜별</h2>
+      <p class="sub">모든 링크를 합친 숫자.</p>
+      <div class="card table">
+        <table>
+          <thead><tr>
+            <th scope="col">날짜</th><th scope="col">노출</th>
+            <th scope="col" class="sep">방문</th><th scope="col">살펴봄</th><th scope="col">지도 클릭</th>
+            <th scope="col" class="sep">노출→방문</th><th scope="col">방문→지도</th>
+          </tr></thead>
+          <tbody id="tDays"></tbody>
+          <tfoot id="fDays"></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>다음에 할 것</h2>
+      <p class="sub">위 숫자에서 자동으로 뽑은 순서야. 위에서부터 하면 돼.</p>
+      <div class="card"><ol class="todo" id="todo"></ol></div>
+    </section>
+
+    <section class="source">
+      <h2>출처</h2>
+      <div class="card table">
+        <table>
+          <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">확인한 날짜</th></tr></thead>
+          <tbody>
+            <tr><td>집계 구조</td><td>팀 레포 AXC_team5 · 김지민/mvp/v0/admin.html (퍼널 단계·UTM 링크 이름)</td><td>2026-12-09</td></tr>
+            <tr><td>사이트</td><td>https://relight-v0.vercel.app/</td><td>2026-12-09</td></tr>
+            <tr><td>숫자</td><td>테스트용으로 만든 가짜 값 (실제 집계 아님)</td><td>2026-12-09</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      /* ── 링크 (admin.html의 LINKS와 같은 id) ── */
+      var LINKS = [
+        { id: 'igprofile', ch: '인스타그램',   where: '프로필 링크' },
+        { id: 'igstory',   ch: '인스타그램',   where: '스토리' },
+        { id: 'igdm',      ch: '인스타그램',   where: 'DM' },
+        { id: 'blog',      ch: '네이버 블로그', where: '홍보글' },
+        { id: 'everytime', ch: '에브리타임',   where: '게시글' },
+        { id: 'community', ch: '기타 커뮤니티', where: '게시글' },
+        { id: 'direct',    ch: '직접 유입',    where: 'UTM 없음' },
+        { id: 'etc',       ch: '기타 UTM',     where: '목록 밖' }
+      ];
+
+      /* ── 숫자 (테스트용 가짜) ─────────────────────────────
+         날짜: { 링크id: [노출, 방문, 살펴봄, 지도 클릭] }
+         노출을 셀 수 없는 링크(DM·직접·기타)는 노출 자리에 null.
+         진짜 숫자로 바꿀 땐 admin.html 'UTM 링크별 퍼널' 표를 날짜별로 옮겨 적으면 됨. */
+      var DATA = {
+        '2026-12-09': { igprofile: [240, 25, 11, 7], igstory: [197, 24, 12, 10], igdm: [null, 3, 2, 2], blog: [101, 10, 7, 5], everytime: [237, 12, 6, 4], community: [70, 4, 1, 1], direct: [null, 6, 2, 1], etc: [null, 1, 0, 0] },
+        '2026-12-10': { igprofile: [545, 46, 20, 13], igstory: [280, 31, 20, 15], igdm: [null, 6, 3, 2], blog: [147, 16, 11, 7], everytime: [410, 20, 9, 6], community: [102, 6, 2, 1], direct: [null, 7, 2, 1], etc: [null, 2, 1, 0] },
+        '2026-12-11': { igprofile: [384, 34, 19, 14], igstory: [209, 25, 14, 11], igdm: [null, 3, 2, 1], blog: [102, 11, 7, 5], everytime: [271, 19, 7, 5], community: [55, 3, 1, 1], direct: [null, 4, 1, 0], etc: [null, 1, 0, 0] },
+        '2026-12-12': { igprofile: [277, 29, 17, 14], igstory: [159, 17, 8, 5], igdm: [null, 1, 1, 1], blog: [79, 9, 7, 4], everytime: [203, 11, 5, 4], community: [41, 2, 1, 1], direct: [null, 5, 1, 1], etc: [null, 1, 0, 0] },
+        '2026-12-13': { igprofile: [517, 41, 18, 13], igstory: [281, 37, 22, 17], igdm: [null, 4, 2, 2], blog: [146, 17, 14, 8], everytime: [482, 33, 18, 14], community: [126, 6, 2, 1], direct: [null, 9, 3, 2], etc: [null, 2, 1, 1] },
+        '2026-12-14': { igprofile: [427, 36, 20, 14], igstory: [206, 23, 15, 13], igdm: [null, 5, 4, 3], blog: [124, 12, 8, 6], everytime: [317, 22, 10, 6], community: [76, 3, 1, 1], direct: [null, 7, 3, 2], etc: [null, 1, 0, 0] },
+        '2026-12-15': { igprofile: [238, 23, 11, 7], igstory: [172, 20, 9, 7], igdm: [null, 4, 3, 2], blog: [96, 9, 7, 5], everytime: [216, 15, 5, 3], community: [45, 2, 1, 1], direct: [null, 6, 2, 1], etc: [null, 1, 0, 0] }
+      };
+      /* ─────────────────────────────────────────────────── */
+
+      var DAYS = Object.keys(DATA).sort();
+      var WD = ['일', '월', '화', '수', '목', '금', '토'];
+      function label(d) { return d.slice(5).replace('-', '.') + ' (' + WD[new Date(d + 'T00:00:00Z').getUTCDay()] + ')'; }
+      function num(n) { return n.toLocaleString('ko-KR'); }
+      function rate(a, b) { return b ? a / b * 100 : null; }
+      function pct(a, b) { var r = rate(a, b); return r === null ? '–' : r.toFixed(1) + '%'; }
+      function el(tag, text, cls) {
+        var e = document.createElement(tag);
+        if (text !== undefined && text !== null) e.textContent = text;
+        if (cls) e.className = cls;
+        return e;
+      }
+      function linkName(l) { return l.ch + ' · ' + l.where; }
+
+      // 합계 계산
+      var byLink = {}, byDay = {}, T = { e: 0, v: 0, l: 0, m: 0 };
+      LINKS.forEach(function (l) { byLink[l.id] = { e: 0, v: 0, l: 0, m: 0, hasE: false }; });
+      DAYS.forEach(function (d) {
+        byDay[d] = { e: 0, v: 0, l: 0, m: 0 };
+        LINKS.forEach(function (l) {
+          var x = DATA[d][l.id]; if (!x) return;
+          var s = byLink[l.id];
+          if (x[0] !== null) { s.e += x[0]; s.hasE = true; byDay[d].e += x[0]; T.e += x[0]; }
+          s.v += x[1]; s.l += x[2]; s.m += x[3];
+          byDay[d].v += x[1]; byDay[d].l += x[2]; byDay[d].m += x[3];
+          T.v += x[1]; T.l += x[2]; T.m += x[3];
+        });
+      });
+      // 노출→방문은 노출을 아는 링크끼리만 비교
+      var vWithE = 0; LINKS.forEach(function (l) { if (byLink[l.id].hasE) vWithE += byLink[l.id].v; });
+
+      document.getElementById('period').textContent = '기간 ' + label(DAYS[0]) + ' ~ ' + label(DAYS[DAYS.length - 1]) + ' · ' + DAYS.length + '일 · 사이트 relight-v0.vercel.app';
+
+      // ── 큰 숫자
+      var avgConv = rate(T.m, T.v);
+      [
+        { k: '노출', v: num(T.e), d: '인스타·블로그·커뮤니티 홍보글이 보인 수' },
+        { k: '방문', v: num(T.v), d: '노출 대비 ' + pct(vWithE, T.e) + ' (노출 있는 링크 기준)' },
+        { k: '지도 클릭', v: num(T.m), d: '네이버·카카오 지도를 누른 사람' },
+        { k: '방문 → 지도 전환율', v: pct(T.m, T.v), d: '온 사람 중 지도까지 누른 비율', hl: true }
+      ].forEach(function (c) {
+        var box = el('div', null, 'kpi' + (c.hl ? ' hl' : ''));
+        box.appendChild(el('p', c.k, 'k')); box.appendChild(el('p', c.v, 'v')); box.appendChild(el('p', c.d, 'd'));
+        document.getElementById('kpis').appendChild(box);
+      });
+
+      // ── 깔때기
+      var steps = [
+        { n: '노출', s: '홍보글', x: T.e, c: 'var(--blue-soft)' },
+        { n: '방문', s: '사이트 열기', x: T.v, c: 'var(--blue)' },
+        { n: '살펴봄', s: '코스·지도', x: T.l, c: 'var(--rose)' },
+        { n: '지도 클릭', s: '네이버·카카오', x: T.m, c: 'var(--green)' }
+      ];
+      // 단계 사이 넘어간 비율 (노출→방문은 노출을 아는 링크의 방문만)
+      var drops = [rate(vWithE, T.e), rate(T.l, T.v), rate(T.m, T.l)];
+      var worst = 0; drops.forEach(function (r, i) { if (r !== null && r < drops[worst]) worst = i; });
+      var fEl = document.getElementById('funnel');
+      steps.forEach(function (s, i) {
+        if (i > 0) {
+          var dr = el('div', null, 'drop' + (i - 1 === worst ? ' worst' : ''));
+          var sp = el('span', '↓ ');
+          sp.appendChild(el('b', drops[i - 1] === null ? '–' : drops[i - 1].toFixed(1) + '%'));
+          sp.appendChild(document.createTextNode(' 넘어감' + (i - 1 === worst ? ' · 가장 많이 빠짐' : '')));
+          dr.appendChild(sp); fEl.appendChild(dr);
+        }
+        var row = el('div', null, 'fl');
+        var nm = el('div', s.n, 'name'); nm.appendChild(el('small', s.s)); row.appendChild(nm);
+        // 노출이 방문보다 훨씬 커서 너비는 제곱근 비율로 (작은 단계도 보이게)
+        var w = Math.max(4, Math.sqrt(s.x / steps[0].x) * 100);
+        var sh = el('div', null, 'shape'), b = el('div'); b.style.width = w + '%'; b.style.background = s.c; sh.appendChild(b); row.appendChild(sh);
+        var nu = el('div', num(s.x), 'num'); if (i > 1) nu.appendChild(el('small', '방문의 ' + pct(s.x, T.v))); row.appendChild(nu);
+        fEl.appendChild(row);
+      });
+
+      // ── 가로 막대: 방문 수
+      var sorted = LINKS.slice().sort(function (a, b) { return byLink[b.id].v - byLink[a.id].v; });
+      var maxV = byLink[sorted[0].id].v || 1;
+      sorted.forEach(function (l) {
+        var s = byLink[l.id], row = el('div', null, 'bar');
+        var lb = el('div', l.ch, 'lab'); lb.appendChild(el('small', l.where)); row.appendChild(lb);
+        var tr = el('div', null, 'track'), f = el('div', null, 'fill');
+        f.style.width = (s.v / maxV * 100) + '%'; f.style.background = 'var(--blue)'; tr.appendChild(f); row.appendChild(tr);
+        row.appendChild(el('div', num(s.v), 'val'));
+        document.getElementById('barVisit').appendChild(row);
+      });
+
+      // ── 가로 막대: 전환율 (방문 10명 미만은 숫자가 흔들려서 뺌)
+      var MIN_V = 10;
+      var conv = LINKS.filter(function (l) { return byLink[l.id].v >= MIN_V; })
+        .map(function (l) { return { l: l, r: rate(byLink[l.id].m, byLink[l.id].v) }; })
+        .sort(function (a, b) { return b.r - a.r; });
+      var maxR = Math.max.apply(null, conv.map(function (c) { return c.r; }).concat([avgConv])) * 1.1;
+      conv.forEach(function (c) {
+        var row = el('div', null, 'bar');
+        var lb = el('div', c.l.ch, 'lab'); lb.appendChild(el('small', c.l.where)); row.appendChild(lb);
+        var tr = el('div', null, 'track'), f = el('div', null, 'fill');
+        f.style.width = (c.r / maxR * 100) + '%'; f.style.background = c.r >= avgConv ? 'var(--green)' : 'var(--faint)';
+        var av = el('div', null, 'avg'); av.style.left = (avgConv / maxR * 100) + '%';
+        tr.appendChild(f); tr.appendChild(av); row.appendChild(tr);
+        row.appendChild(el('div', c.r.toFixed(1) + '%', 'val'));
+        document.getElementById('barConv').appendChild(row);
+      });
+      var left = LINKS.length - conv.length;
+      if (left) document.getElementById('barConv').appendChild(el('p', '방문 ' + MIN_V + '명 미만 링크 ' + left + '개는 비율이 들쭉날쭉해서 뺐어 (표에는 있음).', 'sub'))
+        .style.cssText = 'margin:4px 0 0;color:var(--faint);font-size:.76rem;';
+
+      // ── 선 차트
+      (function () {
+        var W = 640, H = 260, P = { l: 40, r: 16, t: 16, b: 34 };
+        var svg = document.getElementById('line');
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        var NS = 'http://www.w3.org/2000/svg';
+        function s(tag, attrs, text) {
+          var e = document.createElementNS(NS, tag);
+          for (var k in attrs) e.setAttribute(k, attrs[k]);
+          if (text !== undefined) e.textContent = text;
+          svg.appendChild(e); return e;
+        }
+        var maxY = Math.max.apply(null, DAYS.map(function (d) { return byDay[d].v; }));
+        var step = maxY > 100 ? 50 : maxY > 50 ? 20 : 10;
+        var top = Math.ceil(maxY / step) * step || step;
+        var x = function (i) { return P.l + (DAYS.length === 1 ? (W - P.l - P.r) / 2 : i * (W - P.l - P.r) / (DAYS.length - 1)); };
+        var y = function (v) { return H - P.b - v / top * (H - P.t - P.b); };
+        for (var g = 0; g <= top; g += step) {
+          s('line', { x1: P.l, x2: W - P.r, y1: y(g), y2: y(g), stroke: '#e3e5e0', 'stroke-width': 1 });
+          s('text', { x: P.l - 8, y: y(g) + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#8a93a0' }, g);
+        }
+        DAYS.forEach(function (d, i) {
+          s('text', { x: x(i), y: H - 12, 'text-anchor': 'middle', 'font-size': 11, fill: '#4b5868' }, label(d));
+        });
+        [['v', '#1d4c9e'], ['m', '#236144']].forEach(function (ser) {
+          var pts = DAYS.map(function (d, i) { return x(i) + ',' + y(byDay[d][ser[0]]); }).join(' ');
+          s('polyline', { points: pts, fill: 'none', stroke: ser[1], 'stroke-width': 2.5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
+          DAYS.forEach(function (d, i) {
+            var v = byDay[d][ser[0]];
+            s('circle', { cx: x(i), cy: y(v), r: 4, fill: '#fff', stroke: ser[1], 'stroke-width': 2 });
+            s('text', { x: x(i), y: y(v) - 10, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: ser[1] }, v);
+          });
+        });
+      })();
+
+      // ── 표: 링크별
+      var tl = document.getElementById('tLinks');
+      sorted.forEach(function (l) {
+        var s = byLink[l.id], tr = el('tr');
+        var c = el('td', l.ch); c.appendChild(el('small', l.where)); tr.appendChild(c);
+        tr.appendChild(el('td', s.hasE ? num(s.e) : '–', s.hasE ? '' : 'na'));
+        tr.appendChild(el('td', num(s.v), 'sep')); tr.appendChild(el('td', num(s.l))); tr.appendChild(el('td', num(s.m)));
+        tr.appendChild(el('td', s.hasE ? pct(s.v, s.e) : '–', 'sep ' + (s.hasE ? 'rate' : 'na')));
+        tr.appendChild(el('td', pct(s.m, s.v), 'rate'));
+        tl.appendChild(tr);
+      });
+      function foot(id, cells) {
+        var tr = el('tr'); cells.forEach(function (c) { tr.appendChild(el('td', c[0], c[1])); });
+        document.getElementById(id).appendChild(tr);
+      }
+      foot('fLinks', [['합계'], [num(T.e)], [num(T.v), 'sep'], [num(T.l)], [num(T.m)], [pct(vWithE, T.e), 'sep'], [pct(T.m, T.v)]]);
+
+      // ── 표: 날짜별
+      var td = document.getElementById('tDays');
+      DAYS.forEach(function (d) {
+        var s = byDay[d], vE = 0, tr = el('tr');
+        LINKS.forEach(function (l) { var x = DATA[d][l.id]; if (x && x[0] !== null) vE += x[1]; });
+        tr.appendChild(el('td', label(d)));
+        tr.appendChild(el('td', num(s.e)));
+        tr.appendChild(el('td', num(s.v), 'sep')); tr.appendChild(el('td', num(s.l))); tr.appendChild(el('td', num(s.m)));
+        tr.appendChild(el('td', pct(vE, s.e), 'sep rate')); tr.appendChild(el('td', pct(s.m, s.v), 'rate'));
+        td.appendChild(tr);
+      });
+      foot('fDays', [['합계'], [num(T.e)], [num(T.v), 'sep'], [num(T.l)], [num(T.m)], [pct(vWithE, T.e), 'sep'], [pct(T.m, T.v)]]);
+
+      // ── 한 줄 요약 (숫자에서 자동으로 뽑음)
+      var ins = document.getElementById('insights');
+      function li(parts) { var e = el('li'); parts.forEach(function (p) { e.appendChild(typeof p === 'string' ? document.createTextNode(p) : el('b', p.b)); }); ins.appendChild(e); }
+      var top1 = sorted[0];
+      li(['방문이 가장 많은 링크는 ', { b: linkName(top1) }, ' (' + num(byLink[top1.id].v) + '명, 전체의 ' + pct(byLink[top1.id].v, T.v) + ').']);
+      if (conv.length) li(['지도까지 가장 잘 가는 링크는 ', { b: linkName(conv[0].l) }, ' (' + conv[0].r.toFixed(1) + '%, 평균 ' + avgConv.toFixed(1) + '%).']);
+      var stepNames = ['노출 → 방문', '방문 → 살펴봄', '살펴봄 → 지도 클릭'];
+      li(['사람이 가장 많이 빠지는 구간은 ', { b: stepNames[worst] }, ' (' + drops[worst].toFixed(1) + '%만 넘어감).']);
+      var best = DAYS.slice().sort(function (a, b) { return byDay[b].v - byDay[a].v; })[0];
+      li(['방문이 가장 많았던 날은 ', { b: label(best) }, ' (' + num(byDay[best].v) + '명).']);
+
+      // ── 결론 한 문장
+      var fix = ['홍보글에서 사이트로 넘어오게 만드는 것', '들어온 사람이 코스를 펼쳐 보게 만드는 것', '코스를 본 사람이 지도까지 누르게 만드는 것'][worst];
+      document.getElementById('conclusion').textContent =
+        DAYS.length + '일 동안 ' + num(T.v) + '명이 와서 ' + pct(T.m, T.v) + '가 지도까지 눌렀지만, ' +
+        stepNames[worst] + '에서 ' + drops[worst].toFixed(1) + '%만 넘어와 ' + fix + '이 1순위야.';
+
+      // ── 다음에 할 것
+      var todo = document.getElementById('todo');
+      function task(title, why) { var e = el('li'); e.appendChild(el('b', title)); e.appendChild(el('span', why)); todo.appendChild(e); }
+      // 1) 가장 많이 빠지는 구간 고치기
+      var withE = LINKS.filter(function (l) { return byLink[l.id].hasE && byLink[l.id].e; })
+        .map(function (l) { return { l: l, r: rate(byLink[l.id].v, byLink[l.id].e) }; })
+        .sort(function (a, b) { return a.r - b.r; });
+      if (worst === 0 && withE.length) {
+        var lo = withE[0], hi = withE[withE.length - 1];
+        task(linkName(lo.l) + ' 홍보글의 링크 위치·문구 바꾸기',
+          '노출 → 방문이 ' + lo.r.toFixed(1) + '%로 가장 낮아. 가장 높은 ' + linkName(hi.l) + '(' + hi.r.toFixed(1) + '%)의 문구·링크 배치를 참고해서 바꿔 보고 다음 주에 비교.');
+      } else if (worst === 1) {
+        task('첫 화면에서 코스 펼치기 유도하기', '방문 → 살펴봄이 ' + drops[1].toFixed(1) + '%로 가장 낮아. 코스 보기 버튼을 더 눈에 띄게.');
+      } else {
+        task('지도 버튼 눈에 띄게 하기', '살펴봄 → 지도 클릭이 ' + drops[2].toFixed(1) + '%로 가장 낮아. 버튼 크기·문구를 바꿔 보기.');
+      }
+      // 2) 전환율 좋은 링크에 더 쓰기
+      if (conv.length) {
+        var c0 = conv[0];
+        task(linkName(c0.l) + ' 비중 늘리기',
+          '방문 → 지도 전환율 ' + c0.r.toFixed(1) + '%로 가장 높아 (평균 ' + avgConv.toFixed(1) + '%). 사람 수는 ' + num(byLink[c0.l.id].v) + '명이라, 같은 방식 홍보를 더 해서 비율이 유지되는지 확인.');
+      }
+      // 3) 방문 많았던 날 원인 기록
+      task(label(best) + '에 뭘 올렸는지 기록하기',
+        '방문이 ' + num(byDay[best].v) + '명으로 가장 많았어. 그날 올린 홍보글·시간을 적어 두면 다음 홍보 때 따라 할 수 있어.');
+      // 4) 진짜 숫자로 바꾸기
+      task('배포 후 진짜 숫자로 바꾸기',
+        'relight-v0.vercel.app에 새 버전을 배포하고 admin.html의 FUNNEL_START를 배포일로 맞춘 뒤, 1주 지나면 이 파일의 DATA를 admin 숫자로 교체.');
+    })();
+  </script>
+</body>
+</html>

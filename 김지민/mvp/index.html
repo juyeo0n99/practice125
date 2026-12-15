@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="리온과 함께 보고, 먹고, 걷는 장소를 골라 광주 ACC 주변 나만의 코스를 만들어 보세요.">
+  <title>다시 켜지는 하루 · 나만의 코스 만들기</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #211a35;
+      --muted: #55516b;
+      --paper: #fff8e7;
+      --violet: #281f46;
+      --gold: #ffda62;
+      --line: #211a35;
+      --pixel: "Courier New", "Malgun Gothic", monospace;
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: #eee8fa; color: var(--ink); }
+    button, input { font: inherit; }
+    button, a { touch-action: manipulation; }
+    :focus-visible { outline: 3px solid #4d35bb; outline-offset: 4px; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(calc(100% - 44px), 1110px); margin-inline: auto; }
+    .shell { background: var(--violet); color: var(--paper); border-bottom: 4px solid var(--line); }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 62px; border-bottom: 2px solid #544b72; }
+    .brand, .topbar a, .eyebrow, .stage-code, .pick-tag { font-family: var(--pixel); font-weight: 900; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; }
+    .brand::before { content: ""; width: 12px; height: 12px; background: var(--gold); box-shadow: 4px 0 #df9655, 0 -4px #fff0a6; flex: none; }
+    .topbar a { color: var(--gold); text-underline-offset: .25em; padding-block: 12px; font-size: .88rem; }
+    .shell :focus-visible { outline-color: var(--gold); }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 44px; padding-block: 50px 55px; }
+    .eyebrow { color: var(--gold); margin: 0 0 12px; font-size: .88rem; letter-spacing: .06em; }
+    h1 { margin: 0; font-size: clamp(2.6rem, 6.3vw, 5.35rem); line-height: 1.08; letter-spacing: -.075em; text-shadow: 4px 4px #574380; }
+    .hero-copy > p:last-child { margin: 19px 0 0; color: #efe8ff; line-height: 1.75; }
+    .scene { min-width: 0; border: 3px solid #a18acb; box-shadow: 6px 6px #120c25; background: #382760; }
+    .sprite-stage { min-height: 186px; display: grid; place-items: center; position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(transparent 75%, #4e3979 75%), repeating-linear-gradient(0deg, #41306a 0 2px, transparent 2px 10px), #382760; }
+    .sprite-stage::before { content: ""; width: 10px; height: 10px; background: #ffe28a; position: absolute; top: 34px; left: 20%; box-shadow: 200px 36px #ffe28a, 45px 72px #ab95ed, 230px -14px #ab95ed; z-index: -1; }
+    .sprite-stage::after { content: ""; width: 150px; height: 13px; background: #2b204c; position: absolute; bottom: 21px; left: calc(50% - 75px); z-index: -1; }
+    .rion { width: 164px; height: 164px; object-fit: contain; image-rendering: pixelated; display: block; }
+    .dialogue { min-height: 80px; border-top: 3px solid var(--line); background: #fff3c7; padding: 12px 16px; color: var(--ink); line-height: 1.5; }
+    .dialogue strong { color: #4c317e; font-family: var(--pixel); }
+    .dialogue p { margin: 3px 0 0; font-size: .87rem; }
+    main { padding-block: 40px 54px; scroll-margin-top: 16px; }
+    .board { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+    .stage { --accent: #214995; --tint: #e0edff; border: 3px solid var(--line); min-inline-size: 0; padding: 0; margin: 0 0 16px; background: var(--paper); box-shadow: 4px 4px var(--line); }
+    .stage[data-stage="r"] { --accent: #982e44; --tint: #ffe2e4; }
+    .stage[data-stage="g"] { --accent: #1f6044; --tint: #dcefe0; }
+    .stage legend { padding: 0; margin-left: 13px; }
+    .stage-label { display: inline-flex; gap: 8px; align-items: center; background: var(--tint); padding: 5px 10px; border: 2px solid var(--line); font-weight: 900; }
+    .stage-code { color: var(--accent); font-size: 1.05rem; }
+    .choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 11px 13px 13px; }
+    .choice { position: relative; display: flex; flex-direction: column; min-height: 83px; padding: 8px 9px; border: 2px solid #c3b9ca; background: #fffdf6; cursor: pointer; color: var(--ink); }
+    .choice:hover { border-color: var(--accent); }
+    .choice:has(input:checked) { border-color: var(--line); background: var(--tint); box-shadow: inset 0 -3px var(--accent); }
+    .choice:has(input:focus-visible) { outline: 3px solid #4d35bb; outline-offset: 2px; }
+    .choice input { align-self: start; margin: 1px 0 7px; accent-color: var(--accent); width: 15px; height: 15px; }
+    .choice strong { line-height: 1.35; font-size: .9rem; }
+    .choice small { margin-top: 3px; color: var(--muted); line-height: 1.35; }
+    .ticket { position: sticky; top: 16px; background: var(--paper); border: 3px solid var(--line); box-shadow: 5px 5px var(--line); }
+    .ticket-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 15px; background: var(--gold); border-bottom: 3px solid var(--line); }
+    h2 { font-size: 1.15rem; margin: 0; letter-spacing: -.045em; }
+    .count { min-width: 52px; text-align: center; padding: 3px 5px; border: 2px solid var(--line); background: var(--paper); font: 900 .95rem var(--pixel); }
+    .ticket-body { padding: 13px 15px 15px; }
+    .preview { list-style: none; padding: 0; margin: 0 0 13px; }
+    .preview li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: baseline; padding-block: 8px; border-bottom: 2px dotted #c4b7cc; }
+    .pick-tag { min-width: 25px; text-align: center; color: #fff; background: #982e44; padding: 3px 5px; }
+    .preview li:nth-child(2) .pick-tag { background: #1f6044; }
+    .preview li:nth-child(3) .pick-tag { background: #214995; }
+    .picked { margin: 0; font-weight: 800; }
+    .picked.empty { color: var(--muted); font-weight: 400; }
+    .maps { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 7px; }
+    .maps a { display: inline-grid; align-items: center; min-height: 44px; padding: 4px 8px; border: 2px solid var(--line); background: #fff; color: var(--ink); font-size: .8rem; font-weight: 800; text-decoration: none; }
+    .maps a:hover { background: #eee8fa; text-decoration: underline; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    button { min-height: 44px; padding: 6px 10px; border: 2px solid var(--line); font-weight: 900; cursor: pointer; background: #fffdf6; color: var(--ink); }
+    .build { flex: 1; min-width: 130px; background: var(--violet); color: #fff; box-shadow: 2px 2px var(--line); }
+    .build:disabled { cursor: default; background: #e7dfee; color: #645b73; box-shadow: none; }
+    button:not(:disabled):hover { box-shadow: inset 0 -3px #9b83bc; }
+    .notice { margin: 12px 0 0; font-size: .8rem; color: var(--muted); line-height: 1.5; }
+    footer { border-top: 2px solid #c2b5d0; padding-block: 18px 25px; font-size: .8rem; color: var(--muted); line-height: 1.55; }
+    footer p { margin: 0; }
+    @media (max-width: 795px) {
+      .hero { grid-template-columns: 1fr 1fr; gap: 24px; }
+      .board { grid-template-columns: 1fr; }
+      .ticket { position: static; }
+    }
+    @media (max-width: 550px) {
+      .wrap { width: calc(100% - 28px); }
+      .hero { grid-template-columns: 1fr; padding-block: 27px 32px; gap: 20px; }
+      .sprite-stage { min-height: 140px; }
+      .rion { width: 128px; height: 128px; }
+      main { padding-block: 24px 34px; }
+      .choices { grid-template-columns: 1fr; gap: 6px; padding: 8px 10px 10px; }
+      .choice { display: grid; grid-template-columns: auto minmax(0, 1fr); min-height: 48px; column-gap: 8px; }
+      .choice input { grid-row: span 2; align-self: center; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell">
+    <div class="topbar wrap">
+      <span class="brand">다시 켜지는 하루</span>
+      <a href="#course-builder">코스 만들기 ↓</a>
+    </div>
+    <div class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">광주 · ACC 도보 여행</p>
+        <h1>나만의 코스<br>만들기</h1>
+        <p>보고, 먹고, 걷고 싶은 장소를 하나씩 골라요.<br>리온과 함께 ACC 주변을 걸어 볼까요?</p>
+      </div>
+      <div class="scene">
+        <div class="sprite-stage">
+          <!-- Team GitHub: brand/character/rion-0-off.png and rion-4-on-yellow.png -->
+          <img class="rion" id="rion" width="164" height="164" alt="전구 캐릭터 리온" src="data:image/png;base64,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">
+        </div>
+        <div class="dialogue">
+          <strong>리온</strong>
+          <p id="guide" aria-live="polite">안녕! R 보고, G 먹고, B 걷고에서 한 곳씩 골라줘.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="course-builder">
+    <form class="board" id="builder" aria-label="나만의 코스 만들기">
+      <div id="choices"></div>
+      <section class="ticket" aria-labelledby="ticket-heading">
+        <div class="ticket-head">
+          <h2 id="ticket-heading" tabindex="-1">나의 코스</h2>
+          <output class="count" id="count" aria-label="선택한 장소 수">0 / 3</output>
+        </div>
+        <div class="ticket-body">
+          <ol id="preview" class="preview"></ol>
+          <div class="actions">
+            <button class="build" id="build" type="submit" disabled>코스 완성하기</button>
+            <button id="clear-selection" type="button">다시 고르기</button>
+          </div>
+          <p class="notice" id="notice">장소를 모두 고르면 코스를 완성할 수 있어요.</p>
+        </div>
+      </section>
+    </form>
+    <noscript>코스를 만들려면 브라우저에서 JavaScript를 켜 주세요.</noscript>
+  </main>
+
+  <footer><div class="wrap"><p>팀 내부 시연용 · 방문 전에 전시, 매장, 야외 공간 이용 정보를 확인해 주세요.</p></div></footer>
+  <script>
+    // 장소는 Supabase items 표에서 불러온다 (김지민/db/setup.sql).
+    // publishable key는 브라우저용 공개 키. RLS로 items 읽기만 허용돼 있다.
+    const SUPABASE_URL = 'https://iwevlkpuipehgzthcpdr.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_rnJAWtRMDce4niotVzEaEw_0N3UtNLW';
+    // 단계 순서 R 보고 → G 먹고 → B 걷고. items.stage 값은 '<code> <label>'
+    const stages = [
+      {key: 'r', code: 'R', label: '보고', places: []},
+      {key: 'g', code: 'G', label: '먹고', places: []},
+      {key: 'b', code: 'B', label: '걷고', places: []}
+    ];
+    const form = document.querySelector('#builder');
+    const preview = document.querySelector('#preview');
+    const build = document.querySelector('#build');
+    const guide = document.querySelector('#guide');
+    const heading = document.querySelector('#ticket-heading');
+    const count = document.querySelector('#count');
+    const notice = document.querySelector('#notice');
+    const rion = document.querySelector('#rion');
+    const rionIdle = rion.getAttribute('src');
+    const rionComplete = 'data:image/png;base64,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';
+
+    const choices = document.querySelector('#choices');
+    const escapeHtml = text => String(text).replace(/[&<>"']/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[ch]);
+
+    async function loadPlaces() {
+      const res = await fetch(SUPABASE_URL + '/rest/v1/items?select=name,stage,area,map_query&order=name', {
+        headers: {apikey: SUPABASE_KEY}
+      });
+      if (!res.ok) throw new Error('items ' + res.status);
+      for (const row of await res.json()) {
+        const stage = stages.find(({code, label}) => row.stage === code + ' ' + label);
+        if (stage) stage.places.push({name: row.name, area: row.area, query: row.map_query});
+      }
+      if (stages.some(({places}) => places.length === 0)) throw new Error('empty stage');
+    }
+
+    function renderChoices() {
+      choices.innerHTML = stages.map(({key, code, label, places}) => `
+        <fieldset class="stage" data-stage="${key}">
+          <legend><span class="stage-label"><span class="stage-code">${code}</span>${label}</span></legend>
+          <div class="choices">
+            ${places.map(({name, area}, index) => `
+              <label class="choice">
+                <input type="radio" name="${key}" value="${index}" required>
+                <strong>${escapeHtml(name)}</strong><small>${escapeHtml(area)}</small>
+              </label>
+            `).join('')}
+          </div>
+        </fieldset>
+      `).join('');
+    }
+
+    choices.innerHTML = '<p class="notice">장소를 불러오는 중이에요…</p>';
+
+    function update(complete = false) {
+      const formData = new FormData(form);
+      const selected = stages.map(({key, places}) => {
+        const index = formData.get(key);
+        return index === null ? undefined : places[Number(index)];
+      });
+      const total = selected.filter(Boolean).length;
+      const ready = total === stages.length;
+      build.disabled = !ready;
+      count.textContent = total + ' / ' + stages.length;
+      heading.textContent = complete ? '완성한 나의 코스' : '나의 코스';
+      rion.src = complete ? rionComplete : rionIdle;
+
+      const next = stages[selected.findIndex(place => !place)];
+      guide.textContent = complete ? '반짝! 너만의 코스가 완성됐어. 지도를 열고 출발해 볼까?'
+        : ready ? '세 곳을 다 골랐네! 코스를 완성해 볼까?'
+        : total === 0 ? '안녕! R 보고, G 먹고, B 걷고에서 한 곳씩 골라줘.'
+        : next.code + ' ' + next.label + '에서도 가고 싶은 곳을 골라줘.';
+      notice.textContent = complete ? '선택을 바꾸면 새 코스를 만들 수 있어요.'
+        : ready ? '코스를 완성하면 장소별 지도 링크가 열려요.'
+        : '장소를 모두 고르면 코스를 완성할 수 있어요.';
+
+      preview.replaceChildren(...stages.map(({code, label}, index) => {
+        const place = selected[index];
+        const row = document.createElement('li');
+        const tag = document.createElement('span');
+        tag.className = 'pick-tag';
+        tag.textContent = code;
+        const body = document.createElement('div');
+        const name = document.createElement('p');
+        name.className = place ? 'picked' : 'picked empty';
+        name.textContent = place?.name ?? label + ' 장소 선택';
+        body.append(name);
+        if (complete && place) {
+          const maps = document.createElement('div');
+          maps.className = 'maps';
+          const query = encodeURIComponent(place.query);
+          for (const [provider, url] of [
+            ['네이버 지도', 'https://map.naver.com/p/search/' + query],
+            ['카카오 지도', 'https://map.kakao.com/link/search/' + query]
+          ]) {
+            const map = document.createElement('a');
+            map.href = url;
+            map.target = '_blank';
+            map.rel = 'noopener noreferrer';
+            map.textContent = provider + ' ↗';
+            map.setAttribute('aria-label', place.name + ' ' + provider + ' (새 탭)');
+            maps.append(map);
+          }
+          body.append(maps);
+        }
+        row.append(tag, body);
+        return row;
+      }));
+    }
+
+    form.addEventListener('change', () => update());
+    // 완성한 코스를 Supabase likes 표에 1줄 남긴다 (정책: 누구나 추가만).
+    // 같은 조합을 연달아 누르면 한 번만 남긴다.
+    let lastSaved = '';
+    function saveCourse() {
+      const formData = new FormData(form);
+      const [see, eat, walk] = stages.map(({key, places}) => places[Number(formData.get(key))].name);
+      const combo = [see, eat, walk].join('|');
+      if (combo === lastSaved) return;
+      lastSaved = combo;
+      fetch(SUPABASE_URL + '/rest/v1/likes', {
+        method: 'POST',
+        headers: {apikey: SUPABASE_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal'},
+        body: JSON.stringify({see_place: see, eat_place: eat, walk_place: walk})
+      }).then(res => {
+        if (!res.ok) throw new Error('likes ' + res.status);
+      }).catch(error => {
+        lastSaved = '';
+        console.error(error);
+      });
+    }
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (build.disabled) return;
+      update(true);
+      saveCourse();
+      heading.focus();
+    });
+    document.querySelector('#clear-selection').addEventListener('click', () => {
+      form.reset();
+      update();
+      form.querySelector('input[type="radio"]')?.focus();
+    });
+    update();
+    loadPlaces().then(() => {
+      renderChoices();
+      update();
+    }).catch(error => {
+      console.error(error);
+      choices.innerHTML = '<p class="notice">장소를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</p>';
+      notice.textContent = '장소 목록을 불러오지 못해 코스를 만들 수 없어요.';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "relight-day-admin",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@vercel/blob": "latest"
+  }
+}

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>「다시 켜지는 하루」 온라인 기획전 · 초기 운영 결과</title>
+<style>
+  :root { --navy:#1f2d4d; --teal:#1f8a8a; --bg:#f5f7fa; --panel:#ffffff; --line:#dde3ea; --grid:#edf0f4; --muted:#6b7686; --fg:#1d2430; --soft:#eef6f6; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 32px 20px 48px; display:flex; flex-direction:column; gap:18px; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:20px 22px; display:flex; flex-direction:column; gap:10px; min-width:0; }
+  h2 { margin:0; font-size:17px; color: var(--navy); }
+  .meta { font-size:12px; color: var(--muted); margin:0; line-height:1.5; }
+
+  /* 맨 위 */
+  header { display:flex; flex-direction:column; gap:8px; }
+  .tag { font-size: 13px; color: var(--teal); font-weight: 700; letter-spacing: .02em; }
+  h1 { margin:0; font-size: 28px; line-height:1.3; color: var(--navy); }
+  h1 small { display:block; font-size:15px; font-weight:600; color: var(--muted); margin-top:4px; }
+  .summary { margin:0; padding:16px 18px; border-radius:10px; background: var(--soft); border-left:4px solid var(--teal); font-size:17px; line-height:1.6; font-weight:600; color: var(--navy); }
+  .summary .scale { display:block; margin-top:4px; font-size:13px; font-weight:500; color: var(--muted); }
+
+  /* 핵심 숫자 */
+  .kpis { display:grid; grid-template-columns: repeat(3, 1fr); gap:14px; }
+  .kpi { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px 20px; display:flex; flex-direction:column; gap:2px; border-top:4px solid var(--navy); }
+  .kpi.teal { border-top-color: var(--teal); }
+  .kpi .label { font-size:15px; font-weight:700; color: var(--navy); }
+  .kpi .big { font-size:52px; line-height:1.1; font-weight:800; color: var(--navy); letter-spacing:-.02em; margin-top:6px; }
+  .kpi .big .unit { font-size:20px; font-weight:700; margin-left:2px; letter-spacing:0; }
+  .kpi .help { font-size:13px; color: var(--muted); line-height:1.5; }
+
+  /* 차트 */
+  .two { display:grid; grid-template-columns: 1fr 1fr; gap:18px; }
+  .read { margin:0; font-size:14px; color: var(--fg); font-weight:600; }
+  .read b { color: var(--teal); }
+  .chart { position:relative; width:100%; height:220px; }
+  .chart svg { display:block; width:100%; height:100%; overflow:visible; }
+  .chart text { font-family: inherit; }
+  .tick { font-size:11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .dlabel { font-size:12px; font-weight:700; fill: var(--fg); }
+  .tip { position:absolute; pointer-events:none; background:#1d2430; color:#fff; font-size:12px; line-height:1.5; padding:6px 10px; border-radius:6px; white-space:nowrap; transform: translate(-50%, calc(-100% - 10px)); opacity:0; transition: opacity .08s; z-index:2; }
+  .tip b { font-size:13px; }
+
+  /* 어디서 왔나 */
+  .share { display:flex; height:40px; border-radius:6px; overflow:hidden; gap:2px; background:#fff; }
+  .share div { display:flex; align-items:center; padding:0 12px; color:#fff; font-size:14px; font-weight:700; white-space:nowrap; overflow:hidden; min-width:4px; }
+  .share .s1 { background: var(--navy); }
+  .share .s2 { background: #8a97ab; }
+  .share .s3 { background: var(--teal); }
+  .legend { display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color: var(--muted); }
+  .legend span::before { content:''; display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; background: var(--c); vertical-align:-1px; }
+  .legend b { color: var(--fg); }
+
+  /* 흐름(깔때기) */
+  .flow { display:flex; flex-direction:column; gap:4px; }
+  .f-row { display:grid; grid-template-columns: 110px 1fr 80px; align-items:center; gap:12px; }
+  .f-name { font-size:14px; font-weight:700; color: var(--navy); }
+  .f-track { height:30px; display:flex; justify-content:center; }
+  .f-bar { height:100%; border-radius:4px; min-width:6px; background: var(--navy); }
+  .f-bar.teal { background: var(--teal); }
+  .f-val { font-size:18px; font-weight:800; text-align:right; }
+  .f-step { display:grid; grid-template-columns: 110px 1fr 80px; gap:12px; }
+  .f-step span { grid-column: 2; text-align:center; font-size:13px; color: var(--muted); }
+  .f-step span b { color: var(--fg); }
+
+  /* 시사점 */
+  .insights { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:10px; counter-reset: i; }
+  .insights li { display:grid; grid-template-columns: 28px 1fr; gap:10px; font-size:15px; line-height:1.6; }
+  .insights li::before { content: counter(i); counter-increment: i; width:24px; height:24px; border-radius:50%; background: var(--navy); color:#fff; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:2px; }
+  .insights b { color: var(--navy); }
+
+  /* 상세표 */
+  details.panel summary { cursor:pointer; font-size:15px; font-weight:700; color: var(--navy); list-style:none; }
+  details.panel summary::-webkit-details-marker { display:none; }
+  details.panel summary::before { content:'▸ '; color: var(--teal); }
+  details[open].panel summary::before { content:'▾ '; }
+  .scroll { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-variant-numeric: tabular-nums; font-size:14px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th { font-size:12px; color: var(--muted); font-weight:600; }
+  td.none { color: var(--muted); }
+  footer { font-size:12px; color: var(--muted); text-align:right; }
+
+  @media (max-width: 760px) {
+    .wrap { padding: 20px 14px 36px; gap:14px; }
+    h1 { font-size: 22px; }
+    .summary { font-size:15px; }
+    .kpis { gap:8px; }
+    .kpi { padding:12px 10px; }
+    .kpi .label { font-size:13px; }
+    .kpi .big { font-size:32px; }
+    .kpi .big .unit { font-size:14px; }
+    .kpi .help { font-size:11px; }
+    .two { grid-template-columns: 1fr; }
+    .f-row, .f-step { grid-template-columns: 84px 1fr 56px; gap:8px; }
+  }
+
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    body { background:#fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .wrap { max-width:none; padding:0; gap:10px; }
+    .panel, .kpi { break-inside: avoid; border-color:#cfd6df; }
+    .tip { display:none; }
+    .kpi .big { font-size:40px; }
+    .chart { height:180px; }
+    details.panel summary::before { content:''; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="tag">광주관광공사 보고용 · 초기 시범 운영 결과</span>
+    <h1>「다시 켜지는 하루」 온라인 기획전 · 초기 운영 결과<small id="period">2026.12.07 – 12.09</small></h1>
+    <p class="summary"><span id="summary">불러오는 중…</span><span class="scale" id="scale"></span></p>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi"><span class="label">총 방문</span><span class="big" id="k-visits">—</span><span class="help">기획전 홈페이지를 연 횟수</span></div>
+    <div class="kpi teal"><span class="label">코스 버튼 클릭</span><span class="big" id="k-clicks">—</span><span class="help">광주 코스 안내 버튼을 누른 횟수</span></div>
+    <div class="kpi"><span class="label">방문 1회당 클릭</span><span class="big" id="k-per">—</span><span class="help">한 번 들어와서 코스를 살펴본 정도</span></div>
+  </div>
+
+  <div class="two">
+    <section class="panel">
+      <h2>날짜별 방문</h2>
+      <p class="read" id="r-bar"></p>
+      <div class="chart" id="c-bar"></div>
+    </section>
+    <section class="panel">
+      <h2>날짜별 코스 버튼 클릭</h2>
+      <p class="read" id="r-line"></p>
+      <div class="chart" id="c-line"></div>
+    </section>
+  </div>
+
+  <div class="two">
+    <section class="panel">
+      <h2>어디서 왔나</h2>
+      <p class="read" id="r-src"></p>
+      <div class="share" id="share"></div>
+      <div class="legend" id="legend"></div>
+    </section>
+    <section class="panel">
+      <h2>방문에서 코스 탐색까지</h2>
+      <p class="meta" id="f-note"></p>
+      <div class="flow" id="flow"></div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>광주 관광에 주는 시사점</h2>
+    <ol class="insights" id="insights"></ol>
+  </section>
+
+  <details class="panel" id="detail">
+    <summary>날짜별 상세 기록 펼쳐 보기</summary>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>날짜</th><th>SNS 노출</th><th>방문</th><th>코스 버튼 클릭</th><th>방문 1회당 클릭</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </details>
+
+  <footer>집계 기준: <span id="counted">—</span> · 팀 AXC 5팀</footer>
+</div>
+<script>
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n) => n.toLocaleString('ko-KR');
+  const one = (x) => (Math.round(x * 10) / 10).toLocaleString('ko-KR');
+  const pct = (x) => Math.round(x * 100) + '%';
+  const md = (iso) => Number(iso.slice(5, 7)) + '/' + Number(iso.slice(8, 10));
+  const dotted = (iso) => iso.slice(0, 4) + '.' + iso.slice(5, 7) + '.' + iso.slice(8, 10);
+  const SRC = { instagram: '인스타그램', 'l.instagram.com': '인스타그램', 'instagram.com': '인스타그램', blog: '블로그', 'blog.naver.com': '네이버 블로그', 'm.blog.naver.com': '네이버 블로그', direct: '직접 방문·기타' };
+
+  // 실시간 집계를 못 받을 때 쓰는 숫자 (2026-12-09 11:27 확인)
+  const SNAPSHOT = {"counted": "2026-12-09 11:27", "days": {"2026-12-07": {"visits": 9, "actions": 94, "bySrc": {}}, "2026-12-08": {"visits": 21, "actions": 224, "bySrc": {}}, "2026-12-09": {"visits": 4, "actions": 12, "bySrc": {}}}, "srcTotal": {"instagram": {"visits": 22, "actions": 324}, "direct": {"visits": 12, "actions": 6}}};
+
+  // ---------- 차트 공통 ----------
+  function scaleTop(max) {
+    if (max <= 0) return { top: 4, step: 1 };
+    const raw = max / 4, p = Math.pow(10, Math.floor(Math.log10(raw))), n = raw / p;
+    const step = Math.max(1, (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * p);
+    return { top: Math.ceil(max / step) * step, step };
+  }
+  function el(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function frame(box, data) {
+    box.innerHTML = '';
+    const W = box.clientWidth, H = box.clientHeight;
+    const m = { t: 22, r: 12, b: 26, l: 36 };
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img' }, box);
+    const tip = document.createElement('div'); tip.className = 'tip'; box.appendChild(tip);
+    const { top, step } = scaleTop(Math.max(0, ...data.map((d) => d.value)));
+    const iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const y = (v) => m.t + ih - (v / top) * ih;
+    for (let v = 0; v <= top + 1e-9; v += step) {
+      el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: v === 0 ? '#c9d1db' : '#edf0f4', 'stroke-width': 1 }, svg);
+      const t = el('text', { x: m.l - 8, y: y(v) + 4, 'text-anchor': 'end', class: 'tick' }, svg); t.textContent = fmt(v);
+    }
+    const showTip = (x, yy, html) => { tip.innerHTML = html; tip.style.left = x + 'px'; tip.style.top = yy + 'px'; tip.style.opacity = 1; };
+    const hideTip = () => { tip.style.opacity = 0; };
+    return { svg, W, H, m, iw, ih, y, showTip, hideTip };
+  }
+  const xLabel = (f, x, text) => { const t = el('text', { x, y: f.H - 6, 'text-anchor': 'middle', class: 'tick' }, f.svg); t.textContent = text; };
+  const peakIndex = (data) => data.reduce((k, d, i) => d.value > data[k].value ? i : k, 0);
+
+  function drawBars(box, data, color, unit) {
+    const f = frame(box, data);
+    const n = data.length, band = f.iw / n, bw = Math.min(44, Math.max(8, band * 0.55)), base = f.y(0), pk = peakIndex(data);
+    data.forEach((d, i) => {
+      const cx = f.m.l + band * i + band / 2, x = cx - bw / 2, top = f.y(d.value), h = base - top;
+      if (h > 0) {
+        const rr = Math.min(4, h);
+        el('path', { d: `M${x},${base} V${top + rr} Q${x},${top} ${x + rr},${top} H${x + bw - rr} Q${x + bw},${top} ${x + bw},${top + rr} V${base} Z`, fill: color }, f.svg);
+      }
+      if (i === pk) { const t = el('text', { x: cx, y: top - 6, 'text-anchor': 'middle', class: 'dlabel' }, f.svg); t.textContent = fmt(d.value); }
+      if (n <= 14 || i % Math.ceil(n / 10) === 0 || i === n - 1) xLabel(f, cx, d.label);
+      const hit = el('rect', { x: f.m.l + band * i, y: f.m.t, width: band, height: f.ih, fill: 'transparent' }, f.svg);
+      hit.addEventListener('mouseenter', () => f.showTip(cx, top, `${d.full}<br><b>${unit} ${fmt(d.value)}</b>`));
+      hit.addEventListener('mouseleave', f.hideTip);
+    });
+  }
+
+  function drawLine(box, data, color, unit) {
+    const f = frame(box, data);
+    const n = data.length, pk = peakIndex(data);
+    const x = (i) => n === 1 ? f.m.l + f.iw / 2 : f.m.l + 10 + (f.iw - 20) * (i / (n - 1));
+    const pts = data.map((d, i) => [x(i), f.y(d.value)]);
+    if (n > 1) el('path', { d: 'M' + pts.map((p) => p.join(',')).join(' L'), fill: 'none', stroke: color, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, f.svg);
+    const cross = el('line', { y1: f.m.t, y2: f.m.t + f.ih, stroke: '#9aa5b4', 'stroke-width': 1, 'stroke-dasharray': '3 3', opacity: 0 }, f.svg);
+    const dots = pts.map((p) => el('circle', { cx: p[0], cy: p[1], r: 4, fill: color, stroke: '#fff', 'stroke-width': 2 }, f.svg));
+    data.forEach((d, i) => { if (n <= 14 || i % Math.ceil(n / 10) === 0 || i === n - 1) xLabel(f, pts[i][0], d.label); });
+    const lt = el('text', { x: pts[pk][0], y: pts[pk][1] - 10, 'text-anchor': 'middle', class: 'dlabel' }, f.svg); lt.textContent = fmt(data[pk].value);
+    const hit = el('rect', { x: f.m.l, y: f.m.t, width: f.iw, height: f.ih, fill: 'transparent' }, f.svg);
+    hit.addEventListener('mousemove', (ev) => {
+      const r = box.getBoundingClientRect(), mx = (ev.clientX - r.left) * (f.W / r.width);
+      let k = 0; pts.forEach((p, i) => { if (Math.abs(p[0] - mx) < Math.abs(pts[k][0] - mx)) k = i; });
+      cross.setAttribute('x1', pts[k][0]); cross.setAttribute('x2', pts[k][0]); cross.setAttribute('opacity', 1);
+      dots.forEach((c, i) => c.setAttribute('r', i === k ? 6 : 4));
+      f.showTip(pts[k][0], pts[k][1], `${data[k].full}<br><b>${unit} ${fmt(data[k].value)}</b>`);
+    });
+    hit.addEventListener('mouseleave', () => { cross.setAttribute('opacity', 0); dots.forEach((c) => c.setAttribute('r', 4)); f.hideTip(); });
+  }
+
+  // ---------- 그리기 ----------
+  let charts = null;
+  function drawCharts() {
+    if (!charts) return;
+    drawBars($('c-bar'), charts.vis, 'var(--navy)', '방문');
+    drawLine($('c-line'), charts.clk, 'var(--teal)', '클릭');
+  }
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(drawCharts, 120); });
+  window.addEventListener('beforeprint', () => { $('detail').open = true; drawCharts(); });
+  window.addEventListener('afterprint', drawCharts);
+
+  function render(live) {
+    const days = Object.keys(live.days).sort();
+    if (!days.length) { $('summary').textContent = '아직 집계된 방문이 없습니다.'; return; }
+    const rows = days.map((d) => ({ iso: d, visits: live.days[d].visits, clicks: live.days[d].actions, exposure: typeof live.days[d].exposure === 'number' ? live.days[d].exposure : null }));
+    const totV = rows.reduce((s, r) => s + r.visits, 0), totC = rows.reduce((s, r) => s + r.clicks, 0);
+    const per = totV ? totC / totV : 0;
+
+    // 유입처 합계
+    const src = {};
+    const add = (k, v) => { const name = SRC[k] || k; const t = (src[name] = src[name] || { visits: 0, clicks: 0 }); t.visits += v.visits; t.clicks += v.actions; };
+    if (live.srcTotal) Object.entries(live.srcTotal).forEach(([k, v]) => add(k, v));
+    else days.forEach((d) => Object.entries(live.days[d].bySrc || {}).forEach(([k, v]) => add(k, v)));
+    const srcList = Object.entries(src).sort((a, b) => b[1].visits - a[1].visits);
+    const srcSum = srcList.reduce((s, [, t]) => s + t.visits, 0) || 1;
+    const topSrc = srcList[0];
+
+    // 맨 위
+    $('period').textContent = `${dotted(days[0])} – ${days[days.length - 1].slice(5).replace('-', '.')} (${days.length}일)`;
+    if (topSrc && topSrc[1].visits) {
+      $('summary').textContent = `${topSrc[0]}으로 들어온 방문이 전체의 ${pct(topSrc[1].visits / srcSum)}였고, 이 방문자들은 한 번 들어와서 광주 코스 버튼을 평균 ${one(topSrc[1].clicks / topSrc[1].visits)}번 눌렀습니다.`;
+    } else {
+      $('summary').textContent = `방문 1회당 광주 코스 버튼을 평균 ${one(per)}번 눌렀습니다.`;
+    }
+    $('scale').textContent = `${days.length}일간 방문 ${fmt(totV)}회 규모의 초기 시범 운영 결과로, 추세를 판단하기엔 아직 표본이 작습니다.`;
+
+    // 핵심 숫자
+    $('k-visits').innerHTML = `${fmt(totV)}<span class="unit">회</span>`;
+    $('k-clicks').innerHTML = `${fmt(totC)}<span class="unit">회</span>`;
+    $('k-per').innerHTML = `${one(per)}<span class="unit">번</span>`;
+
+    // 차트 + 한 줄 해석
+    charts = {
+      vis: rows.map((r) => ({ label: md(r.iso), full: dotted(r.iso), value: r.visits })),
+      clk: rows.map((r) => ({ label: md(r.iso), full: dotted(r.iso), value: r.clicks })),
+    };
+    const pv = peakIndex(charts.vis), pc = peakIndex(charts.clk);
+    $('r-bar').innerHTML = `<b>${md(rows[pv].iso)}</b> 방문이 가장 많았어요 (${fmt(rows[pv].visits)}회, 전체의 ${pct(rows[pv].visits / totV)}).`;
+    $('r-line').innerHTML = pc === pv
+      ? `코스 클릭도 <b>${md(rows[pc].iso)}</b>에 가장 많았어요 (${fmt(rows[pc].clicks)}회). 방문이 가장 많았던 날과 같아요.`
+      : `코스 클릭은 <b>${md(rows[pc].iso)}</b>에 가장 많았어요 (${fmt(rows[pc].clicks)}회).`;
+    drawCharts();
+
+    // 어디서 왔나
+    const COLORS = ['s1', 's2', 's3'], CV = ['var(--navy)', '#8a97ab', 'var(--teal)'];
+    $('share').innerHTML = ''; $('legend').innerHTML = '';
+    srcList.slice(0, 3).forEach(([name, t], i) => {
+      const d = document.createElement('div'); d.className = COLORS[i]; d.style.flex = `${t.visits} 0 0`;
+      d.textContent = pct(t.visits / srcSum); d.title = `${name} 방문 ${fmt(t.visits)}회`; $('share').appendChild(d);
+      const l = document.createElement('span'); l.style.setProperty('--c', CV[i]);
+      l.innerHTML = `<b></b> 방문 ${fmt(t.visits)}회 · 클릭 ${fmt(t.clicks)}회`; l.querySelector('b').textContent = name; $('legend').appendChild(l);
+    });
+    if (topSrc) $('r-src').innerHTML = `<b>${topSrc[0]}</b>이 가장 큰 유입 경로예요 (${pct(topSrc[1].visits / srcSum)}).`;
+
+    // 흐름: 노출이 있으면 노출 → 방문 → 클릭, 없으면 방문 → 클릭
+    const withEx = rows.filter((r) => r.exposure != null);
+    const flow = $('flow'); flow.innerHTML = '';
+    const stages = [];
+    if (withEx.length) {
+      const e = withEx.reduce((s, r) => s + r.exposure, 0), v = withEx.reduce((s, r) => s + r.visits, 0), c = withEx.reduce((s, r) => s + r.clicks, 0);
+      stages.push({ name: 'SNS 노출', value: e }, { name: '방문', value: v, teal: true, step: e ? `노출된 사람 중 <b>${one(v / e * 100)}%</b>가 방문` : '' }, { name: '코스 클릭', value: c, step: v ? `방문 1회당 <b>${one(c / v)}번</b> 클릭` : '' });
+      $('f-note').textContent = `SNS 노출을 집계한 ${withEx.length}일 기준. 클릭은 사람 수가 아니라 누른 횟수라 방문보다 많을 수 있어요.`;
+    } else {
+      stages.push({ name: '방문', value: totV, teal: true }, { name: '코스 클릭', value: totC, step: `방문 1회당 <b>${one(per)}번</b> 클릭` });
+      $('f-note').textContent = 'SNS 노출 수치는 다음 보고에 포함합니다. 클릭은 누른 횟수라 방문보다 많을 수 있어요.';
+    }
+    const fmax = Math.max(1, ...stages.map((s) => s.value));
+    stages.forEach((s, i) => {
+      if (i > 0 && s.step) { const st = document.createElement('div'); st.className = 'f-step'; st.innerHTML = `<span>↓ ${s.step}</span>`; flow.appendChild(st); }
+      const row = document.createElement('div'); row.className = 'f-row';
+      row.innerHTML = `<span class="f-name"></span><div class="f-track"><div class="f-bar${s.teal ? ' teal' : ''}" style="width:${Math.max(1, s.value / fmax * 100)}%"></div></div><span class="f-val">${fmt(s.value)}</span>`;
+      row.querySelector('.f-name').textContent = s.name;
+      flow.appendChild(row);
+    });
+
+    // 시사점 (숫자에서 바로 나오는 것 2개 + 다음 단계 제안 1개)
+    const ins = [];
+    if (topSrc) ins.push(`<b>SNS가 기획전으로 들어오는 주된 길입니다.</b> 방문의 ${pct(topSrc[1].visits / srcSum)}가 ${topSrc[0]}에서 왔고, 이 방문자들이 코스 버튼 클릭의 대부분(${pct(topSrc[1].clicks / (totC || 1))})을 만들었습니다.`);
+    ins.push(`<b>들어온 사람은 광주 코스를 적극적으로 살펴봤습니다.</b> 방문 1회당 코스 버튼을 평균 ${one(per)}번 눌러, 기획전 속 코스 안내에 대한 관심을 확인했습니다.`);
+    ins.push(`<b>다음 단계 제안:</b> 블로그 채널을 더해 유입 경로를 넓히고, SNS 노출 수를 함께 집계해 노출 대비 방문 비율을 확인하며, 코스 탐색이 굿즈 구매로 이어지는지 연결해 보겠습니다.`);
+    $('insights').innerHTML = ins.map((t) => `<li><span>${t}</span></li>`).join('');
+
+    // 상세표
+    const tbody = $('rows'); tbody.innerHTML = '';
+    rows.slice().reverse().forEach((r) => {
+      const tr = document.createElement('tr');
+      [dotted(r.iso), r.exposure == null ? '집계 전' : fmt(r.exposure), fmt(r.visits), fmt(r.clicks), r.visits ? one(r.clicks / r.visits) : '—'].forEach((v, i) => {
+        const td = document.createElement('td'); td.textContent = v; if (i === 1 && r.exposure == null) td.className = 'none'; tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    $('counted').textContent = live.counted;
+  }
+
+  fetch('https://relight-day-admin.vercel.app/api/stats', { cache: 'no-store' })
+    .then((r) => r.ok ? r.json() : null).catch(() => null)
+    .then((live) => render(live && live.days ? live : SNAPSHOT));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="국립아시아문화전당 주변에서 보고, 먹고, 걷는 광주 도보 코스 세 가지.">
+  <title>다시 켜지는 하루 · 광주 도보 코스</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #18212b;
+      --muted: #4b5868;
+      --paper: #f7f7f2;
+      --rule: #dbddd7;
+      --navy: #181e30;
+      --blue: #1d4c9e;
+      --red: #9f303b;
+      --green: #236144;
+      font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid #4f70e5; outline-offset: 4px; }
+    .wrap { width: min(100% - 48px, 1100px); margin-inline: auto; }
+    .site-header { background: var(--navy); color: #fff; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 72px; border-bottom: 1px solid #53596b; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: .9rem; font-weight: 750; }
+    .brand::before { content: ""; width: 13px; height: 13px; border-radius: 50%; background: #f6da87; box-shadow: 0 0 16px #efd1759a; flex: none; }
+    .topbar a { display: grid; align-items: center; min-height: 44px; color: #ebedf5; text-underline-offset: .3em; font-size: .875rem; }
+    .hero { display: grid; grid-template-columns: 1.18fr 1fr; gap: 36px; align-items: center; padding-block: 64px 76px; }
+    .hero-copy p:first-child { margin: 0 0 16px; color: #e3cd9b; font-size: .9rem; font-weight: 700; }
+    h1 { margin: 0; font-size: clamp(3rem, 7vw, 6.2rem); line-height: 1.08; letter-spacing: -.08em; }
+    .hero-copy p:last-child { margin: 22px 0 0; color: #e3e6f0; font-size: clamp(1rem, 2vw, 1.16rem); line-height: 1.75; }
+    .route-art { padding: 40px 32px; border: 1px solid #596078; border-radius: 24px; background: radial-gradient(ellipse at bottom right, #313d5a, #20263b 70%); }
+    .route-art ol { display: grid; gap: 0; padding: 0; margin: 0; list-style: none; }
+    .route-art li { display: flex; align-items: center; gap: 16px; min-height: 68px; position: relative; font-weight: 700; }
+    .route-art li + li::before { content: ""; position: absolute; left: 19px; top: -14px; height: 28px; width: 2px; background: #7d8499; }
+    .route-art span { display: grid; place-items: center; position: relative; width: 40px; height: 40px; border-radius: 50%; color: #171e2c; font-weight: 850; }
+    .route-art li:nth-child(1) span { background: #a9c8ff; }
+    .route-art li:nth-child(2) span { background: #ffb2be; }
+    .route-art li:nth-child(3) span { background: #a9dfbb; }
+    main { padding-block: 58px 72px; scroll-margin-top: 20px; }
+    .section-heading { margin-bottom: 24px; }
+    h2 { margin: 0 0 8px; font-size: clamp(1.75rem, 4vw, 2.65rem); line-height: 1.2; letter-spacing: -.055em; }
+    .section-heading p { color: var(--muted); line-height: 1.6; margin: 0; }
+    .course { margin-top: 12px; border: 1px solid var(--rule); border-radius: 20px; background: #fff; }
+    .course[open] { border-color: #a6afbd; }
+    summary { position: relative; display: block; list-style: none; cursor: pointer; padding: 20px 72px 20px 24px; border-radius: 19px; }
+    summary::-webkit-details-marker { display: none; }
+    summary:hover { background: #f2f4f7; }
+    .course-area { color: var(--muted); font-weight: 700; font-size: .8rem; }
+    h3 { margin: 4px 0 6px; font-size: clamp(1.25rem, 3vw, 1.65rem); letter-spacing: -.045em; }
+    .course-intro { color: var(--muted); line-height: 1.6; }
+    .toggle { position: absolute; right: 24px; top: 50%; width: 34px; height: 34px; border: 1px solid #cad0db; border-radius: 50%; transform: translateY(-50%); }
+    .toggle::before, .toggle::after { content: ""; width: 12px; height: 2px; background: var(--ink); position: absolute; top: 15px; left: 10px; }
+    .toggle::after { rotate: 90deg; }
+    .course[open] .toggle::after { display: none; }
+    .stops { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0 16px 16px; }
+    .stop { --accent: var(--blue); --tint: #edf3ff; display: flex; flex-direction: column; min-width: 0; padding: 18px; background: var(--tint); border-radius: 14px; }
+    .stop.r { --accent: var(--red); --tint: #fff0ef; }
+    .stop.g { --accent: var(--green); --tint: #ecf5ed; }
+    .stage { margin: 0 0 12px; display: flex; align-items: center; gap: 7px; color: var(--accent); font-weight: 800; font-size: .85rem; }
+    .stage span { display: grid; width: 28px; height: 28px; place-items: center; background: var(--accent); color: #fff; border-radius: 50%; }
+    h4 { font-size: 1.15rem; line-height: 1.45; margin: 0; letter-spacing: -.035em; }
+    .stop-copy { color: var(--muted); line-height: 1.65; margin: 6px 0 16px; font-size: .92rem; }
+    .maps { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; }
+    .maps a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-weight: 750; font-size: .83rem; white-space: nowrap; min-height: 44px; border: 1px solid #909baa; border-radius: 8px; padding: 5px 10px; background: #fff; }
+    .maps a:hover { color: var(--accent); border-color: var(--accent); text-decoration: underline; text-underline-offset: .22em; }
+    footer { border-top: 1px solid var(--rule); padding-block: 22px 30px; color: var(--muted); font-size: .83rem; line-height: 1.65; }
+    footer p { margin: 0; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; gap: 24px; padding-block: 40px; }
+      .route-art { padding: 16px; }
+      .route-art ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .route-art li { flex-direction: column; justify-content: center; gap: 5px; min-height: 61px; }
+      .route-art li + li::before { left: -12px; top: 19px; width: 24px; height: 2px; }
+      .stops { grid-template-columns: 1fr; }
+      main { padding-block: 36px 44px; }
+    }
+    @media (max-width: 420px) {
+      .wrap { width: calc(100% - 32px); }
+      .topbar { min-height: 58px; }
+      summary { padding-left: 16px; padding-right: 55px; }
+      .toggle { right: 14px; }
+      .stops { padding-inline: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="topbar wrap">
+      <span class="brand">다시 켜지는 하루</span>
+      <a href="#courses">코스 보기 ↓</a>
+    </div>
+    <div class="hero wrap">
+      <div class="hero-copy">
+        <p>광주 · 국립아시아문화전당</p>
+        <h1>다시 켜지는<br>하루</h1>
+        <p>같이 보고, 천천히 먹고, 가볍게 걸어요.<br>ACC 주변에서 함께 보내는 하루예요.</p>
+      </div>
+      <div class="route-art" aria-hidden="true">
+        <ol>
+          <li><span>B</span>보고</li>
+          <li><span>R</span>먹고</li>
+          <li><span>G</span>걷고</li>
+        </ol>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="courses">
+    <div class="section-heading">
+      <h2>오늘의 도보 코스</h2>
+      <p>코스를 골라 펼치고, 장소별 지도를 열어보세요.</p>
+    </div>
+      <details class="course" name="courses" open>
+        <summary>
+          <span class="course-area">ACC · 동명동</span>
+          <h3>전시와 잔디 산책</h3>
+          <span class="course-intro">전시를 보고 피자를 나눈 뒤, 하늘마당 잔디까지 걸어요.</span>
+          <span class="toggle" aria-hidden="true"></span>
+        </summary>
+        <ol class="stops" aria-label="전시와 잔디 산책 코스 순서">
+          <li class="stop b">
+            <p class="stage"><span>B</span> 보고</p>
+            <h4>ACC 문화창조원</h4>
+            <p class="stop-copy">전시 공간을 둘러보며 마음에 드는 작품 앞에 잠시 머물러요.</p>
+            <div class="maps">
+              <a href="https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%B5%AD%EB%A6%BD%EC%95%84%EC%8B%9C%EC%95%84%EB%AC%B8%ED%99%94%EC%A0%84%EB%8B%B9%20%EB%AC%B8%ED%99%94%EC%B0%BD%EC%A1%B0%EC%9B%90" target="_blank" rel="noopener noreferrer" aria-label="ACC 문화창조원 네이버 지도 (새 탭)">네이버 지도 <span aria-hidden="true">↗</span></a>
+              <a href="https://map.kakao.com/link/search/%EA%B4%91%EC%A3%BC%20%EA%B5%AD%EB%A6%BD%EC%95%84%EC%8B%9C%EC%95%84%EB%AC%B8%ED%99%94%EC%A0%84%EB%8B%B9%20%EB%AC%B8%ED%99%94%EC%B0%BD%EC%A1%B0%EC%9B%90" target="_blank" rel="noopener noreferrer" aria-label="ACC 문화창조원 카카오 지도 (새 탭)">카카오 지도 <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+          <li class="stop r">
+            <p class="stage"><span>R</span> 먹고</p>
+            <h4>동명동 라그로쏘</h4>
+            <p class="stop-copy">동명동에서 화덕피자를 나눠 먹어요.</p>
+            <div class="maps">
+              <a href="https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%8F%99%EA%B5%AC%20%EB%9D%BC%EA%B7%B8%EB%A1%9C%EC%8F%98" target="_blank" rel="noopener noreferrer" aria-label="동명동 라그로쏘 네이버 지도 (새 탭)">네이버 지도 <span aria-hidden="true">↗</span></a>
+              <a href="https://map.kakao.com/link/search/%EA%B4%91%EC%A3%BC%20%EB%8F%99%EA%B5%AC%20%EB%9D%BC%EA%B7%B8%EB%A1%9C%EC%8F%98" target="_blank" rel="noopener noreferrer" aria-label="동명동 라그로쏘 카카오 지도 (새 탭)">카카오 지도 <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+          <li class="stop g">
+            <p class="stage"><span>G</span> 걷고</p>
+            <h4>ACC 하늘마당</h4>
+            <p class="stop-copy">문화창조원 옥상 잔디 공간을 걸으며 쉬어가요.</p>
+            <div class="maps">
+              <a href="https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%B5%AD%EB%A6%BD%EC%95%84%EC%8B%9C%EC%95%84%EB%AC%B8%ED%99%94%EC%A0%84%EB%8B%B9%20%ED%95%98%EB%8A%98%EB%A7%88%EB%8B%B9" target="_blank" rel="noopener noreferrer" aria-label="ACC 하늘마당 네이버 지도 (새 탭)">네이버 지도 <span aria-hidden="true">↗</span></a>
+              <a href="https://map.kakao.com/link/search/%EA%B4%91%EC%A3%BC%20%EA%B5%AD%EB%A6%BD%EC%95%84%EC%8B%9C%EC%95%84%EB%AC%B8%ED%99%94%EC%A0%84%EB%8B%B9%20%ED%95%98%EB%8A%98%EB%A7%88%EB%8B%B9" target="_blank" rel="noopener noreferrer" aria-label="ACC 하늘마당 카카오 지도 (새 탭)">카카오 지도 <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+        </ol>
+      </details>
+      <details class="course" name="courses">
+        <summary>
+          <span class="course-area">금남로 · 충장로</span>
+          <h3>금남로와 충장로</h3>
+          <span class="course-intro">광주의 기록을 보고 충장로에 들렀다가 민주광장으로 향해요.</span>
+          <span class="toggle" aria-hidden="true"></span>
+        </summary>
+        <ol class="stops" aria-label="금남로와 충장로 코스 순서">
+          <li class="stop b">
+            <p class="stage"><span>B</span> 보고</p>
+            <h4>전일빌딩245</h4>
+            <p class="stop-copy">5·18민주화운동 관련 기록을 전시하는 역사문화공간이에요.</p>
+            <div class="maps">
+              <a href="https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%A0%84%EC%9D%BC%EB%B9%8C%EB%94%A9245" target="_blank" rel="noopener noreferrer" aria-label="전일빌딩245 네이버 지도 (새 탭)">네이버 지도 <span aria-hidden="true">↗</span></a>
+              <a href="https://map.kakao.com/link/search/%EA%B4%91%EC%A3%BC%20%EC%A0%84%EC%9D%BC%EB%B9%8C%EB%94%A9245" target="_blank" rel="noopener noreferrer" aria-label="전일빌딩245 카카오 지도 (새 탭)">카카오 지도 <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+          <li class="stop r">
+            <p class="stage"><span>R</span> 먹고</p>
+            <h4>궁전제과 충장점</h4>
+            <p class="stop-copy">충장로의 제과점에 들러 빵을 골라요.</p>
+            <div class="maps">
+              <a href="https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%B6%81%EC%A0%84%EC%A0%9C%EA%B3%BC%20%EC%B6%A9%EC%9E%A5%EC%A0%90" target="_blank" rel="noopener noreferrer" aria-label="궁전제과 충장점 네이버 지도 (새 탭)">네이버 지도 <span aria-hidden="true">↗</span></a>
+              <a href="https://map.kakao.com/link/search/%EA%B4%91%EC%A3%BC%20%EA%B6%81%EC%A0%84%EC%A0%9C%EA%B3%BC%20%EC%B6%A9%EC%9E%A5%EC%A0%90" target="_blank" rel="noopener noreferrer" aria-label="궁전제과 충장점 카카오 지도 (새 탭)">카카오 지도 <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+          <li class="stop g">
+            <p class="stage"><span>G</span> 걷고</p>
+            <h4>5·18민주광장</h4>
+            <p class="stop-copy">옛 전남도청 앞 광장에는 분수대와 민주의 종각이 있어요.</p>
+            <div class="maps">
+              <a href="https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%205%C2%B718%EB%AF%BC%EC%A3%BC%EA%B4%91%EC%9E%A5" target="_blank" rel="noopener noreferrer" aria-label="5·18민주광장 네이버 지도 (새 탭)">네이버 지도 <span aria-hidden="true">↗</span></a>
+              <a href="https://map.kakao.com/link/search/%EA%B4%91%EC%A3%BC%205%C2%B718%EB%AF%BC%EC%A3%BC%EA%B4%91%EC%9E%A5" target="_blank" rel="noopener noreferrer" aria-label="5·18민주광장 카카오 지도 (새 탭)">카카오 지도 <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+        </ol>
+      </details>
+      <details class="course" name="courses">
+        <summary>
+          <span class="course-area">옛 전남도청 · 구시청</span>
+          <h3>옛 전남도청과 구시청</h3>
+          <span class="course-intro">옛 전남도청 전시관을 둘러보고 구시청에서 식사한 뒤 ACC 광장을 걸어요.</span>
+          <span class="toggle" aria-hidden="true"></span>
+        </summary>
+        <ol class="stops" aria-label="옛 전남도청과 구시청 코스 순서">
+          <li class="stop b">
+            <p class="stage"><span>B</span> 보고</p>
+            <h4>옛 전남도청 전시관</h4>
+            <p class="stop-copy">옛 전남도청은 1980년 5·18민주화운동 당시 최후 항쟁이 있었던 곳이에요.</p>
+            <div class="maps">
+              <a href="https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%98%9B%20%EC%A0%84%EB%82%A8%EB%8F%84%EC%B2%AD%20%EC%A0%84%EC%8B%9C%EA%B4%80" target="_blank" rel="noopener noreferrer" aria-label="옛 전남도청 전시관 네이버 지도 (새 탭)">네이버 지도 <span aria-hidden="true">↗</span></a>
+              <a href="https://map.kakao.com/link/search/%EA%B4%91%EC%A3%BC%20%EC%98%9B%20%EC%A0%84%EB%82%A8%EB%8F%84%EC%B2%AD%20%EC%A0%84%EC%8B%9C%EA%B4%80" target="_blank" rel="noopener noreferrer" aria-label="옛 전남도청 전시관 카카오 지도 (새 탭)">카카오 지도 <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+          <li class="stop r">
+            <p class="stage"><span>R</span> 먹고</p>
+            <h4>정담 구시청본점</h4>
+            <p class="stop-copy">구시청 골목에서 소꼬리찜을 나눠 먹어요.</p>
+            <div class="maps">
+              <a href="https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%A0%95%EB%8B%B4%20%EA%B5%AC%EC%8B%9C%EC%B2%AD%EB%B3%B8%EC%A0%90" target="_blank" rel="noopener noreferrer" aria-label="정담 구시청본점 네이버 지도 (새 탭)">네이버 지도 <span aria-hidden="true">↗</span></a>
+              <a href="https://map.kakao.com/link/search/%EA%B4%91%EC%A3%BC%20%EC%A0%95%EB%8B%B4%20%EA%B5%AC%EC%8B%9C%EC%B2%AD%EB%B3%B8%EC%A0%90" target="_blank" rel="noopener noreferrer" aria-label="정담 구시청본점 카카오 지도 (새 탭)">카카오 지도 <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+          <li class="stop g">
+            <p class="stage"><span>G</span> 걷고</p>
+            <h4>ACC 아시아문화광장</h4>
+            <p class="stop-copy">문화전당 가운데에 있는 넓은 야외광장을 걸어요.</p>
+            <div class="maps">
+              <a href="https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%B5%AD%EB%A6%BD%EC%95%84%EC%8B%9C%EC%95%84%EB%AC%B8%ED%99%94%EC%A0%84%EB%8B%B9%20%EC%95%84%EC%8B%9C%EC%95%84%EB%AC%B8%ED%99%94%EA%B4%91%EC%9E%A5" target="_blank" rel="noopener noreferrer" aria-label="ACC 아시아문화광장 네이버 지도 (새 탭)">네이버 지도 <span aria-hidden="true">↗</span></a>
+              <a href="https://map.kakao.com/link/search/%EA%B4%91%EC%A3%BC%20%EA%B5%AD%EB%A6%BD%EC%95%84%EC%8B%9C%EC%95%84%EB%AC%B8%ED%99%94%EC%A0%84%EB%8B%B9%20%EC%95%84%EC%8B%9C%EC%95%84%EB%AC%B8%ED%99%94%EA%B4%91%EC%9E%A5" target="_blank" rel="noopener noreferrer" aria-label="ACC 아시아문화광장 카카오 지도 (새 탭)">카카오 지도 <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+        </ol>
+      </details>
+  </main>
+  <footer>
+    <div class="wrap"><p>팀 내부 시연용 · 방문 전 전시, 매장 및 하늘마당 이용 정보를 확인해 주세요.</p></div>
+  </footer>
+  <script>
+    /* 방문 집계: 날짜(한국 시간)마다 따로 센다 → 매일 0부터 시작
+       (노출 = 인스타·블로그 홍보글 노출 수라서 여기서 안 세고 admin.html에 직접 적음)
+       [전체 합계 · 12-07부터 계속]
+         visit-날짜  = 같은 브라우저는 하루 1번만 +1
+         action-날짜 = 지도 링크(네이버·카카오) 클릭마다 +1
+       [퍼널 · UTM 링크별 · 12-09 추가]  f-단계-링크-날짜, 단계마다 브라우저당 하루 1번
+         visit = 사이트 열기 → look = 코스 펼치기 또는 지도 클릭 → map = 지도 링크 클릭
+         링크 = 그날 처음 들어온 주소의 utm_source·utm_content로 정함 (아래 bucket())
+       관리자 페이지: admin.html */
+    (function () {
+      var API = 'https://abacus.jasoncameron.dev/hit/relight-v0-axc5-v2/'; // 12-07 테스트·봇 숫자 버리고 새로 시작
+      var host = location.hostname;
+      var store = null;
+      try { store = window.localStorage; } catch (e) {}
+      function get(k) { try { return store && store.getItem(k); } catch (e) { return null; } }
+      function set(k, v) { try { store && store.setItem(k, v); } catch (e) {} }
+
+      // UTM → 링크 이름 (admin.html의 LINKS와 이름이 같아야 함)
+      function bucket(q) {
+        var src = (q.get('utm_source') || '').toLowerCase();
+        var con = (q.get('utm_content') || '').toLowerCase();
+        if (!src) return 'direct';
+        if (src === 'instagram') return { profile: 'igprofile', story: 'igstory', dm: 'igdm' }[con] || 'etc';
+        if (src === 'naver_blog') return 'blog';
+        if (src === 'everytime') return 'everytime';
+        if (src === 'community') return 'community';
+        return 'etc';
+      }
+      var q = new URLSearchParams(location.search);
+      var hasUtm = q.has('utm_source');
+      var landed = bucket(q);
+      // 주소창에서 utm 떼기 → 방문자가 주소를 복사해 다시 공유해도 원래 채널로 잘못 안 잡힘
+      if (hasUtm && history.replaceState) {
+        ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { q.delete(k); });
+        var rest = q.toString();
+        history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+      }
+
+      // 로컬에서 열거나, 관리자 페이지에서 '이 브라우저 제외'를 켠 경우 세지 않음
+      if (location.protocol === 'file:' || host === 'localhost' || host === '127.0.0.1' || get('rl_exclude') === '1') return;
+      // 배포 확인용 자동 브라우저·검색 봇은 세지 않음
+      if (navigator.webdriver || /bot|crawl|spider|headless|vercel|lighthouse|preview/i.test(navigator.userAgent)) return;
+
+      var day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date()); // YYYY-MM-DD
+      function hit(key) {
+        try { fetch(API + key + '-' + day, { mode: 'cors', keepalive: true }).catch(function () {}); } catch (e) {}
+      }
+      // 그날 처음 들어온 링크로 고정 (같은 날 utm 없이 다시 와도 처음 링크로 이어서 셈)
+      var src = get('rl_src_' + day) || landed;
+      function step(name) {
+        var k = 'rl_f_' + name + '_' + day;
+        if (get(k) === '1') return;
+        set(k, '1'); set('rl_src_' + day, src); hit('f-' + name + '-' + src);
+      }
+
+      if (get('rl_visit_' + day) !== '1') { set('rl_visit_' + day, '1'); hit('visit'); }
+      step('visit');
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest) return;
+        if (e.target.closest('.maps a')) { hit('action'); step('look'); step('map'); }
+        else if (e.target.closest('.course summary')) step('look');
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>팀 포지셔닝 맵 — 「다시 켜지는 하루」 (5팀)</title>
+<style>
+  body { font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #1f1f1f; background: #fff; margin: 0; padding: 32px 24px 48px; }
+  main { max-width: 800px; margin: 0 auto; }
+  h1 { font-size: 22px; font-weight: 700; margin: 0 0 6px; }
+  h2 { font-size: 17px; font-weight: 700; margin: 36px 0 10px; }
+  .sub { font-size: 13px; color: #6b6b6b; margin: 0 0 16px; line-height: 1.6; }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: #52514e; margin: 0 0 6px; }
+  .legend span { display: flex; align-items: center; gap: 5px; }
+  .legend svg { flex: none; }
+  #map { width: 100%; height: auto; display: block; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.5; }
+  th, td { border-bottom: 1px solid #e4e3dd; padding: 7px 6px; text-align: left; vertical-align: top; }
+  th { background: #f4f3ef; font-weight: 600; }
+  td.n { text-align: center; white-space: nowrap; }
+  .us td { background: #fdf1ea; }
+  ul { font-size: 13px; line-height: 1.7; padding-left: 20px; }
+  .foot { font-size: 12px; color: #8a8a8a; margin-top: 28px; }
+</style>
+</head>
+<body>
+<main>
+<h1>팀 포지셔닝 맵 — 「다시 켜지는 하루」</h1>
+<p class="sub">바탕: market/competitors.md (직접 8 · 간접 3 · 대체재 12) · 점 안의 숫자 = competitors.md 번호 · 점의 위치는 모두 (판단)이다. 숫자로 잰 것이 아니다 · 2026-12-01</p>
+
+<div class="legend">
+  <span><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="none" stroke="#eb6834" stroke-width="2.5" stroke-dasharray="3 2"/></svg>우리</span>
+  <span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#2a78d6"/></svg>직접 경쟁</span>
+  <span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" rx="1" fill="#2a78d6"/></svg>간접 경쟁</span>
+  <span><svg width="12" height="12"><polygon points="6,0 12,11 0,11" fill="#2a78d6"/></svg>대체재</span>
+</div>
+<svg id="map" viewBox="0 0 720 580" role="img" aria-label="포지셔닝 맵. X축 캐릭터 스토리텔링 없음에서 캐릭터가 이야기로 안내, Y축 광주 이야기를 알게 되나 거의 없음에서 많이. 우리는 오른쪽 위, 캐릭터가 있는 곳은 우리뿐."></svg>
+
+<h2>축을 정한 이유</h2>
+<table>
+  <tr><th>축</th><th>고객이 따지는 것</th><th>근거</th></tr>
+  <tr><td>X: 캐릭터 스토리텔링 (없음 ← → 캐릭터가 이야기로 안내)</td><td>그냥 둘러보나, 이야기를 따라가며 참여하나</td><td>competitors.md 3번 "아무도 못 찾은 것 = 캐릭터가 걷는 하루 코스를 안내하는 것" · 조정민 축 제안 "캐릭터가 있나". 단, 캐릭터를 원한다는 리뷰는 0건 (판단)</td></tr>
+  <tr><td>Y: 광주 이야기를 알게 되나 (거의 없음 ← → 많이)</td><td>광주까지 와서 의미 있는 걸 알고 가나</td><td>역사 · 5·18 · 해설 언급 61건 / 265건 (brand/segments.md) · "해설이 있고 없고의 차이가 큼"(#134)</td></tr>
+</table>
+
+<h2>X축 단계 (판단)</h2>
+<table>
+  <tr><th>X</th><th>뜻</th></tr>
+  <tr><td class="n">0 ~ 2</td><td>이야기 장치 없음 — 장소 · 도구 · 글만 있음</td></tr>
+  <tr><td class="n">3 ~ 5</td><td>사람(해설사 · 도슨트)이 장소 이야기를 들려줌 — 캐릭터 없음</td></tr>
+  <tr><td class="n">5 ~ 7</td><td>미션 · 도장으로 이야기에 참여 — 캐릭터 없음</td></tr>
+  <tr><td class="n">8 ~ 10</td><td>캐릭터가 이야기로 안내</td></tr>
+</table>
+
+<h2>점마다 위치를 정한 이유</h2>
+<p class="sub"># = market/competitors.md 번호 · 모두 (판단)</p>
+<table>
+  <tr><th>#</th><th>이름</th><th>구분</th><th>X</th><th>캐릭터 스토리텔링</th><th>Y</th><th>광주 이야기</th></tr>
+  <tr class="us"><td>★</td><td><b>다시 켜지는 하루</b></td><td>우리</td><td class="n">9.6</td><td>전구 캐릭터 리온이 R → G → B 빛 조각 이야기로 안내 (brand/world-bible.md)</td><td class="n">7.5</td><td>R 보고 단계에 ACC · 옛 전남도청 · 빛고을 이야기. R · G 단계는 이야기가 적음</td></tr>
+  <tr><td>1</td><td>지자체 · 공공 스탬프 투어</td><td>직접</td><td class="n">5.5</td><td>코스를 돌며 도장 · 완주 선물. 캐릭터 없음</td><td class="n">5</td><td>동명동 예술골목 등 동네를 돎</td></tr>
+  <tr><td>2</td><td>ACC 투어 · 체험</td><td>직접</td><td class="n">4</td><td>해설사가 설명 · 전시 스탬프. 캐릭터 없음</td><td class="n">7</td><td>해설사가 ACC를 설명</td></tr>
+  <tr><td>3</td><td>해설사와 걷는 투어</td><td>직접</td><td class="n">4.5</td><td>해설사가 걸으며 이야기. 캐릭터 없음</td><td class="n">9</td><td>장소 · 5·18 이야기</td></tr>
+  <tr><td>4</td><td>충장축제 한복 미션투어</td><td>직접</td><td class="n">6.5</td><td>한복 입고 거점 미션. 캐릭터 없음</td><td class="n">5</td><td>원도심 골목 미션 정도</td></tr>
+  <tr><td>5</td><td>마이리얼트립 「충장로 오래된 미래」</td><td>직접</td><td class="n">4</td><td>도슨트가 이야기. 캐릭터 없음</td><td class="n">8.5</td><td>광주극장 · 충장로 이야기</td></tr>
+  <tr><td>7</td><td>국가유산 야행 스탬프 미션</td><td>직접</td><td class="n">6</td><td>미션 · 도장. "캐릭터 없음" (competitors.md)</td><td class="n">7.8</td><td>옛 전남도청 · 광주읍성유허를 돎</td></tr>
+  <tr><td>8</td><td>크리스마스 빛축제</td><td>직접</td><td class="n">1.5</td><td>조명 구경 산책</td><td class="n">3</td><td>조명 구경 위주</td></tr>
+  <tr><td>9</td><td>템플스테이</td><td>간접</td><td class="n">1.2</td><td>절 일정</td><td class="n">2</td><td>절 일정 위주</td></tr>
+  <tr><td>10</td><td>광주 웰니스 관광 콘텐츠</td><td>간접</td><td class="n">0.6</td><td>세신 · 두피관리 · 명상 프로그램</td><td class="n">2.1</td><td>쉼 위주</td></tr>
+  <tr><td>12</td><td>직접 계획 짜기 · 그냥 다니기</td><td>대체재</td><td class="n">0</td><td>내가 고름</td><td class="n">3</td><td>가는 곳에 따라 다름</td></tr>
+  <tr><td>13</td><td>블로그 · SNS 코스 글</td><td>대체재</td><td class="n">1.2</td><td>남의 후기 글</td><td class="n">2.6</td><td>글마다 다름</td></tr>
+  <tr><td>14</td><td>지도 앱</td><td>대체재</td><td class="n">0</td><td>길찾기 도구</td><td class="n">2.4</td><td>길만 찾음</td></tr>
+  <tr><td>15</td><td>두루누비</td><td>대체재</td><td class="n">5</td><td>GPS로 따라 걷고 QR · GPS 스탬프. 캐릭터 없음</td><td class="n">3</td><td>걷기 코스 위주</td></tr>
+  <tr><td>16</td><td>대한민국 구석구석</td><td>대체재</td><td class="n">1.5</td><td>코스 소개 기사</td><td class="n">4.5</td><td>코스 소개 글</td></tr>
+  <tr><td>17</td><td>동명동 카페 투어</td><td>대체재</td><td class="n">0.6</td><td>카페에서 쉼</td><td class="n">0.9</td><td>먹고 쉬기 위주</td></tr>
+  <tr><td>18</td><td>쇼핑 (충장로 · 백화점)</td><td>대체재</td><td class="n">0</td><td>구경하고 삼</td><td class="n">1.2</td><td>쇼핑 위주</td></tr>
+  <tr><td>19</td><td>하늘마당에서 그냥 쉬기</td><td>대체재</td><td class="n">0</td><td>잔디에서 쉼</td><td class="n">1.8</td><td>쉬기만 함</td></tr>
+  <tr><td>20</td><td>숙소에서 쉬기</td><td>대체재</td><td class="n">0</td><td>숙소에서 쉼</td><td class="n">0</td><td>쉬기만 함</td></tr>
+  <tr><td>21</td><td>ACC만 보고 돌아가기</td><td>대체재</td><td class="n">2</td><td>전시가 이야기를 담고 있음. 안내 장치 없음</td><td class="n">5</td><td>전시 내용</td></tr>
+  <tr><td>22</td><td>인증샷 SNS에 올리기</td><td>대체재</td><td class="n">0.6</td><td>사진만 찍음</td><td class="n">1.5</td><td>사진만 남음</td></tr>
+  <tr><td>23</td><td>다른 지역 · 도시 여행</td><td>대체재</td><td class="n">0</td><td>그 지역에서 내가 짬</td><td class="n">0.6</td><td>광주 이야기 아님</td></tr>
+</table>
+
+<h2>맵 밖 — 내용을 모름</h2>
+<table>
+  <tr><th>#</th><th>이름</th><th>구분</th><th>왜 맵 밖인가</th></tr>
+  <tr><td>6</td><td>ACC 근처 같은 날 다른 기획전</td><td>직접</td><td>조사 필요 — 캐릭터 · 이야기가 있는지 모름</td></tr>
+  <tr><td>11</td><td>자연과 맞닿은 웰니스 기획전</td><td>간접</td><td>실제 대상 조사 필요</td></tr>
+</table>
+
+<h2>보이는 것 (판단)</h2>
+<ul>
+  <li>캐릭터가 이야기로 안내하는 곳은 우리뿐 — 오른쪽 위가 비어 있었다 (competitors.md 3번 "아무도 못 찾은 것")</li>
+  <li>가장 가까운 곳은 미션 · 도장형(국가유산 야행 · 한복 미션투어 · 스탬프 투어) — 참여는 하지만 캐릭터가 없다</li>
+  <li>광주 이야기가 우리보다 많은 곳(해설사 투어 · 마이리얼트립 · 국가유산 야행)은 사람이 이야기를 들려주는 방식이다</li>
+  <li>대체재는 거의 왼쪽 아래 — 이야기 장치도 광주 이야기도 적다</li>
+  <li>두 축 모두 팀원 파일에 숫자가 없어 (판단)이다. 캐릭터를 원한다는 리뷰도 아직 없다</li>
+</ul>
+<p class="foot">5팀 · market/positioning.html · 김민솔 정리 · 2026-12-01</p>
+</main>
+<script>
+const NS='http://www.w3.org/2000/svg',s=document.getElementById('map');
+const X0=100,X1=690,Y0=480,Y1=30;
+const px=x=>X0+x*(X1-X0)/10, py=v=>Y0-(v+0.4)*(Y0-Y1)/10.8;
+const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);s.appendChild(e);return e;};
+const txt=(x,y,str,a,rot)=>{const e=el('text',Object.assign({x,y,'text-anchor':'middle','font-size':11.5,fill:'#1f1f1f'},a||{}));if(rot)e.setAttribute('transform',`rotate(-90 ${x} ${y})`);e.textContent=str;return e;};
+el('rect',{x:X0,y:Y1,width:X1-X0,height:Y0-Y1,rx:4,fill:'#f4f3ef',stroke:'#e4e3dd'});
+[[1,'장치 없음'],[4,'사람이 들려줌'],[6,'미션 · 도장'],[9,'캐릭터']].forEach(([x,l])=>txt(px(x),Y0+18,l,{'font-size':11,fill:'#898781'}));
+[2.5,5,7.5].forEach(x=>el('line',{x1:px(x),x2:px(x),y1:Y0,y2:Y0+6,stroke:'#c3c2b7'}));
+el('line',{x1:(X0+X1)/2,x2:(X0+X1)/2,y1:Y1,y2:Y0,stroke:'#c3c2b7','stroke-dasharray':'4 4'});
+el('line',{x1:X0,x2:X1,y1:py(5),y2:py(5),stroke:'#c3c2b7','stroke-dasharray':'4 4'});
+txt((X0+X1)/2,Y0+44,'캐릭터 스토리텔링 — 없음 ←  → 캐릭터가 이야기로 안내',{'font-size':13,'font-weight':700});
+txt(X0-22,(Y0+Y1)/2,'광주 이야기를 알게 되나 — 거의 없음 ←  → 많이',{'font-size':13,'font-weight':700},true);
+const P=[
+['d',1,5.5,5],['d',2,4,7],['d',3,4.5,9],['d',4,6.5,5],['d',5,4,8.5],['d',7,6,7.8],['d',8,1.5,3.2],
+['i',9,1.2,2],['i',10,0.6,2.1],
+['s',12,0,3],['s',13,1.2,2.6],['s',14,0,2.4],['s',15,5,3],['s',16,1.5,4.5],['s',17,0.6,0.9],['s',18,0,1.2],
+['s',19,0,1.8],['s',20,0,0],['s',21,2,5],['s',22,0.6,1.5],['s',23,0,0.6]];
+P.forEach(([g,n,x,v])=>{const cx=px(x)+(x===0?10:0),cy=py(v),f='#2a78d6';
+  if(g==='d')el('circle',{cx,cy,r:9,fill:f,stroke:'#fff','stroke-width':1.5});
+  else if(g==='i')el('rect',{x:cx-8.5,y:cy-8.5,width:17,height:17,rx:2,fill:f,stroke:'#fff','stroke-width':1.5});
+  else el('polygon',{points:`${cx},${cy-11} ${cx+10},${cy+7} ${cx-10},${cy+7}`,fill:f,stroke:'#fff','stroke-width':1.5});
+  txt(cx,cy+(g==='s'?5:4),n,{fill:'#fff','font-size':10,'font-weight':700});});
+[[3,'해설사와 걷는 투어','R'],[5,'마이리얼트립','L'],[2,'ACC 투어 · 체험','R'],[7,'국가유산 야행','T'],[1,'스탬프 투어','A'],[4,'한복 미션투어','B'],
+ [8,'빛축제','R'],[15,'두루누비','R'],[16,'대한민국 구석구석','R'],[21,'ACC만 보고 돌아가기','T']].forEach(([n,lab,pos])=>{
+  const p=P.find(q=>q[1]===n),cx=px(p[2]),cy=py(p[3]);
+  if(pos==='R')txt(cx+14,cy+4,lab,{'text-anchor':'start'});else if(pos==='L')txt(cx-14,cy+4,lab,{'text-anchor':'end'});
+  else if(pos==='T'||pos==='A')txt(cx,cy-15,lab);else txt(cx,cy+24,lab);});
+txt(px(0.2),Y1+20,'왼쪽 아래 번호는 아래 표 참고',{'text-anchor':'start',fill:'#898781','font-size':11});
+const ox=px(9.6),oy=py(7.5);
+el('circle',{cx:ox,cy:oy,r:11,fill:'none',stroke:'#eb6834','stroke-width':3,'stroke-dasharray':'4 3'});
+txt(ox-18,oy+4,'다시 켜지는 하루 (우리)',{'text-anchor':'end',fill:'#c94f1c','font-weight':700,'font-size':12});
+</script>
+</body>
+</html>

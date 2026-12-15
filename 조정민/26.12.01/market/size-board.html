@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1200px; background: #f5f7fa; font-family: "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif; color: #1c2533; padding: 48px 56px 40px; }
+  .eyebrow { font-size: 15px; color: #5b6676; letter-spacing: .02em; }
+  h1 { font-size: 34px; font-weight: 800; margin-top: 6px; color: #1f2f4d; }
+  .sub { font-size: 16px; color: #5b6676; margin-top: 8px; }
+  .card { background: #fff; border: 1px solid #dde3ea; border-radius: 14px; padding: 26px 30px; margin-top: 20px; }
+  .row { display: grid; grid-template-columns: 96px 1fr 220px; gap: 22px; align-items: center; }
+  .row + .row { margin-top: 26px; padding-top: 26px; border-top: 1px solid #eef1f5; }
+  .tag { font-size: 22px; font-weight: 800; color: #1f2f4d; }
+  .def { font-size: 18px; font-weight: 700; }
+  .note { display: inline-block; margin-top: 6px; font-size: 13.5px; color: #8a5a00; background: #fff6e0; border: 1px solid #f0dca8; border-radius: 6px; padding: 3px 8px; }
+  .track { margin-top: 12px; height: 22px; background: #eef1f5; border-radius: 4px; position: relative; }
+  .bar { height: 100%; border-radius: 4px; }
+  .num { text-align: right; }
+  .big { font-size: 30px; font-weight: 800; color: #1f2f4d; }
+  .month { font-size: 15px; color: #5b6676; margin-top: 4px; }
+  .src { margin-top: 20px; font-size: 13px; color: #5b6676; line-height: 1.75; }
+  .src b { color: #1c2533; }
+</style>
+</head>
+<body>
+  <div class="eyebrow">다시 켜지는 하루 · 시장 규모</div>
+  <h1>TAM · SAM · SOM (팀 정의, 2025년 기준)</h1>
+  <div class="sub">단위: 사람 수 / 1년 · 한 달 = 1년 ÷ 12 · 막대 길이는 TAM을 100으로 둔 비율</div>
+
+  <div class="card">
+    <div class="row">
+      <div class="tag">TAM</div>
+      <div>
+        <div class="def">국내여행객</div>
+        <div class="track"><div class="bar" style="width:100%;background:#1f3a68"></div></div>
+      </div>
+      <div class="num"><div class="big">약 4,629만 명</div><div class="month">한 달 약 386만 명</div></div>
+    </div>
+    <div class="row">
+      <div class="tag">SAM</div>
+      <div>
+        <div class="def">광주에 오는 2인 이상 외지 방문객 (전남 방문자 제외)</div>
+        <div class="note">출퇴근 하는 사람과 여행객을 구분 지을 수 있는 데이터가 없어 추정치</div>
+        <div class="track"><div class="bar" style="width:23.3%;background:#2b6f8a"></div></div>
+      </div>
+      <div class="num"><div class="big">약 1,080만 명</div><div class="month">한 달 약 90만 명</div></div>
+    </div>
+    <div class="row">
+      <div class="tag">SOM</div>
+      <div>
+        <div class="def">ACC 여행객</div>
+        <div class="track"><div class="bar" style="width:7.8%;background:#3a9a9a"></div></div>
+      </div>
+      <div class="num"><div class="big">359만 명</div><div class="month">한 달 약 30만 명</div></div>
+    </div>
+  </div>
+
+  <div class="src">
+    <b>SAM 계산</b> 광주 외지인 순 방문자 52,331,470명 × (100% − 전남 유입 78.7%) × 2인 이상 96.9% = 10,801,058명<br>
+    <b>출처</b> TAM: 팀 정의 수치 · SAM: 한국관광공사 한국관광 데이터랩 2025 [공식], 문화체육관광부 국민여행조사 2025 동반자 수 분포 [공식] · SOM: 국립아시아문화전당 발표, 파이낸셜뉴스 2026-01-27 [비공식] (광주 시민·혼자 온 사람 포함)
+  </div>
+</body>
+</html>

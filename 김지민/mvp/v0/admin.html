@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>퍼널 분석 · 다시 켜지는 하루</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #18212b;
+      --muted: #4b5868;
+      --paper: #f7f7f2;
+      --rule: #dbddd7;
+      --navy: #181e30;
+      --blue: #1d4c9e;
+      --red: #9f303b;
+      --green: #236144;
+      --gold: #8a6a12;
+      font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      word-break: keep-all;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    :focus-visible { outline: 3px solid #4f70e5; outline-offset: 3px; }
+    .wrap { width: min(100% - 32px, 980px); margin-inline: auto; }
+    header { background: var(--navy); color: #fff; padding-block: 28px; }
+    header p { margin: 0 0 6px; color: #e3cd9b; font-size: .85rem; font-weight: 700; }
+    h1 { margin: 0; font-size: clamp(1.6rem, 5vw, 2.2rem); letter-spacing: -.05em; }
+    main { padding-block: 24px 56px; }
+    h2 { margin: 36px 0 6px; font-size: 1.25rem; letter-spacing: -.04em; }
+    h2 + .sub { margin: 0 0 12px; color: var(--muted); font-size: .86rem; line-height: 1.6; }
+    .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; position: sticky; top: 0; z-index: 2; background: var(--paper); padding-block: 10px; border-bottom: 1px solid var(--rule); }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; }
+    .status { color: var(--muted); font-size: .86rem; line-height: 1.5; }
+    button, select { font: inherit; font-weight: 700; font-size: .88rem; min-height: 40px; padding: 6px 12px; border: 1px solid #909baa; border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer; }
+    button:hover { border-color: var(--blue); color: var(--blue); }
+    button:disabled { opacity: .5; cursor: default; }
+    .card { background: #fff; border: 1px solid var(--rule); border-radius: 16px; overflow-x: auto; }
+
+    /* 퍼널 */
+    .funnel { display: grid; gap: 10px; padding: 18px; }
+    .fstep { display: grid; grid-template-columns: 120px 1fr 150px; align-items: center; gap: 12px; }
+    .fname { font-weight: 800; font-size: .92rem; }
+    .fname small { display: block; color: var(--muted); font-weight: 500; font-size: .74rem; }
+    .track { height: 30px; background: #f0f1ee; border-radius: 6px; overflow: hidden; }
+    .fill { height: 100%; border-radius: 6px; min-width: 2px; transition: width .4s; }
+    .fval { text-align: right; font-variant-numeric: tabular-nums; }
+    .fval b { font-size: 1.15rem; }
+    .fval span { display: block; color: var(--muted); font-size: .76rem; }
+    .s0 .fill { background: #8ea6d6; } .s1 .fill { background: var(--blue); } .s2 .fill { background: #c06a73; } .s3 .fill { background: var(--green); }
+
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td { padding: 11px 12px; text-align: right; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+    th:first-child, td:first-child { text-align: left; }
+    thead th { font-size: .78rem; color: var(--muted); background: #f2f4f7; font-weight: 800; }
+    thead th span { display: block; font-weight: 500; font-size: .7rem; margin-top: 2px; }
+    td { font-size: .95rem; font-weight: 700; }
+    td:first-child { font-weight: 600; }
+    td small { display: block; color: var(--muted); font-weight: 500; font-size: .72rem; }
+    td.rate { color: var(--gold); }
+    td.na { color: #a3a9b3; font-weight: 500; }
+    .sep { border-left: 1px solid var(--rule); }
+    tr.today td { background: #fffbea; }
+    .tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 99px; background: #f6da87; color: #3a2e00; font-size: .7rem; font-weight: 800; vertical-align: 1px; }
+    tfoot td { background: #f2f4f7; border-bottom: 0; font-weight: 850; }
+    .err { color: var(--red); }
+
+    /* 공유 링크 */
+    .links td:nth-child(2) { white-space: normal; text-align: left; font-family: ui-monospace, Consolas, monospace; font-size: .76rem; font-weight: 500; word-break: break-all; min-width: 260px; }
+    .links td:last-child { text-align: right; }
+    .links button { min-height: 34px; padding: 4px 10px; font-size: .8rem; }
+
+    .note { margin-top: 18px; color: var(--muted); font-size: .83rem; line-height: 1.7; }
+    .note p { margin: 0 0 6px; }
+    .exclude { display: flex; align-items: center; gap: 8px; margin-top: 22px; font-size: .88rem; }
+    .exclude input { width: 18px; height: 18px; flex: none; }
+    @media (max-width: 600px) {
+      .fstep { grid-template-columns: 84px 1fr 96px; gap: 8px; }
+      .funnel { padding: 12px; }
+      th, td { padding: 9px 8px; }
+      td { font-size: .88rem; }
+      thead th span { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p>관리자 · 다시 켜지는 하루 v0</p>
+      <h1>퍼널 · UTM 분석</h1>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="bar">
+      <div class="status" id="status" aria-live="polite">불러오는 중…</div>
+      <div class="controls">
+        <select id="range" aria-label="기간">
+          <option value="all">퍼널 집계 시작부터</option>
+          <option value="7">최근 7일</option>
+          <option value="1">오늘</option>
+        </select>
+        <button type="button" id="refresh">지금 새로고침</button>
+      </div>
+    </div>
+
+    <h2>전체 퍼널</h2>
+    <p class="sub" id="funnelSub">노출 → 방문 → 코스 살펴봄 → 지도 클릭. 괄호 % = 바로 앞 단계 대비.</p>
+    <div class="card"><div class="funnel" id="funnel"></div></div>
+
+    <h2>UTM 링크별 퍼널</h2>
+    <p class="sub">어느 홍보 링크로 온 사람이 끝까지(지도 클릭) 가는지 비교. 선택한 기간 합계.</p>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">링크</th>
+            <th scope="col">노출<span>직접 입력</span></th>
+            <th scope="col" class="sep">방문<span>브라우저/일</span></th>
+            <th scope="col">살펴봄<span>코스·지도</span></th>
+            <th scope="col">지도 클릭<span>브라우저/일</span></th>
+            <th scope="col" class="sep">노출→방문</th>
+            <th scope="col">방문→지도</th>
+          </tr>
+        </thead>
+        <tbody id="srcRows"></tbody>
+        <tfoot id="srcFoot"></tfoot>
+      </table>
+    </div>
+
+    <h2>날짜별</h2>
+    <p class="sub">왼쪽 2칸은 12-07부터 쭉 세던 전체 숫자, 오른쪽 3칸은 퍼널(UTM 링크 합계).</p>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">날짜</th>
+            <th scope="col">노출</th>
+            <th scope="col" class="sep">방문<span>전체</span></th>
+            <th scope="col">지도 클릭<span>전체 · 횟수</span></th>
+            <th scope="col" class="sep">방문<span>퍼널</span></th>
+            <th scope="col">살펴봄<span>퍼널</span></th>
+            <th scope="col">지도 클릭<span>퍼널 · 사람</span></th>
+          </tr>
+        </thead>
+        <tbody id="dayRows"></tbody>
+        <tfoot id="dayFoot"></tfoot>
+      </table>
+    </div>
+
+    <h2>채널별 UTM 공유 링크</h2>
+    <p class="sub">홍보할 때 이 주소를 그대로 붙여 넣어야 위 표에 채널별로 잡혀. utm_campaign은 모두 relight_v0.</p>
+    <div class="card">
+      <table class="links">
+        <thead><tr><th scope="col">채널 · 위치</th><th scope="col">공유 링크</th><th scope="col">복사</th></tr></thead>
+        <tbody id="linkRows"></tbody>
+      </table>
+    </div>
+
+    <label class="exclude">
+      <input type="checkbox" id="exclude">
+      이 브라우저에서 연 사이트는 집계에서 빼기 (팀원 확인용)
+    </label>
+    <div class="note">
+      <p>· 노출 = 홍보글이 보인 수. 인스타·블로그·에브리타임 통계를 보고 아래 코드의 EXPOSURE에 직접 적어.</p>
+      <p>· 방문·살펴봄·지도 클릭은 같은 브라우저 하루 1번씩만 셈. 살펴봄 = 코스를 펼치거나 닫았거나, 지도 링크를 누름.</p>
+      <p>· 링크는 그날 처음 들어온 주소로 정해져. UTM 없이 오면 '직접 유입', 목록에 없는 UTM이면 '기타 UTM'.</p>
+      <p>· 날짜는 한국 시간 기준. 열어두면 1시간마다 자동으로 다시 불러와.</p>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var START = '2026-12-07';                 // 전체 방문·클릭 집계 시작일
+      var FUNNEL_START = '2026-12-09';          // 퍼널·UTM 집계 시작일 (이 버전 배포일)
+      var SITE = 'https://relight-v0.vercel.app/';
+      var CAMPAIGN = 'relight_v0';
+
+      /* ── UTM 링크 (index.html의 bucket()과 id가 같아야 함) ── */
+      var LINKS = [
+        { id: 'igprofile', ch: '인스타그램', where: '프로필 링크', src: 'instagram',  med: 'social',    con: 'profile' },
+        { id: 'igstory',   ch: '인스타그램', where: '스토리 링크 스티커', src: 'instagram', med: 'social', con: 'story' },
+        { id: 'igdm',      ch: '인스타그램', where: 'DM으로 보내기', src: 'instagram', med: 'social',    con: 'dm' },
+        { id: 'blog',      ch: '네이버 블로그', where: '홍보글 본문', src: 'naver_blog', med: 'blog',   con: 'post' },
+        { id: 'everytime', ch: '에브리타임', where: '게시글 본문',  src: 'everytime',  med: 'community', con: 'post' },
+        { id: 'community', ch: '기타 커뮤니티', where: '게시글 본문 (content를 사이트 이름으로 바꿔 써)', src: 'community', med: 'community', con: 'post' },
+        { id: 'direct',    ch: '직접 유입', where: 'UTM 없이 들어옴' },
+        { id: 'etc',       ch: '기타 UTM',  where: '목록에 없는 UTM' }
+      ];
+
+      /* ── 홍보글 노출 수 (직접 적는 곳) ──────────────────────
+         날짜별로 링크 id에 숫자를 적음. 안 적은 날짜·링크는 0. */
+      var EXPOSURE = {
+        // '2026-12-09': { igprofile: 0, igstory: 0, blog: 0, everytime: 0 },
+      };
+      /* ─────────────────────────────────────────────────── */
+
+      var API = 'https://abacus.jasoncameron.dev/get/relight-v0-axc5-v2/'; // index.html과 같은 이름이어야 함
+      var STEPS = ['visit', 'look', 'map'];
+      var HOUR = 60 * 60 * 1000;
+      var GAP = 380;                            // 무료 API 제한(10초 30회) 안 넘게 요청 간격
+
+      var store = null;
+      try { store = window.localStorage; } catch (e) {}
+      function sget(k) { try { return store && store.getItem(k); } catch (e) { return null; } }
+      function sset(k, v) { try { store && store.setItem(k, v); } catch (e) {} }
+      function sdel(k) { try { store && store.removeItem(k); } catch (e) {} }
+
+      var fmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' });
+      function today() { return fmt.format(new Date()); }
+      function days(from, to) {
+        var out = [], d = new Date(from + 'T00:00:00Z'), end = new Date(to + 'T00:00:00Z');
+        while (d <= end) { out.push(d.toISOString().slice(0, 10)); d.setUTCDate(d.getUTCDate() + 1); }
+        return out.reverse();                   // 최신 날짜가 위로
+      }
+      var WD = ['일', '월', '화', '수', '목', '금', '토'];
+      function label(day) { return day.slice(5).replace('-', '.') + ' (' + WD[new Date(day + 'T00:00:00Z').getUTCDay()] + ')'; }
+      function num(n) { return n.toLocaleString('ko-KR'); }
+      function pct(a, b) { return b ? (a / b * 100).toFixed(1) + '%' : '–'; }
+      function expo(day, id) { var e = EXPOSURE[day]; return (e && +e[id]) || 0; }
+      function linkUrl(l) {
+        return SITE + '?utm_source=' + l.src + '&utm_medium=' + l.med + '&utm_campaign=' + CAMPAIGN + '&utm_content=' + l.con;
+      }
+      function el(tag, text, cls) {
+        var e = document.createElement(tag);
+        if (text !== undefined && text !== null) e.textContent = text;
+        if (cls) e.className = cls;
+        return e;
+      }
+
+      // 공유 링크 표
+      (function buildLinks() {
+        var tb = document.getElementById('linkRows');
+        LINKS.filter(function (l) { return l.src; }).forEach(function (l) {
+          var tr = el('tr');
+          var c = el('td', l.ch); c.appendChild(el('small', l.where)); tr.appendChild(c);
+          var url = linkUrl(l);
+          tr.appendChild(el('td', url));
+          var td = el('td'), b = el('button', '복사'); b.type = 'button';
+          b.addEventListener('click', function () {
+            var done = function () { b.textContent = '복사됨'; setTimeout(function () { b.textContent = '복사'; }, 1500); };
+            if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt('복사해서 써', url); });
+            else prompt('복사해서 써', url);
+          });
+          td.appendChild(b); tr.appendChild(td); tb.appendChild(tr);
+        });
+      })();
+
+      function getCount(key) {
+        return fetch(API + key).then(function (res) {
+          if (res.status === 404) return 0;     // 아직 아무도 안 온 날 = 0
+          if (!res.ok) throw new Error(res.status);
+          return res.json().then(function (j) { return j.value || 0; });
+        });
+      }
+      function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+      // 하루에 부를 키 목록: 전체 2개 + (퍼널 시작 이후) 링크 8개 × 단계 3개
+      function keysFor(day) {
+        var ks = [{ k: 'visit-' + day, p: ['all', 'visit'] }, { k: 'action-' + day, p: ['all', 'action'] }];
+        if (day >= FUNNEL_START) LINKS.forEach(function (l) {
+          STEPS.forEach(function (s) { ks.push({ k: 'f-' + s + '-' + l.id + '-' + day, p: [l.id, s] }); });
+        });
+        return ks;
+      }
+
+      var statusEl = document.getElementById('status');
+      var btn = document.getElementById('refresh');
+      var rangeEl = document.getElementById('range');
+      var busy = false, DATA = {}, LIST = [], NOW = '';
+
+      function v(day, a, b) { var d = DATA[day]; return d && d[a] && d[a][b]; }
+      function inRange(day) {
+        if (day < FUNNEL_START) return false;
+        var r = rangeEl.value;
+        if (r === 'all') return true;
+        var from = new Date(NOW + 'T00:00:00Z'); from.setUTCDate(from.getUTCDate() - (+r - 1));
+        return day >= from.toISOString().slice(0, 10);
+      }
+
+      function render() {
+        // 링크별 합계 (기간 안)
+        var sum = {}, tot = { expo: 0, visit: 0, look: 0, map: 0 }, pending = false;
+        LINKS.forEach(function (l) { sum[l.id] = { expo: 0, visit: 0, look: 0, map: 0 }; });
+        LIST.filter(inRange).forEach(function (day) {
+          LINKS.forEach(function (l) {
+            var e = expo(day, l.id); sum[l.id].expo += e; tot.expo += e;
+            STEPS.forEach(function (s) {
+              var x = v(day, l.id, s);
+              if (x === undefined) pending = true;
+              else if (x !== null) { sum[l.id][s] += x; tot[s] += x; }
+            });
+          });
+        });
+
+        // 전체 퍼널
+        var fs = [
+          { n: '노출', d: '직접 입력', x: tot.expo },
+          { n: '방문', d: '사이트 열기', x: tot.visit },
+          { n: '살펴봄', d: '코스·지도', x: tot.look },
+          { n: '지도 클릭', d: '네이버·카카오', x: tot.map }
+        ];
+        var max = Math.max.apply(null, fs.map(function (f) { return f.x; })) || 1;
+        var fe = document.getElementById('funnel'); fe.innerHTML = '';
+        fs.forEach(function (f, i) {
+          var row = el('div', null, 'fstep s' + i);
+          var n = el('div', f.n, 'fname'); n.appendChild(el('small', f.d)); row.appendChild(n);
+          var t = el('div', null, 'track'), fill = el('div', null, 'fill');
+          fill.style.width = (f.x / max * 100) + '%'; t.appendChild(fill); row.appendChild(t);
+          var val = el('div', null, 'fval'); val.appendChild(el('b', num(f.x)));
+          if (i > 0) val.appendChild(el('span', '앞 단계 대비 ' + pct(f.x, fs[i - 1].x)));
+          if (i > 1) val.appendChild(el('span', '방문 대비 ' + pct(f.x, tot.visit)));
+          row.appendChild(val); fe.appendChild(row);
+        });
+
+        // 링크별 표
+        var sr = document.getElementById('srcRows'); sr.innerHTML = '';
+        LINKS.slice().sort(function (a, b) { return sum[b.id].visit - sum[a.id].visit; }).forEach(function (l) {
+          var s = sum[l.id], tr = el('tr');
+          var c = el('td', l.ch); c.appendChild(el('small', l.where)); tr.appendChild(c);
+          tr.appendChild(el('td', l.src ? num(s.expo) : '–', l.src ? '' : 'na'));
+          tr.appendChild(el('td', num(s.visit), 'sep'));
+          tr.appendChild(el('td', num(s.look)));
+          tr.appendChild(el('td', num(s.map)));
+          tr.appendChild(el('td', l.src ? pct(s.visit, s.expo) : '–', 'sep ' + (l.src ? 'rate' : 'na')));
+          tr.appendChild(el('td', pct(s.map, s.visit), 'rate'));
+          sr.appendChild(tr);
+        });
+        var sf = document.getElementById('srcFoot'); sf.innerHTML = '';
+        var f = el('tr');
+        [['합계'], [num(tot.expo)], [num(tot.visit), 'sep'], [num(tot.look)], [num(tot.map)], [pct(tot.visit, tot.expo), 'sep'], [pct(tot.map, tot.visit)]]
+          .forEach(function (c) { f.appendChild(el('td', c[0], c[1])); });
+        sf.appendChild(f);
+
+        // 날짜별 표
+        var dr = document.getElementById('dayRows'); dr.innerHTML = '';
+        var ds = { expo: 0, visit: 0, action: 0, fv: 0, fl: 0, fm: 0 };
+        LIST.forEach(function (day) {
+          var tr = el('tr'); if (day === NOW) tr.className = 'today';
+          var first = el('td', label(day)); if (day === NOW) first.appendChild(el('span', '오늘 · 집계 중', 'tag'));
+          tr.appendChild(first);
+          var e = 0; LINKS.forEach(function (l) { e += expo(day, l.id); }); ds.expo += e;
+          tr.appendChild(el('td', num(e)));
+          [['visit', 'visit'], ['action', 'action']].forEach(function (m, i) {
+            var x = v(day, 'all', m[0]);
+            if (x === undefined) tr.appendChild(el('td', '…', i ? '' : 'sep'));
+            else if (x === null) tr.appendChild(el('td', '–', 'err' + (i ? '' : ' sep')));
+            else { ds[m[1]] += x; tr.appendChild(el('td', num(x), i ? '' : 'sep')); }
+          });
+          if (day < FUNNEL_START) {
+            ['sep na', 'na', 'na'].forEach(function (c, i) { tr.appendChild(el('td', i ? '' : '집계 전', c)); });
+          } else {
+            [['visit', 'fv'], ['look', 'fl'], ['map', 'fm']].forEach(function (m, i) {
+              var x = 0, wait = false, bad = false;
+              LINKS.forEach(function (l) { var y = v(day, l.id, m[0]); if (y === undefined) wait = true; else if (y === null) bad = true; else x += y; });
+              ds[m[1]] += x;
+              tr.appendChild(el('td', wait ? '…' : num(x) + (bad ? '*' : ''), (i ? '' : 'sep') + (bad ? ' err' : '')));
+            });
+          }
+          dr.appendChild(tr);
+        });
+        var df = document.getElementById('dayFoot'); df.innerHTML = '';
+        var g = el('tr');
+        [['합계'], [num(ds.expo)], [num(ds.visit), 'sep'], [num(ds.action)], [num(ds.fv), 'sep'], [num(ds.fl)], [num(ds.fm)]]
+          .forEach(function (c) { g.appendChild(el('td', c[0], c[1])); });
+        df.appendChild(g);
+
+        var r = rangeEl.options[rangeEl.selectedIndex].text;
+        document.getElementById('funnelSub').textContent = '기간: ' + r + (pending ? ' (불러오는 중)' : '') +
+          ' · 노출 → 방문 → 코스 살펴봄 → 지도 클릭. % = 앞 단계 대비.';
+      }
+
+      async function load() {
+        if (busy) return;
+        busy = true; btn.disabled = true;
+        NOW = today();
+        LIST = days(START, NOW < START ? START : NOW);
+        DATA = {};
+        LIST.forEach(function (d) {             // 지난 날짜는 저장해 둔 값 사용
+          if (d === NOW) return;
+          var c = sget('rl_admin3_' + d);
+          if (c) { try { DATA[d] = JSON.parse(c); } catch (e) {} }
+        });
+        render();
+        var failed = 0;
+        for (var i = 0; i < LIST.length; i++) {
+          var d = LIST[i];
+          if (DATA[d]) continue;
+          DATA[d] = {};
+          var ok = true, ks = keysFor(d);
+          for (var j = 0; j < ks.length; j++) {
+            statusEl.textContent = '불러오는 중… ' + label(d) + ' ' + (j + 1) + '/' + ks.length;
+            var p = ks[j].p;
+            DATA[d][p[0]] = DATA[d][p[0]] || {};
+            try { DATA[d][p[0]][p[1]] = await getCount(ks[j].k); }
+            catch (e) { DATA[d][p[0]][p[1]] = null; ok = false; failed++; }
+            if (j % 6 === 5 || j === ks.length - 1) render();
+            await wait(GAP);
+          }
+          if (ok && d !== NOW) sset('rl_admin3_' + d, JSON.stringify(DATA[d]));
+        }
+        render();
+        var opt = { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit' };
+        statusEl.textContent = (failed ? '일부 못 불러옴(–, *) · ' : '') + '마지막 갱신 ' + new Date().toLocaleTimeString('ko-KR', opt) +
+          ' · 다음 자동 갱신 ' + new Date(Date.now() + HOUR).toLocaleTimeString('ko-KR', opt);
+        busy = false; btn.disabled = false;
+      }
+
+      btn.addEventListener('click', load);
+      rangeEl.addEventListener('change', render);
+      var ex = document.getElementById('exclude');
+      ex.checked = sget('rl_exclude') === '1';
+      ex.addEventListener('change', function () { ex.checked ? sset('rl_exclude', '1') : sdel('rl_exclude'); });
+
+      load();
+      setInterval(load, HOUR);                  // 1시간마다 자동 갱신
+    })();
+  </script>
+</body>
+</html>

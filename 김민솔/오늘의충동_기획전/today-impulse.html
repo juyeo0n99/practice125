@@ -1,0 +1,256 @@
+<title>오늘의 충동</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap">
+<style>
+/* Layout: 사전 표제어처럼 시작하는 히어로 → 하루 시간표(낮·오후·해질녘·저녁) → 가상 상품 큐레이션 → 쇼츠·성과 사이드 */
+:root{
+  --bg:#f3f5f0; --paper:#ffffff; --ink:#1f2a24; --muted:#5d6a62; --line:#d9e0d8;
+  --green:#2e6b4f; --green-soft:#e1ece4; --pulse:#d4582f; --pulse-soft:#fbe7de;
+  --dusk:#c98a1e; --dusk-soft:#f8eed6; --blue:#3a5aa6; --blue-soft:#e4e9f6;
+  --display:"Gowun Batang", "Noto Serif KR", serif;
+  --body:"Gowun Dodum", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141a17; --paper:#1c2420; --ink:#e7ede8; --muted:#9fada4; --line:#2f3a34;
+  --green:#7cc39e; --green-soft:#21352b; --pulse:#f08a63; --pulse-soft:#3a241b;
+  --dusk:#e5b456; --dusk-soft:#352b17; --blue:#93a9e6; --blue-soft:#20283d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141a17; --paper:#1c2420; --ink:#e7ede8; --muted:#9fada4; --line:#2f3a34;
+  --green:#7cc39e; --green-soft:#21352b; --pulse:#f08a63; --pulse-soft:#3a241b;
+  --dusk:#e5b456; --dusk-soft:#352b17; --blue:#93a9e6; --blue-soft:#20283d; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto;padding-block:28px 64px;display:grid;gap:56px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.25}
+p{margin:0}
+.eyebrow{font-size:13px;letter-spacing:.08em;color:var(--muted)}
+
+/* 상단 바 */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}
+.brand{font-family:var(--display);font-weight:700;font-size:15px}
+.brand b{color:var(--pulse)}
+.bar nav{display:flex;gap:16px;font-size:14px;color:var(--muted);flex-wrap:wrap}
+.bar a{color:inherit;text-decoration:none}
+.bar a:hover,.bar a:focus-visible{color:var(--ink)}
+
+/* 히어로 */
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:center}
+.hero h1{font-size:clamp(40px,7vw,76px);font-weight:700;letter-spacing:-.02em}
+.hero h1 .br{color:var(--pulse)}
+.hero .sub{font-size:clamp(18px,2.4vw,24px);font-family:var(--display);margin-top:10px}
+.hero .lede{color:var(--muted);margin-top:18px;max-width:34em}
+.pulse{display:inline-block;width:.32em;height:.32em;border-radius:50%;background:var(--pulse);vertical-align:.5em;margin-left:.08em;animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.55}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+
+/* 사전 표제어 카드 */
+.entry{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 22px 18px;display:grid;gap:14px}
+.entry .head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.entry .word{font-family:var(--display);font-size:30px;font-weight:700}
+.entry .hanja{color:var(--muted);font-size:15px}
+.entry .pos{font-size:12px;border:1px solid var(--line);border-radius:4px;padding:0 6px;color:var(--muted)}
+.entry ol{margin:0;padding-left:1.3em;display:grid;gap:10px}
+.entry li::marker{font-family:var(--display);color:var(--pulse);font-weight:700}
+.entry .geo{font-family:var(--display);font-size:18px}
+.entry .geo em{font-style:normal;color:var(--pulse);font-weight:700}
+.entry .sum{border-top:1px dashed var(--line);padding-top:12px;font-family:var(--display)}
+.entry .sum b{color:var(--green)}
+
+/* 섹션 공통 */
+.sec-head{display:grid;gap:6px;margin-bottom:22px}
+.sec-head h2{font-size:clamp(26px,3.6vw,36px)}
+.sec-head p{color:var(--muted)}
+
+/* 하루 코스 */
+.day{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;list-style:none;margin:0;padding:0}
+.slot{border-radius:14px;padding:18px;display:grid;gap:8px;align-content:start;min-width:0}
+.slot .time{font-size:13px;letter-spacing:.06em;font-weight:700}
+.slot h3{font-size:22px}
+.slot p{font-size:15px}
+.slot .tag{justify-self:start;font-size:12px;background:var(--paper);border-radius:999px;padding:2px 10px;margin-top:4px}
+.s1{background:var(--blue-soft)} .s1 .time,.s1 h3{color:var(--blue)}
+.s2{background:var(--green-soft)} .s2 .time,.s2 h3{color:var(--green)}
+.s3{background:var(--dusk-soft)} .s3 .time,.s3 h3{color:var(--dusk)}
+.s4{background:var(--pulse-soft)} .s4 .time,.s4 h3{color:var(--pulse)}
+.dist{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:14px}
+.dist span{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 12px;font-variant-numeric:tabular-nums}
+.dist b{font-family:var(--display)}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px}
+
+/* 본문 2단: 상품 + 사이드 */
+.main{display:grid;grid-template-columns:1fr 280px;gap:24px;align-items:start}
+.goods{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.good{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;min-width:0}
+.ph{aspect-ratio:16/9;max-width:100%;display:grid;place-items:center;font-size:13px;color:var(--muted);
+  background:repeating-linear-gradient(135deg,var(--green-soft) 0 12px,transparent 12px 24px)}
+.good .body{padding:16px;display:grid;gap:6px;align-content:start}
+.good .where{font-size:12.5px;color:var(--muted)}
+.good h3{font-size:19px}
+.good blockquote{margin:4px 0 0;color:var(--pulse);font-family:var(--display);font-size:15px}
+.good cite{font-style:normal;font-size:12px;color:var(--muted)}
+
+.side{display:grid;gap:14px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.box .lbl{font-size:13px;font-weight:700;padding:10px 14px;border-bottom:1px solid var(--line);color:var(--blue)}
+.short{aspect-ratio:9/14;max-width:100%;display:grid;place-items:center;text-align:center;padding:20px;font-size:14px;color:var(--muted);
+  background:repeating-linear-gradient(135deg,var(--blue-soft) 0 12px,transparent 12px 24px)}
+.chars{padding:14px;display:flex;flex-wrap:wrap;gap:6px}
+.chars span{font-size:13px;border:1px dashed var(--line);border-radius:999px;padding:2px 10px}
+.stats{padding:14px;display:grid;gap:6px;font-size:14px;font-variant-numeric:tabular-nums}
+.stats div{display:flex;justify-content:space-between;gap:8px}
+.stats .v{color:var(--muted)}
+
+/* 리뷰 문장 */
+.voices{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.voice{border-left:3px solid var(--green);padding:6px 0 6px 16px;display:grid;gap:8px}
+.voice p{font-family:var(--display);font-size:17px}
+.voice cite{font-style:normal;font-size:12.5px;color:var(--muted)}
+
+.disclaimer{border-left:4px solid var(--pulse);padding:10px 16px;background:var(--paper);border-radius:0 10px 10px 0;font-size:15px}
+.disclaimer b{color:var(--pulse)}
+footer{font-size:12.5px;color:var(--muted);display:grid;gap:4px;border-top:1px solid var(--line);padding-top:16px}
+
+@media (max-width:860px){
+  .hero,.main{grid-template-columns:1fr}
+  .day{grid-template-columns:repeat(2,1fr)}
+  .voices{grid-template-columns:1fr}
+  .side{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){
+  .day,.goods,.side{grid-template-columns:1fr}
+}
+</style>
+
+<div class="wrap">
+  <header class="bar">
+    <div class="brand">K-WELLNESS 기획전 · <b>오늘의 충동</b></div>
+    <nav aria-label="섹션 이동">
+      <a href="#course">하루 코스</a><a href="#goods">상품</a><a href="#voices">리뷰</a>
+    </nav>
+  </header>
+
+  <section class="hero" aria-labelledby="t">
+    <div>
+      <p class="eyebrow">충장로·동명동에서 찾은 쉼</p>
+      <h1 id="t">오늘의 <span class="br">충동</span><span class="pulse" aria-hidden="true"></span></h1>
+      <p class="sub">쉬고 싶은 충동, 참지 말고 따라가 보세요</p>
+      <p class="lede">국립아시아문화전당(ACC)을 가운데 두고 충장로와 동명동을 한 줄로 이었어요. 전시를 보고, 지붕 위 잔디에 눕고, 옛 철길을 걷고, 저녁 한 끼로 마무리하는 반나절 코스예요.</p>
+    </div>
+
+    <aside class="entry" aria-label="충동의 두 가지 뜻">
+      <div class="head">
+        <span class="word">충동</span><span class="hanja">衝動</span><span class="pos">명사</span>
+      </div>
+      <ol>
+        <li>어떤 행동을 하고 싶은 욕망의 분출에 대한 심리적 자각.</li>
+        <li class="geo"><em>충</em>장로 + <em>동</em>명동</li>
+      </ol>
+      <p class="sum">두 뜻을 겹치면, <b>충장로와 동명동에서 쉬고 싶은 마음을 알아차리는 하루.</b></p>
+    </aside>
+  </section>
+
+  <section id="course" aria-labelledby="c">
+    <div class="sec-head">
+      <p class="eyebrow">ACC 반경 반나절 웰니스</p>
+      <h2 id="c">충동을 따라가는 하루</h2>
+    </div>
+    <ol class="day">
+      <li class="slot s1"><span class="time">낮</span><h3>ACC 전시</h3><p>무료 전시와 마음힐링교육</p><span class="tag">문화 · 마음</span></li>
+      <li class="slot s2"><span class="time">오후</span><h3>하늘마당</h3><p>지붕 위 잔디언덕에서 돗자리 깔고 눕기</p><span class="tag">쉬기 · 자연</span></li>
+      <li class="slot s3"><span class="time">해질녘</span><h3>동명동 · 푸른길</h3><p>골목 산책, 옛 철길 숲길 맨발걷기</p><span class="tag">걷기 · 함께</span></li>
+      <li class="slot s4"><span class="time">저녁</span><h3>충장로 · 구시청</h3><p>차 없는 거리 밤 산책, 저녁 한 끼</p><span class="tag">걷기 · 먹기</span></li>
+    </ol>
+    <div class="dist">
+      <span>ACC → 충장로 <b>3분</b> (186m)</span>
+      <span>ACC → 동명동 <b>6분</b> (379m)</span>
+    </div>
+    <p class="note">거리: ACC 기준 직선거리, 시속 4km 걷기 기준(팀 자료). 구시청·푸른길까지 거리는 아직 확인 전이에요.</p>
+  </section>
+
+  <section id="goods" class="main" aria-labelledby="g">
+    <div>
+      <div class="sec-head">
+        <p class="eyebrow">웰니스 상품 큐레이션</p>
+        <h2 id="g">쉬고 싶을 때 챙길 것</h2>
+      </div>
+      <div class="goods">
+        <article class="good">
+          <div class="ph">상품 이미지</div>
+          <div class="body">
+            <span class="where">하늘마당 · 오후</span>
+            <h3>하늘마당 피크닉 키트</h3>
+            <blockquote>“양말 벗고 누우세요”</blockquote>
+            <cite>하늘마당 리뷰·SNS (조정민 조사)</cite>
+          </div>
+        </article>
+        <article class="good">
+          <div class="ph">상품 이미지</div>
+          <div class="body">
+            <span class="where">ACC · 낮</span>
+            <h3>멍 카드</h3>
+            <blockquote>“그냥 산책하며 걷기에도 좋아요”</blockquote>
+            <cite>ACC 구글 지도 리뷰, 2026-11-12</cite>
+          </div>
+        </article>
+        <article class="good">
+          <div class="ph">상품 이미지</div>
+          <div class="body">
+            <span class="where">동명동 · 푸른길 · 해질녘</span>
+            <h3>걷기 스탬프</h3>
+            <blockquote>“주차장에서 전시장까지 가는 길이 행복했으며”</blockquote>
+            <cite>ACC 카카오맵 리뷰, 2026-10-01</cite>
+          </div>
+        </article>
+        <article class="good">
+          <div class="ph">상품 이미지</div>
+          <div class="body">
+            <span class="where">충장로 · 저녁</span>
+            <h3>춘설차 + 공룡알빵</h3>
+            <blockquote>손님이 줄어든 거리에서도 오래 남은 가게들</blockquote>
+            <cite>팀 스토리 소재 「줄어든 거리, 남은 가게」</cite>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <aside class="side" aria-label="캠페인 쇼츠와 성과">
+      <div class="box">
+        <div class="lbl">캠페인 쇼츠 15초</div>
+        <div class="short">세로 영상 자리<br>캐릭터가 쉬고 싶은 충동을 따라<br>ACC에서 충장로까지 걷는 장면</div>
+      </div>
+      <div class="box">
+        <div class="lbl">캐릭터 후보 · 회의에서 정함</div>
+        <div class="chars"><span>아문이</span><span>꼬마기차</span><span>성문 문지기</span><span>용마</span></div>
+      </div>
+      <div class="box">
+        <div class="lbl">성과 대시보드</div>
+        <div class="stats">
+          <div><span>방문</span><span class="v">오픈 후 집계</span></div>
+          <div><span>클릭률</span><span class="v">오픈 후 집계</span></div>
+          <div><span>인기 상품</span><span class="v">오픈 후 집계</span></div>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <section id="voices" aria-labelledby="v">
+    <div class="sec-head">
+      <p class="eyebrow">방문자가 남긴 문장</p>
+      <h2 id="v">안에서는 전시, 밖에서는 쉼</h2>
+      <p>ACC 리뷰 50건 중 전시 이야기는 18건, 쉬기·산책은 3건이었어요. 하늘마당 리뷰·SNS 35건에서는 피크닉·돗자리가 12건, 쉼·눕기·힐링이 7건이었어요.</p>
+    </div>
+    <div class="voices">
+      <div class="voice"><p>“외부 쉼터 나무 그늘에 누워서 쉬니까 버스킹 음악이 들려와서 참 좋았던 데이트 코스였어요.”</p><cite>ACC 카카오맵 리뷰, 2026-10-11</cite></div>
+      <div class="voice"><p>“전시 있을때마다 방문하고 그냥 산책하며 걷기에도 좋아요”</p><cite>ACC 구글 지도 리뷰, 2026-11-12</cite></div>
+      <div class="voice"><p>“양말 벗고 누우세요”</p><cite>하늘마당 리뷰·SNS (조정민 조사)</cite></div>
+    </div>
+  </section>
+
+  <p class="disclaimer">가상 시안이에요. 상품은 <b>실제로 팔지 않는 기획용</b>이고, 실존 지역 상품은 출처와 함께 소개해요.</p>
+
+  <footer>
+    <p>출처: 팀 통합 웰니스 스토리(2026-11-16, 조정민·김지민·김주연·김민솔), ACC 방문자 리뷰 50건(reviews/reviews.csv)</p>
+    <p>더 확인할 것: 하늘마당 개방 시기, 들락 웰니스 상품, 충장로 리뷰</p>
+  </footer>
+</div>

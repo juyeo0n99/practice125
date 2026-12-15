@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>광주 3개 거리 주제 요약</title>
+<style>
+  :root{--ink:#1f2328;--sub:#5b6370;--line:#e3e6ea;--bg:#f6f4ef;--card:#fff;--accent:#d9480f;--accent-soft:#fff1e8;--good:#2b8a3e;--bad:#c92a2a;--blue:#1c64b8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);width:1200px;padding:40px}
+  header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid var(--ink);padding-bottom:16px;margin-bottom:24px}
+  h1{font-size:34px;letter-spacing:-1px}
+  h1 span{color:var(--accent)}
+  .meta{font-size:13px;color:var(--sub);text-align:right;line-height:1.6}
+  h2{font-size:18px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  h2 .n{background:var(--ink);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:20px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{background:#f1f3f5;text-align:left;padding:8px 10px;font-weight:700;border-bottom:1px solid var(--line)}
+  td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+  tr:last-child td{border-bottom:none}
+  .hl td{background:var(--accent-soft)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .score{display:flex;gap:12px}
+  .sbox{flex:1;border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center}
+  .sbox.win{border:2px solid var(--accent);background:var(--accent-soft)}
+  .sbox .nm{font-size:13px;color:var(--sub)}
+  .sbox .pt{font-size:36px;font-weight:800;margin:4px 0}
+  .sbox .pt small{font-size:15px;color:var(--sub);font-weight:400}
+  .dots{font-size:12px;color:var(--sub);line-height:1.6}
+  .dots b{color:var(--good)} .dots i{color:var(--bad);font-style:normal}
+  .topics{font-size:13px;line-height:1.7}
+  .topics li{list-style:none;padding:6px 0;border-bottom:1px dashed var(--line)}
+  .topics li:last-child{border:none}
+  .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;background:#eef2f6;color:var(--sub);margin-right:6px}
+  .tag.a{background:var(--accent-soft);color:var(--accent)}
+  .stars{display:flex;gap:16px;margin:4px 0 14px}
+  .stat{flex:1;background:#f8f9fa;border-radius:10px;padding:12px}
+  .stat .v{font-size:26px;font-weight:800}
+  .stat .l{font-size:12px;color:var(--sub)}
+  .rv{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12.5px}
+  .rv div{border:1px solid var(--line);border-radius:8px;padding:10px;line-height:1.5}
+  .rv b{display:block;margin-bottom:2px}
+  .pos{color:var(--good)} .neg{color:var(--bad)}
+  .insight{background:var(--ink);color:#fff;border-radius:12px;padding:18px 22px;font-size:14px;line-height:1.7}
+  .insight b{color:#ffb38a}
+  .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  footer{font-size:11px;color:var(--sub);margin-top:16px;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div style="font-size:14px;color:var(--sub);margin-bottom:6px">광주 동구 지역 자원 조사</div>
+    <h1>예술의 거리 · 웨딩의 거리 · <span>아시아문화음식의 거리</span></h1>
+  </div>
+  <div class="meta">조사일 2026-11-16<br>출처: 네이버맵 · 카카오맵 · 구글맵 · 공식자료 9곳</div>
+</header>
+
+<section class="card">
+  <h2><span class="n">1</span>살펴본 지역 자원</h2>
+  <table>
+    <tr><th style="width:17%">거리</th><th>산업 (무엇을 만드나)</th><th>시장 (어디서 파나)</th><th style="width:17%">먹거리</th><th>물류 (어떻게 나르나)</th></tr>
+    <tr><td><b>예술의 거리</b><br><span class="dots">동구 궁동</span></td><td>서화·도자기·공예품, 한지·표구</td><td>화랑·화방·표구사·골동품점, 미로센터</td><td>궁동 카페</td><td>도보 관광, 문화전당역, 작품 택배</td></tr>
+    <tr><td><b>웨딩의 거리</b><br><span class="dots">서석로~충장로4·5가</span></td><td>예물·웨딩밴드 맞춤, 한복·예복, 웨딩 촬영</td><td>웨딩숍·금은방·한복점 (40여 곳 → 절반 수준)</td><td>궁전제과</td><td>차량 방문 위주·주차난, 맞춤 제작 후 매장 수령</td></tr>
+    <tr class="hl"><td><b>아시아문화음식의 거리</b><br><span class="dots">광산동 구시청 사거리</span></td><td>아시아 음식·주점 메뉴</td><td>음식점·주점 (2014년 조성, 245억 원)</td><td>쭈꾸미, 소꼬리찜</td><td>ACC 관광객, 야간 유동인구</td></tr>
+  </table>
+</section>
+
+<div class="grid2">
+  <section class="card">
+    <h2><span class="n">2</span>후보 주제 9개</h2>
+    <ul class="topics">
+      <li><span class="tag">예술</span>붓·한지가 작품이 되기까지</li>
+      <li><span class="tag">예술</span>예술의 거리 카페 산책</li>
+      <li><span class="tag">예술</span>도시재생 공간 미로센터</li>
+      <li><span class="tag">웨딩</span>혼주 한복 한 벌의 여정</li>
+      <li><span class="tag">웨딩</span>줄어드는 웨딩의 거리, 살아남는 가게</li>
+      <li><span class="tag">웨딩</span>충장로 빵집 상권</li>
+      <li><span class="tag a">아시아</span><b>245억 원 들인 음식 거리의 지금</b></li>
+      <li><span class="tag a">아시아</span>ACC 관람객의 저녁 한 끼</li>
+      <li><span class="tag a">아시아</span>ACC와 함께 짜는 하루 코스</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">3</span>트랙 체크리스트 자가 점수</h2>
+    <div class="score">
+      <div class="sbox win"><div class="nm">아시아문화음식</div><div class="pt">5<small>/5</small></div><div class="dots"><b>데이터·지역성·차별성<br>실현성·후기량</b></div></div>
+      <div class="sbox"><div class="nm">예술의 거리</div><div class="pt">3<small>/5</small></div><div class="dots"><i>차별성 0 · 후기량 0</i></div></div>
+      <div class="sbox"><div class="nm">웨딩의 거리</div><div class="pt">2<small>/5</small></div><div class="dots"><i>데이터 0 · 실현성 0<br>후기량 0</i></div></div>
+    </div>
+    <p class="dots" style="margin-top:12px">임시 기준 5개 항목, 항목당 1점 (충족 1 · 미충족 0)</p>
+    <p style="margin-top:14px;font-size:15px"><b>추천 → <span style="color:var(--accent)">아시아문화음식의 거리</span></b></p>
+  </section>
+</div>
+
+<section class="card">
+  <h2><span class="n">4</span>아시아문화음식의 거리 리뷰</h2>
+  <table>
+    <tr><th>가게 (대표 메뉴)</th><th>네이버</th><th>카카오 별점 (평가 수) · 리뷰</th><th>구글</th><th>최신 리뷰</th></tr>
+    <tr><td><b>육층집</b> (숙성 삼겹살)</td><td class="num">2,536 · ★4.73</td><td class="num">★4.4 (53) · 226</td><td class="num">4.6 (138)</td><td class="num">2026-11-14</td></tr>
+    <tr><td><b>쭉심 구시청점</b> (쭈꾸미)</td><td class="num">2,336</td><td class="num">★4.0 (27) · 96</td><td class="num">4.5 (36)</td><td class="num">2026-11-15</td></tr>
+    <tr><td><b>장독대</b> (쌈밥)</td><td class="num">1,727</td><td class="num">★3.0 (54) · 211</td><td class="num">3.9 (226)</td><td class="num">2026-11-15</td></tr>
+    <tr><td><b>정담 구시청본점</b> (소꼬리찜)</td><td class="num">276 · ★4.94</td><td>검색 안 됨</td><td class="num">5.0 (1)</td><td class="num">2026-11-14</td></tr>
+    <tr><td>아시아음식문화거리 (거리 자체)</td><td class="num">63</td><td>검색 안 됨</td><td>표시 없음</td><td class="num">2025-01-27</td></tr>
+    <tr class="hl"><td><b>아세아 식당</b> (아시아 음식 주점)</td><td class="num">48</td><td>검색 안 됨</td><td class="num">5.0 (2)</td><td class="num">2024-12-30</td></tr>
+  </table>
+</section>
+
+<section class="card">
+  <h2><span class="n">5</span>최신 리뷰 30개 요약 <span class="dots" style="font-weight:400">(네이버 20 · 카카오 10)</span></h2>
+  <div class="stars">
+    <div class="stat"><div class="v">4.8</div><div class="l">네이버 최신 리뷰 평균 별점 (별점 있는 17개)</div></div>
+    <div class="stat"><div class="v">3.5</div><div class="l">카카오 최신 리뷰 평균 별점 (10개)</div></div>
+    <div class="stat"><div class="v">3 / 30</div><div class="l">아시아 음식점 리뷰 수 (모두 2024년)</div></div>
+  </div>
+  <div class="rv">
+    <div><b>육층집</b><span class="pos">+ 6층 뷰, 초벌 서비스, 데이트 분위기</span><br><span class="neg">− 직접 구워야 했고 메뉴가 늦게 나옴 (카카오 2점)</span></div>
+    <div><b>쭉심 구시청점</b><span class="pos">+ 변함없는 맛, 가성비, 친절한 설명</span><br><span class="neg">− 웨이팅할 정도는 아님, 밥이 딱딱함</span></div>
+    <div><b>장독대</b><span class="pos">+ 밑반찬 12가지, 셀프 리필</span><br><span class="neg">− 맛은 보통, 아이에게 너무 매움 (2~3점 다수)</span></div>
+    <div><b>정담 구시청본점</b><span class="pos">+ 냄새 없는 소꼬리찜, 소면 리필, 재방문 많음</span><br><span class="neg">− 최신 리뷰 5개 모두 5점, 단점 언급 없음</span></div>
+  </div>
+</section>
+
+<div class="insight">
+  <b>핵심:</b> 후기가 많고 최근 리뷰가 꾸준한 곳은 <b>삼겹살·쭈꾸미·쌈밥·소꼬리찜</b> 같은 한식·고기집이에요.
+  거리 이름에 맞는 아시아 음식점은 리뷰가 48개뿐이고, 최신 리뷰도 2024년에서 멈췄어요.
+  → <b>“245억 원 들인 음식 거리의 지금”</b> 주제의 근거로 쓸 수 있어요.
+</div>
+
+<footer>
+  ※ 카카오 '리뷰'는 검색 목록에 별점 옆에 표시된 숫자예요. 카카오 최신순 정렬이 제대로 적용되지 않아 화면에 나온 리뷰 중 날짜가 최근인 것을 골랐어요.
+  인스타그램은 로그인이 필요해서 제외했어요. 체크리스트는 실제 트랙 기준이 없어 임시 기준을 썼어요.
+</footer>
+</body>
+</html>
